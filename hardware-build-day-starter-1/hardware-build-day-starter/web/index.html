@@ -97,6 +97,7 @@
       <div>Faces in view</div>
       <div class="num" id="faceCount">0</div>
     </div>
+    <div class="hint" id="brain"></div>
     <div class="tally">
       <div class="nice">NICE<span id="niceCount">0</span></div>
       <div class="naughty">NAUGHTY<span id="naughtyCount">0</span></div>
@@ -109,8 +110,6 @@
       <label for="songSelect">Carol</label>
       <select id="songSelect">
         <option value="turns">Take turns</option>
-        <option value="0">Jingle Bells</option>
-        <option value="1">We Wish You a Merry Christmas</option>
       </select>
     </div>
     <div class="choirControls">
@@ -192,11 +191,69 @@ function hideMessage() { message.classList.add("hidden"); }
 // plug in here. Each one fires once per person, not once per frame.
 // ---------------------------------------------------------------------------
 function onArrive(track) {
-  // A new person has been seen steadily for CONFIRM_MS. Decide their verdict.
-  // Stage 3 will ask the bridge here and fall back to this local pick.
-  const pick = localVerdict();
-  track.verdictReadyAt = track.confirmedAt + SCAN_MS;
-  Object.assign(track, pick);
+  // A new person has been seen steadily for CONFIRM_MS. Ask the bridge (and so
+  // Claude) for a verdict; keep scanning until it answers. If there's no bridge,
+  // or it takes too long, pick one here so the show never waits.
+  track.verdictReadyAt = Infinity;
+  const faces = tracks.filter(t => t.confirmed).length;
+  const part = choir.partFor(choir.nextSlot()).name;
+  askBridge({ event: "arrived", faces, part }).then(reply => {
+    Object.assign(track, verdictFrom(reply));
+    track.verdictReadyAt = Math.max(track.confirmedAt + SCAN_MS, performance.now());
+  });
+}
+
+// ---------------------------------------------------------------------------
+// The bridge (stage 3): bridge.py --choir serves this page and answers on /api.
+// Opened any other way (a file, or python -m http.server), the page judges by itself.
+// ---------------------------------------------------------------------------
+const BRIDGE_TIMEOUT_MS = 10000;   // the bridge gives up on Claude at 8 s, so this is a backstop
+let bridge = { online: false, mode: "", board: false };
+
+async function checkBridge() {
+  if (location.protocol === "file:") return updateBrainStatus();
+  try {
+    const r = await fetch("/api/status", { signal: AbortSignal.timeout(1500), cache: "no-store" });
+    const j = r.ok ? await r.json() : {};
+    bridge = { online: !!j.bridge, mode: j.mode || "", board: !!j.board };
+  } catch (e) {
+    bridge.online = false;
+  }
+  updateBrainStatus();
+}
+
+async function askBridge(body) {
+  if (!bridge.online) return null;
+  try {
+    const r = await fetch("/api/choir", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body), signal: AbortSignal.timeout(BRIDGE_TIMEOUT_MS),
+    });
+    return r.ok ? await r.json() : null;
+  } catch (e) {
+    console.warn("bridge didn't answer in time, judging locally", e);
+    return null;
+  }
+}
+
+function updateBrainStatus() {
+  const el = document.getElementById("brain");
+  if (!bridge.online) {
+    el.textContent = "Santa's brain: random picks on this page. Run bridge.py --choir to use Claude and the board.";
+  } else {
+    const brain = { claude: "Claude", fake: "canned test replies", offline: "backup lines (offline)" }[bridge.mode] || bridge.mode;
+    el.textContent = `Santa's brain: ${brain}, via the bridge. Board: ${bridge.board ? "connected" : "not plugged in"}.`;
+  }
+}
+
+// Turn the bridge's answer into a verdict, a character and a name; anything
+// missing or odd is filled in locally.
+function verdictFrom(reply) {
+  if (!reply || !reply.verdict || FORCE_MASK) return { ...localVerdict(), source: "local" };
+  const verdict = reply.verdict === "NICE" ? "NICE" : "NAUGHTY";
+  const options = CHARACTERS.filter(c => c.verdict === verdict);
+  const character = options.find(c => c.key === reply.mask) || options[Math.floor(Math.random() * options.length)];
+  return { verdict, character, name: reply.name || pickName(character), say: reply.say || "", source: reply.source };
 }
 
 function onVerdictShown(track) {
@@ -204,14 +261,20 @@ function onVerdictShown(track) {
   niceCountEl.textContent = tally.NICE;
   naughtyCountEl.textContent = tally.NAUGHTY;
   choir.join(track);
-  addLog(`<b>${track.verdict}</b> ${escapeHtml(track.name)} joined the choir (${track.part.toLowerCase()})`,
-         track.verdict.toLowerCase());
+  const how = { claude: "Claude", backup: "backup line", cooldown: "quick pick", busy: "quick pick",
+                fake: "test reply", local: "" }[track.source] ?? "";
+  addLog(`<b>${track.verdict}</b> ${escapeHtml(track.name)} joined the choir (${track.part.toLowerCase()})` +
+         (track.say ? `<br><i>"${escapeHtml(track.say)}"</i>` : "") +
+         (how ? ` <small>[${how}]</small>` : ""), track.verdict.toLowerCase());
   burst(track);
 }
 
 function onLeave(track) {
   if (track.verdict) addLog(`${escapeHtml(track.name)} left the stage`, "");
   choir.leave(track);
+  if (track.confirmed) {
+    askBridge({ event: "left", faces: tracks.filter(t => t.confirmed && t !== track).length });
+  }
 }
 
 function localVerdict() {
@@ -219,10 +282,14 @@ function localVerdict() {
   const verdict = forced ? forced.verdict : Math.random() < 0.5 ? "NICE" : "NAUGHTY";
   const options = CHARACTERS.filter(c => c.verdict === verdict);
   const character = forced || options[Math.floor(Math.random() * options.length)];
+  return { verdict, character, name: pickName(character) };
+}
+
+function pickName(character) {
   const inUse = new Set(tracks.map(t => t.name));
-  const names = character.names.filter(n => !inUse.has(n));
-  const name = (names.length ? names : character.names)[Math.floor(Math.random() * (names.length || character.names.length))];
-  return { verdict, character, name };
+  const free = character.names.filter(n => !inUse.has(n));
+  const list = free.length ? free : character.names;
+  return list[Math.floor(Math.random() * list.length)];
 }
 
 function addLog(html, cls) {
@@ -540,7 +607,8 @@ function drawScanning(t, now) {
   ctx.beginPath(); ctx.moveTo(-r * 0.8, y); ctx.lineTo(r * 0.8, y); ctx.stroke();
   ctx.restore();
   const flick = Math.floor(now / 120) % 2 ? "NICE?" : "NAUGHTY?";
-  queueLabel("SCANNING... " + flick, t.cx, t.cy - t.w * 1.05, "#7a5a00", t.w);
+  const what = now - t.confirmedAt < SCAN_MS ? "SCANNING..." : "CHECKING THE LIST...";
+  queueLabel(what + " " + flick, t.cx, t.cy - t.w * 1.05, "#7a5a00", t.w);
 }
 
 // Labels are queued while the masks are drawn, then placed so they don't overlap:
@@ -828,24 +896,46 @@ function drawSnow(dt) {
 // The harmony, bass, tenor and bells are worked out from the chords.
 // ---------------------------------------------------------------------------
 const SONGS = [
-  { title: "Jingle Bells", bpm: 150, beatsPerBar: 4,
+  { title: "Jingle Bells", key: "G", bpm: 150, beatsPerBar: 4,
     melody: `B4:1 B4:1 B4:2 | B4:1 B4:1 B4:2 | B4:1 D5:1 G4:1.5 A4:.5 | B4:4 |
              C5:1 C5:1 C5:1.5 C5:.5 | C5:1 B4:1 B4:1 B4:.5 B4:.5 | B4:1 A4:1 A4:1 B4:1 | A4:2 D5:2 |
              B4:1 B4:1 B4:2 | B4:1 B4:1 B4:2 | B4:1 D5:1 G4:1.5 A4:.5 | B4:4 |
              C5:1 C5:1 C5:1.5 C5:.5 | C5:1 B4:1 B4:1 B4:.5 B4:.5 | D5:1 D5:1 C5:1 A4:1 | G4:4`,
     chords: "G | G | G | G | C | G | A7 | D7 | G | G | G | G | C | G | D7 | G" },
-  { title: "We Wish You a Merry Christmas", bpm: 140, beatsPerBar: 3,
+  { title: "We Wish You a Merry Christmas", key: "G", bpm: 140, beatsPerBar: 3,
     melody: `G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 | E4:1 E4:1 E4:1 | A4:1 A4:.5 B4:.5 A4:.5 G4:.5 | F#4:1 D4:1 D4:1 |
              B4:1 B4:.5 C5:.5 B4:.5 A4:.5 | G4:1 E4:1 D4:.5 D4:.5 | E4:1 A4:1 F#4:1 | G4:2 D4:1 |
              G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 | E4:1 E4:1 E4:1 | A4:1 A4:.5 B4:.5 A4:.5 G4:.5 | F#4:1 D4:1 D4:1 |
              B4:1 B4:.5 C5:.5 B4:.5 A4:.5 | G4:1 E4:1 D4:.5 D4:.5 | E4:1 A4:1 F#4:1 | G4:3`,
     chords: "G | C | A7 | D7 | B7 | Em | C D7 D7 | G | G | C | A7 | D7 | B7 | Em | C D7 D7 | G" },
+  { title: "Deck the Halls", key: "G", bpm: 132, beatsPerBar: 4,
+    melody: `D5:1.5 C5:.5 B4:1 A4:1 | G4:1 A4:1 B4:1 G4:1 | A4:.5 B4:.5 C5:.5 A4:.5 B4:1.5 A4:.5 | G4:1 F#4:1 G4:2 |
+             D5:1.5 C5:.5 B4:1 A4:1 | G4:1 A4:1 B4:1 G4:1 | A4:.5 B4:.5 C5:.5 A4:.5 B4:1.5 A4:.5 | G4:1 F#4:1 G4:2 |
+             A4:1.5 B4:.5 C5:1 A4:1 | B4:1.5 C5:.5 D5:1 A4:1 | B4:.5 C#5:.5 D5:1 E5:.5 F#5:.5 G5:1 | F#5:1 E5:1 D5:2 |
+             D5:1.5 C5:.5 B4:1 A4:1 | G4:1 A4:1 B4:1 G4:1 | E5:.5 E5:.5 E5:.5 E5:.5 D5:1.5 C5:.5 | B4:1 A4:1 G4:2`,
+    chords: `G | G | D7 G | G D7 G G | G | G | D7 G | G D7 G G |
+             D7 | G D7 | A7 D A7 D | D A7 D D | G | G | C C G D7 | G D7 G G` },
+  { title: "Good King Wenceslas", key: "G", bpm: 120, beatsPerBar: 4,
+    melody: `G4:1 G4:1 G4:1 A4:1 | G4:1 G4:1 D4:2 | E4:1 D4:1 E4:1 F#4:1 | G4:2 G4:2 |
+             G4:1 G4:1 G4:1 A4:1 | G4:1 G4:1 D4:2 | E4:1 D4:1 E4:1 F#4:1 | G4:2 G4:2 |
+             D5:1 C5:1 B4:1 A4:1 | B4:1 A4:1 G4:2 | E4:1 D4:1 E4:1 F#4:1 | G4:2 G4:2 |
+             D4:1 D4:1 E4:1 F#4:1 | G4:1 G4:1 A4:2 | D5:1 C5:1 B4:1 A4:1 | G4:2 C5:2 | G4:4`,
+    chords: `G | G D | C D | G | G | G D | C D | G |
+             G D7 | G | C D | G | G G C D | G D7 | G D7 | G C | G` },
+  { title: "Silent Night", key: "C", bpm: 84, beatsPerBar: 3,
+    melody: `G4:1.5 A4:.5 G4:1 | E4:3 | G4:1.5 A4:.5 G4:1 | E4:3 | D5:2 D5:1 | B4:3 | C5:2 C5:1 | G4:3 |
+             A4:2 A4:1 | C5:1.5 B4:.5 A4:1 | G4:1.5 A4:.5 G4:1 | E4:3 | A4:2 A4:1 | C5:1.5 B4:.5 A4:1 | G4:1.5 A4:.5 G4:1 | E4:3 |
+             D5:2 D5:1 | F5:1.5 D5:.5 B4:1 | C5:3 | E5:3 | C5:1.5 G4:.5 E4:1 | G4:1.5 F4:.5 D4:1 | C4:6`,
+    chords: `C | C | C | C | G7 | G7 | C | C | F | F | C | C | F | F | C | C |
+             G7 | G7 | C | C | C | G7 | C | C` },
 ];
 
 const CHORD_NOTES = {   // pitch classes, root first (C=0, C#=1 ... B=11)
-  G: [7, 11, 2], C: [0, 4, 7], D7: [2, 6, 9, 0], A7: [9, 1, 4, 7], B7: [11, 3, 6, 9], Em: [4, 7, 11],
+  G: [7, 11, 2], C: [0, 4, 7], D: [2, 6, 9], D7: [2, 6, 9, 0], A7: [9, 1, 4, 7], B7: [11, 3, 6, 9],
+  Em: [4, 7, 11], F: [5, 9, 0], G7: [7, 11, 2, 5],
 };
-const G_MAJOR = [7, 9, 11, 0, 2, 4, 6];
+const KEYS = { C: 0, G: 7 };
+const majorScale = key => [0, 2, 4, 5, 7, 9, 11].map(i => (KEYS[key] + i) % 12);
 
 const PARTS = [
   { key: "melody",  name: "Melody",       kind: "sing", level: 1.0,  vowel: "ah" },
@@ -865,6 +955,7 @@ const pcOf = m => ((m % 12) + 12) % 12;
 // Build every part of a song as {step: [{midi, beats}]}, with steps of half a beat.
 function buildArrangement(song) {
   const bpb = song.beatsPerBar;
+  const scale = majorScale(song.key);
   const melody = [];
   let beat = 0;
   for (const tok of song.melody.split(/[\s|]+/).filter(Boolean)) {
@@ -893,15 +984,16 @@ function buildArrangement(song) {
 
   for (const n of melody) {
     add("melody", n.beat, n.beats, n.midi);
-    // harmony: a third below in G major; on longer notes, slide to a note of the chord
+    // harmony: a third below in the song's key; on longer notes (and notes from
+    // outside the key), slide to a note of the chord instead
     const tones = CHORD_NOTES[chordAt(n.beat)];
-    const deg = G_MAJOR.indexOf(pcOf(n.midi));
+    const deg = scale.indexOf(pcOf(n.midi));
     let h = n.midi - 3;
     if (deg >= 0) {
-      const target = G_MAJOR[(deg + 5) % 7];
+      const target = scale[(deg + 5) % 7];
       h = n.midi - 1; while (pcOf(h) !== target) h--;
     }
-    if (!tones.includes(pcOf(h)) && n.beats >= 1) {
+    if (!tones.includes(pcOf(h)) && (n.beats >= 1 || deg < 0)) {
       for (let x = n.midi - 3; x >= n.midi - 9; x--) if (tones.includes(pcOf(x))) { h = x; break; }
     }
     add("harmony", n.beat, n.beats, h);
@@ -1079,10 +1171,15 @@ const choir = {
     if (v.pan) { v.out.connect(v.pan); v.pan.connect(this.master); } else v.out.connect(this.master);
   },
 
-  join(track) {
-    if (this.voices.some(v => v.track === track)) return;
+  nextSlot() {
     const used = new Set(this.voices.filter(v => !v.leaving).map(v => v.slot));
     let slot = 0; while (used.has(slot)) slot++;
+    return slot;
+  },
+
+  join(track) {
+    if (this.voices.some(v => v.track === track)) return;
+    const slot = this.nextSlot();
     const naughty = track.verdict === "NAUGHTY";
     const v = { track, slot, naughty, leaving: false,
                 detune: naughty ? (Math.random() < 0.5 ? -1 : 1) * (25 + Math.random() * 20) : Math.random() * 6 - 3 };
@@ -1245,9 +1342,12 @@ document.getElementById("choirBtn").onclick = () => {
   else choir.setMuted(!choir.muted);
   updateChoirPanel();
 };
+SONGS.forEach((song, i) => document.getElementById("songSelect").add(new Option(song.title, i)));
 document.getElementById("songSelect").onchange = e => { choir.songMode = e.target.value; if (!choir.playing) choir.pickSong(true); };
 document.getElementById("volume").oninput = e => choir.setVolume(e.target.value / 100);
 updateChoirPanel();
+checkBridge();
+setInterval(checkBridge, 5000);    // notices the bridge or the board coming and going
 document.getElementById("demoBtn").onclick = startDemo;
 document.getElementById("switchBtn").onclick = () => (mode === "demo" ? startCamera() : startDemo());
 addEventListener("keydown", e => {

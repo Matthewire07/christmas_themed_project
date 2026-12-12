@@ -23,6 +23,25 @@ sensors -> UNO R4 --USB cable--> bridge/bridge.py on the laptop --> claude -p
   bottom. Teams edit it.
 - `WIRING.md` says which part is on which pin.
 
+### The Naughty or Nice Choir (this team's project)
+
+```
+laptop webcam -> web/index.html (MediaPipe face finder, masks, Web Audio choir)
+    -- POST /api/choir {"event":"arrived","faces":N,"part":"Melody"} -->
+bridge/bridge.py --choir (serves web/ on 127.0.0.1:8000, asks claude -p)
+    -- SCAN, then LED / SERVO / SAY --> sketches/choir_stage on the UNO R4
+```
+
+- `web/index.html` is one file with no build step. It gives each face a stable ID
+  (seen 0.4 s to arrive, missing 1.5 s to leave), so it posts once per new
+  person, never per frame. With no bridge it picks verdicts locally.
+- `bridge/personality_choir.txt` is the judge's character and backup lines.
+  Choir verdicts use the same `claude -p` call, cooldown, cap and backup lines
+  as board events; a person arriving during the cooldown gets an instant random
+  verdict (LED and SERVO, no SAY) instead of a Claude call.
+- `sketches/choir_stage/choir_stage.ino` is the starter sketch plus `SCAN`
+  (flash red and green, "?" on the grid) and a Christmas tree between people.
+
 ### Serial protocol (plain text lines, 115200 baud)
 
 | Direction | Line | Meaning |
@@ -33,6 +52,7 @@ sensors -> UNO R4 --USB cable--> bridge/bridge.py on the laptop --> claude -p
 | laptop -> board | `SERVO <0-180>` | move the servo |
 | laptop -> board | `LED <colour>` | off, red, green, blue, yellow, purple or white |
 | laptop -> board | `BEEP <ms>` | buzzer, only if a transistor-driven buzzer is fitted |
+| laptop -> board | `SCAN` | choir sketch only: flash red and green until the next `LED` |
 
 Add new event names and `key=value` readings freely. Keep the line format.
 
@@ -115,6 +135,8 @@ python upload.py                                          # compile + upload, pa
 python bridge/bridge.py                                   # start the bridge
 python bridge/bridge.py --keyboard                        # test Claude with no board
 python bridge/bridge.py --offline                         # no Claude Code: say the backup lines
+python bridge/bridge.py --choir                           # choir: camera page on http://127.0.0.1:8000
+python upload.py sketches/choir_stage                     # the choir's board sketch
 python tests/test_bridge.py                               # the bridge's tests, no board needed (Mac and Linux; not unittest)
 arduino-cli lib install "DHT sensor library" "Adafruit Unified Sensor"
 ```

@@ -7,6 +7,7 @@ A pretend board is made from a pseudo-terminal pair: the bridge opens one end
 as if it were the Arduino's USB port, and this script plays the board on the other.
 """
 
+import json
 import os
 import select
 import subprocess
@@ -14,6 +15,8 @@ import sys
 import tempfile
 import time
 import tty
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -207,6 +210,123 @@ def test_find_program_outside_path():
     print("ok  find_program finds arduino-cli in ~/.local/bin when it isn't on PATH")
 
 
+def test_tidy_choir_reply():
+    r = bridge.tidy_choir_reply({"verdict": "nice", "name": "Mr Mince Pie \U0001F967", "mask": "coal",
+                                 "say": "NICE! Sing up", "servo": 20})
+    assert r["verdict"] == "NICE" and r["led"] == "green", r
+    assert r["mask"] in bridge.MASKS["NICE"], r          # a naughty mask can't go with NICE
+    assert r["servo"] == 130 and r["name"] == "Mr Mince Pie", r   # pulled onto the NICE side
+    r = bridge.tidy_choir_reply({})
+    assert r["verdict"] in ("NICE", "NAUGHTY") and r["say"] and r["mask"] in bridge.MASKS[r["verdict"]], r
+    assert r["led"] == ("green" if r["verdict"] == "NICE" else "red"), r
+    _, backups = bridge.load_personality(ROOT / "bridge" / "personality_choir.txt")
+    assert len(backups) >= 8 and all(len(b) <= bridge.MAX_SAY and b.isascii() for b in backups), backups
+    print("ok  choir replies are tidied, and the choir personality has", len(backups), "backup lines")
+
+
+def post(port, data, content_type="application/json"):
+    req = urllib.request.Request(f"http://127.0.0.1:{port}/api/choir", data=json.dumps(data).encode(),
+                                 headers={"Content-Type": content_type})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return resp.status, json.loads(resp.read())
+    except urllib.error.HTTPError as exc:
+        return exc.code, None
+
+
+def wait_for_web(port):
+    for _ in range(50):
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/status", timeout=1) as resp:
+                return json.loads(resp.read())
+        except OSError:
+            time.sleep(0.2)
+    raise AssertionError("the camera page never came up")
+
+
+def test_choir_web():
+    """--choir serves the page; an arrival flashes the LED, gets a verdict and drives the board;
+    a second arrival inside the cooldown is answered at once without asking Claude."""
+    port = 8765
+    master, slave, proc = start_bridge(["--choir", "--fake", "--cooldown", "30", "--web-port", str(port)])
+    try:
+        status = wait_for_web(port)
+        assert status["bridge"] and status["mode"] == "fake", status
+        time.sleep(2.5)   # the bridge waits 2s for the board to boot
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=5) as resp:
+            assert b"Naughty or Nice Choir" in resp.read()
+        code, first = post(port, {"event": "arrived", "faces": 1})
+        assert code == 200 and first["source"] == "fake", first
+        assert first["led"] == ("green" if first["verdict"] == "NICE" else "red"), first
+        lines = read_board_side(master, "SAY", 5)
+        assert lines[0] == "SCAN" and f"LED {first['led']}" in lines and f"SERVO {first['servo']}" in lines, lines
+        code, second = post(port, {"event": "arrived", "faces": 2})
+        assert code == 200 and second["source"] == "cooldown" and second["verdict"] in ("NICE", "NAUGHTY"), second
+        lines = read_board_side(master, "LED", 3)
+        assert lines[0] == "SCAN" and not any(l.startswith("SAY") for l in lines), lines
+        assert post(port, {"event": "left", "faces": 0}) == (200, {"ok": True})
+        assert "LED off" in read_board_side(master, "LED", 3)
+        assert post(port, {"event": "arrived"}, content_type="text/plain")[0] == 403   # other websites can't
+        assert post(port, {"event": "explode"})[1] == {"error": "unknown event"}
+    finally:
+        output = stop_bridge(master, slave, proc)
+    assert "Camera page: open http://127.0.0.1:8765" in output, output
+    assert "no Claude call: cooling down" in output, output
+    print("ok  choir web page: arrival -> SCAN, LED, SERVO, SAY; cooldown answers at once; 403 for non-JSON")
+
+
+def test_choir_cap_uses_backup_lines():
+    _, backups = bridge.load_personality(ROOT / "bridge" / "personality_choir.txt")
+    port = 8766
+    master, slave, proc = start_bridge(["--choir", "--fake", "--cooldown", "0", "--max-calls", "1",
+                                        "--web-port", str(port)])
+    try:
+        wait_for_web(port)
+        time.sleep(2.5)
+        assert post(port, {"event": "arrived", "faces": 1})[1]["source"] == "fake"
+        code, reply = post(port, {"event": "arrived", "faces": 2})
+        lines = read_board_side(master, "SAY", 5, count=2)
+    finally:
+        output = stop_bridge(master, slave, proc)
+    assert reply["source"] == "backup" and reply["say"] in backups, reply
+    assert f"SAY {reply['say']}" in lines and "cap reached" in output, (lines, output)
+    print("ok  choir: past the cap, the verdict comes with a backup line:", reply["say"])
+
+
+def test_choir_without_board():
+    """With --choir the bridge keeps going with no board plugged in, so the page still works."""
+    port = 8767
+    proc = subprocess.Popen([sys.executable, "-u", str(ROOT / "bridge" / "bridge.py"), "--choir", "--fake",
+                             "--port", "/dev/does-not-exist", "--web-port", str(port)],
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    try:
+        status = wait_for_web(port)
+        code, reply = post(port, {"event": "arrived", "faces": 1})
+    finally:
+        proc.terminate()
+        output = proc.communicate(timeout=10)[0]
+    assert status["board"] is False and code == 200 and reply["verdict"], (status, reply)
+    assert "No board yet" in output and "board not connected, so this was dropped: SCAN" in output, output
+    print("ok  choir works with no board plugged in")
+
+
+def test_real_claude_choir():
+    port = 8768
+    master, slave, proc = start_bridge(["--choir", "--cooldown", "0", "--web-port", str(port)])
+    try:
+        wait_for_web(port)
+        time.sleep(2.5)
+        started = time.time()
+        code, reply = post(port, {"event": "arrived", "faces": 1})
+        took = time.time() - started
+    finally:
+        output = stop_bridge(master, slave, proc)
+    print(output)
+    assert code == 200 and reply["source"] == "claude", (reply, output)
+    assert reply["name"] and reply["say"].isascii() and len(reply["say"]) <= bridge.MAX_SAY, reply
+    print(f"ok  real Claude choir verdict in {took:.1f}s:", reply)
+
+
 def test_real_claude_once():
     lines, output = run_with_pretend_board(["--cooldown", "0"], ["EVENT motion light=dim"], timeout=60)
     print(output)
@@ -229,6 +349,11 @@ if __name__ == "__main__":
     test_cap_switches_to_backup_lines()
     test_offline_needs_no_claude()
     test_pause_and_reconnect()
+    test_tidy_choir_reply()
+    test_choir_web()
+    test_choir_cap_uses_backup_lines()
+    test_choir_without_board()
     if "--real" in sys.argv:
         test_real_claude_once()
+        test_real_claude_choir()
     print("all tests passed")

@@ -28,10 +28,21 @@ Examples (Windows: py instead of python; Mac and Linux: python3):
   python bridge.py --fake               # board, but canned replies (no Claude)
   python bridge.py --offline            # no Claude Code on this laptop: say the backup lines
   python bridge.py --personality roast.txt --cooldown 10 --max-calls 30
+  python bridge.py --choir              # also serve the Naughty or Nice Choir camera page
+                                        # on http://127.0.0.1:8000 (see web/index.html)
+
+With --choir, the camera page tells the bridge when a new person arrives. The
+bridge sends SCAN to the board (the LED flashes red and green), asks Claude for
+a verdict through the same claude -p call, cooldown, cap and backup lines as
+board events, then sends LED, SERVO and SAY to the board and the verdict back
+to the page. If the bridge is busy, cooling down or capped, it still answers at
+once (with a random verdict), and if it doesn't answer in time the page picks
+its own, so the show never waits.
 """
 
 import argparse
 import collections
+import http.server
 import json
 import os
 import random
@@ -59,6 +70,27 @@ REPLY_SCHEMA = {
     "additionalProperties": False,
 }
 
+# The camera page's characters: the mask must match the verdict.
+MASKS = {"NICE": ["santa", "reindeer", "snowman"], "NAUGHTY": ["devilelf", "coal", "grump"]}
+MAX_NAME = 22
+
+CHOIR_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "verdict": {"type": "string", "enum": ["NICE", "NAUGHTY"]},
+        "name": {"type": "string", "maxLength": MAX_NAME},
+        "mask": {"type": "string", "enum": MASKS["NICE"] + MASKS["NAUGHTY"]},
+        "say": {"type": "string", "maxLength": MAX_SAY},
+        "servo": {"type": "integer", "minimum": 0, "maximum": 180},
+    },
+    "required": ["verdict", "name", "mask", "say", "servo"],
+    "additionalProperties": False,
+}
+
+# Santa's arm points at a NICE card on one side or a NAUGHTY card on the other.
+SERVO_SIDE = {"NICE": (130, 170, 155), "NAUGHTY": (10, 50, 25)}   # (lowest, highest, default)
+CHOIR_TIMEOUT = 8   # seconds; the camera page gives up and picks its own verdict at 10
+
 FALLBACK_LINES = [
     "Thinking too hard. Poke me again!",
     "Brain on a break.",
@@ -66,6 +98,7 @@ FALLBACK_LINES = [
 ]
 
 HERE = Path(__file__).resolve().parent
+WEB_DIR = HERE.parent / "web"   # the camera page, served with --choir
 sys.path.insert(0, str(HERE / "vendor"))  # pyserial is bundled here: nothing to pip install
 PAUSE_FILE = HERE / ".pause"   # upload.py creates this while it uploads
 STALE_PAUSE_S = 300            # a pause file older than this is a leftover: ignore it
@@ -211,8 +244,9 @@ class Claude:
         # MCP servers get pulled in: faster, cheaper and safer.
         self.workdir = tempfile.mkdtemp(prefix="claude-bridge-")
 
-    def ask(self, prompt):
+    def ask(self, prompt, schema=REPLY_SCHEMA, timeout=None):
         """Return (reply_dict, None) on success or (None, error_text)."""
+        timeout = timeout or self.timeout
         cmd = [
             self.claude, "-p",
             "--model", self.model,
@@ -225,16 +259,16 @@ class Claude:
             "--no-session-persistence",
             "--system-prompt", self.personality,
             "--output-format", "json",
-            "--json-schema", json.dumps(REPLY_SCHEMA),
+            "--json-schema", json.dumps(schema),
         ]
         # Don't add --bare: bare mode ignores your Claude login and needs an API key.
         try:
             done = subprocess.run(
                 cmd, input=prompt, capture_output=True, text=True,
-                encoding="utf-8", timeout=self.timeout, cwd=self.workdir,
+                encoding="utf-8", timeout=timeout, cwd=self.workdir,
             )
         except subprocess.TimeoutExpired:
-            return None, f"Claude took longer than {self.timeout}s"
+            return None, f"Claude took longer than {timeout:g}s"
         except OSError as exc:
             return None, f"Couldn't start Claude Code: {exc}"
 
@@ -257,6 +291,16 @@ def event_prompt(history, event):
             + f"Reply as the gadget. Keep 'say' to about four words (under {MAX_SAY} characters), plain ASCII.")
 
 
+def choir_prompt(history, faces, part=""):
+    """What Santa's List judge is asked when someone new steps in front of the camera."""
+    return ("Recent events, oldest first:\n"
+            + ("\n".join(history) or "(none)")
+            + f"\n\nNew event: someone new just stepped in front of the camera. Faces in view now: {faces}."
+            + (f" They will sing the {part} part." if part else "")
+            + " Judge them and give them a festive character name."
+            + f" Keep 'say' to about four words (under {MAX_SAY} characters), plain ASCII.")
+
+
 def show_big(text):
     """Print the gadget's line where people can read it: zoom the terminal in
     (Ctrl and +, or Cmd and + on a Mac) for demos."""
@@ -269,6 +313,34 @@ def fake_reply(event):
         "say": random.choice(["Ooh, " + event.split()[0] + "!", "Hello there!", "Beep boop."]),
         "servo": random.randint(20, 160),
         "led": random.choice(COLOURS[1:]),
+    }
+
+
+def fake_choir_reply():
+    verdict = random.choice(["NICE", "NAUGHTY"])
+    return {"verdict": verdict, "mask": random.choice(MASKS[verdict]),
+            "name": random.choice(["Test Tinsel", "Fake Figgy", "Pretend Pud"]),
+            "say": verdict + "! Sing up!", "servo": SERVO_SIDE[verdict][2]}
+
+
+def tidy_choir_reply(reply):
+    """Make any reply safe and consistent: a known verdict, a mask that matches
+    it, short ASCII text, green or red, and the servo on the right side."""
+    reply = reply or {}
+    verdict = str(reply.get("verdict", "")).upper()
+    if verdict not in MASKS:
+        verdict = random.choice(list(MASKS))
+    mask = reply.get("mask") if reply.get("mask") in MASKS[verdict] else random.choice(MASKS[verdict])
+    low, high, default = SERVO_SIDE[verdict]
+    servo = reply.get("servo")
+    servo = max(low, min(high, servo)) if isinstance(servo, int) else default
+    return {
+        "verdict": verdict,
+        "name": clean_text(reply.get("name", ""), MAX_NAME),
+        "mask": mask,
+        "say": clean_text(reply.get("say", "")) or verdict + "!",
+        "servo": servo,
+        "led": "green" if verdict == "NICE" else "red",
     }
 
 
@@ -304,6 +376,84 @@ class Bridge:
         self.claude = None if (args.fake or args.offline) else Claude(prompt, args.model, args.timeout)
         if args.offline:
             log(f"Offline mode: no Claude, the gadget says your {len(self.backups) or len(FALLBACK_LINES)} backup lines.")
+
+    def connected(self):          # is the board plugged in? run_serial replaces this with a real check
+        return False
+
+    def choir_event(self, data):
+        """Handle a message from the camera page and return the JSON answer.
+
+        {"event": "arrived", "faces": N}  someone new: SCAN, ask Claude, LED/SERVO/SAY
+        {"event": "left", "faces": N}     someone went: LED off once nobody is left
+        """
+        event = str(data.get("event", ""))
+        part = clean_text(str(data.get("part", "")), 20)
+        try:
+            faces = max(0, min(50, int(data.get("faces", 0))))
+        except (TypeError, ValueError):
+            faces = 0
+        if event == "left":
+            log(f"choir: someone left ({faces} in view)")
+            self.history.append(f"someone left, faces={faces}")
+            if faces == 0:
+                self.send("LED off")
+            return {"ok": True}
+        if event != "arrived":
+            return {"error": "unknown event"}
+
+        log(f"choir: someone arrived ({faces} in view)")
+        self.send("SCAN")                     # flash red and green while Santa decides
+        source = "claude"
+        if time.time() - self.last_call < self.args.cooldown:
+            source = "cooldown"
+        elif not self.busy.acquire(blocking=False):
+            source = "busy"
+        if source != "claude":
+            log(f"  (no Claude call: {'cooling down' if source == 'cooldown' else 'still waiting for Claude'},"
+                " so a random verdict)")
+            reply = tidy_choir_reply({})
+        else:
+            try:
+                self.last_call = time.time()
+                reply = self._choir_ask(faces, part)
+                if reply is None:
+                    source = "backup"
+                    reply = dict(tidy_choir_reply({}), say=self.backup_reply()["say"])
+                elif self.args.fake:
+                    source = "fake"
+            finally:
+                self.busy.release()
+
+        commands = [f"LED {reply['led']}", f"SERVO {reply['servo']}"]
+        if source not in ("cooldown", "busy"):   # SAY blocks the board while it scrolls: not for every arrival
+            commands.append(f"SAY {reply['say']}")
+        for command in commands:
+            log("  -> " + command)
+            self.send(command)
+        if source not in ("cooldown", "busy"):
+            show_big(reply["say"])
+        self.history.append(f"someone arrived, faces={faces}: {reply['verdict']} {reply['name'] or '(no name)'}")
+        return dict(reply, source=source)
+
+    def _choir_ask(self, faces, part):
+        """Ask Claude for a verdict. None means use a backup line."""
+        if self.args.offline:
+            return None
+        if not self.budget.try_spend():
+            log(f"  (cap reached: {self.args.max_calls} Claude calls in {self.args.window:g} min,"
+                " so this is a backup line. Raise it with --max-calls.)")
+            return None
+        if self.args.fake:
+            return tidy_choir_reply(fake_choir_reply())
+        started = time.time()
+        reply, error = self.claude.ask(choir_prompt(self.history, faces, part), CHOIR_SCHEMA,
+                                       timeout=min(self.args.timeout, CHOIR_TIMEOUT))
+        log(f"  Claude took {time.time() - started:.1f}s"
+            f" (calls in the last {self.args.window:g} min: {self.budget.used()}/{self.args.max_calls})")
+        if error:
+            log("  Claude problem: " + error)
+            return None
+        return tidy_choir_reply(reply)
 
     def backup_reply(self):
         lines = self.backups or FALLBACK_LINES
@@ -365,8 +515,78 @@ class Bridge:
             self.busy.release()
 
 
+class ChoirWeb(http.server.SimpleHTTPRequestHandler):
+    """Serves web/ and answers the camera page on /api/choir. Only for this
+    laptop: it listens on 127.0.0.1, so nothing else on the network can reach it."""
+
+    bridge = None
+
+    def __init__(self, *a, **kw):
+        super().__init__(*a, directory=str(WEB_DIR), **kw)
+
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")   # always the newest page after an edit
+        super().end_headers()
+
+    def _json(self, code, data):
+        body = json.dumps(data).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _from_this_laptop(self):
+        # Refuse requests that came via another website (a name other than localhost)
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
+        return host in ("127.0.0.1", "localhost")
+
+    def do_GET(self):
+        if self.path.split("?")[0] == "/api/status":
+            if not self._from_this_laptop():
+                return self._json(403, {"error": "forbidden"})
+            b = self.bridge
+            mode = "offline" if b.args.offline else "fake" if b.args.fake else "claude"
+            return self._json(200, {"bridge": True, "mode": mode, "board": b.connected()})
+        super().do_GET()
+
+    def do_POST(self):
+        if self.path != "/api/choir":
+            return self._json(404, {"error": "not found"})
+        # Asking for JSON makes browsers refuse other websites' requests to this one.
+        if not self._from_this_laptop() or not (self.headers.get("Content-Type") or "").startswith("application/json"):
+            return self._json(403, {"error": "forbidden"})
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            data = json.loads(self.rfile.read(min(length, 10000)) or b"{}")
+            if not isinstance(data, dict):
+                raise ValueError
+        except ValueError:
+            return self._json(400, {"error": "bad json"})
+        self._json(200, self.bridge.choir_event(data))
+
+    def log_message(self, fmt, *args):
+        pass   # the bridge logs choir events itself; page loads would just be noise
+
+
+def start_web(bridge, port):
+    ChoirWeb.bridge = bridge
+    try:
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", port), ChoirWeb)
+    except OSError as exc:
+        sys.exit(f"Couldn't start the camera page on port {port} ({exc}).\n"
+                 "Something else is using it, maybe another bridge or 'python -m http.server'.\n"
+                 "Close that, or pick another port with --web-port 8001.")
+    server.daemon_threads = True
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    log(f"Camera page: open http://127.0.0.1:{port} in Chrome or Edge.")
+    return server
+
+
 def run_keyboard(args):
-    bridge = Bridge(args, send=lambda line: None)
+    bridge = Bridge(args, send=lambda line: log("  (no board in keyboard mode: " + line + ")"))
+    if args.choir:
+        start_web(bridge, args.web_port)
     log("Keyboard mode: type an event like 'button' or 'motion temp=19', or 'quit'.")
     for raw in sys.stdin:
         if raw.strip().lower() in {"quit", "exit"}:
@@ -407,6 +627,9 @@ def run_serial(args):
 
     link = Link()
     bridge = Bridge(args, link.send)
+    bridge.connected = lambda: link.ser is not None
+    if args.choir:
+        start_web(bridge, args.web_port)
     first_time = True
     told_paused = told_waiting = False
 
@@ -429,12 +652,16 @@ def run_serial(args):
                 except (serial.SerialException, OSError) as exc:
                     problem = f"couldn't open {port}: {exc}"
             if ser is None:
-                if first_time:
+                if first_time and not args.choir:
                     sys.exit("No board found, or its port is busy (" + problem + ").\n"
                              "Plug it in with a data cable, close any upload or serial monitor, "
                              "or pass --port.")
                 if not told_waiting:
-                    log(f"Waiting for the board to come back ({problem})...")
+                    if first_time:
+                        log(f"No board yet ({problem}). The camera page works without it;"
+                            " plug the board in any time.")
+                    else:
+                        log(f"Waiting for the board to come back ({problem})...")
                     told_waiting = True
                 time.sleep(1)
                 continue
@@ -474,8 +701,9 @@ def main():
     parser = argparse.ArgumentParser(description="Connect an Arduino gadget to Claude via Claude Code.")
     parser.add_argument("--port", help="serial port, e.g. COM5 or /dev/cu.usbmodem1101 (found automatically if left out)")
     parser.add_argument("--baud", type=int, default=115200)
-    parser.add_argument("--personality", default=str(HERE / "personality.txt"),
-                        help="text file describing who the gadget is, with backup lines at the bottom")
+    parser.add_argument("--personality",
+                        help="text file describing who the gadget is, with backup lines at the bottom"
+                             " (default: personality.txt, or personality_choir.txt with --choir)")
     parser.add_argument("--model", default="haiku", help="haiku is fastest; sonnet is wittier but slower")
     parser.add_argument("--cooldown", type=float, default=8,
                         help="seconds to ignore new events after asking Claude")
@@ -487,7 +715,12 @@ def main():
     parser.add_argument("--fake", action="store_true", help="canned replies instead of Claude")
     parser.add_argument("--offline", action="store_true",
                         help="no Claude at all: the gadget says your backup lines (for teams without Claude Code)")
+    parser.add_argument("--choir", action="store_true",
+                        help="serve the Naughty or Nice Choir camera page and judge the people it sees")
+    parser.add_argument("--web-port", type=int, default=8000, help="port for the camera page (with --choir)")
     args = parser.parse_args()
+    if not args.personality:
+        args.personality = str(HERE / ("personality_choir.txt" if args.choir else "personality.txt"))
 
     if args.keyboard:
         run_keyboard(args)
