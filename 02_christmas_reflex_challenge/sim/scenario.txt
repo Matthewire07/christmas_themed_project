@@ -1,0 +1,26 @@
+# Reflex challenge test: success round, false start, wrong colour, timeout
+log D9
+log D10
+freq D8
+0 pin D2 1
+0 pin D3 1
+0 pin D4 1
+# Round 1: START at 1000 ms. Red LED (D9) lights at ~3561 ms -> press RED 290 ms later
+1000 pin D2 0
+1100 pin D2 1
+3850 pin D3 0
+3950 pin D3 1
+# Round 2: false start - press RED during the waiting period
+9000 pin D2 0
+9100 pin D2 1
+9400 pin D3 0
+9500 pin D3 1
+# Round 3: START, then always press GREEN at 6 s (will be wrong if red lit / correct if green)
+14000 pin D2 0
+14100 pin D2 1
+# Red LED lit at ~18918 ms in round 3 -> GREEN is the WRONG button
+19200 pin D4 0
+19300 pin D4 1
+# Round 4: START and never press -> 2 s timeout
+24000 pin D2 0
+24100 pin D2 1

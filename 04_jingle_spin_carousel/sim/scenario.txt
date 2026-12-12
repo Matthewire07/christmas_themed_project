@@ -1,0 +1,26 @@
+# Jingle Spin test: attract mode, start, crank centre/right/left, stop
+log D4
+log D5
+log D6
+log D7
+count D8
+count D9
+count D10
+count D11
+freq D3
+0 pin D2 1
+0 adc 0 2500
+# press START at 1 s (pot at centre = paused)
+1000 pin D2 0
+1100 pin D2 1
+# crank half right -> medium clockwise
+3000 adc 0 3750
+# crank fully right -> fastest clockwise, faster music
+5000 adc 0 5000
+# crank fully left -> fastest anticlockwise
+7000 adc 0 0
+# centre -> pause (coils released, music pauses)
+9000 adc 0 2500
+# press button -> show OFF
+10000 pin D2 0
+10100 pin D2 1

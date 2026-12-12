@@ -1,0 +1,23 @@
+# Grinch cookie alarm test. LDR divider: bright room ~3.5 V, cookie covering ~0.8 V
+log D5
+log D6
+log D7
+freq D8
+0 pin D2 1
+0 adc 0 3500
+# cookie placed after calibration
+3000 adc 0 800
+# a hand's shadow flickers for 100 ms - must NOT matter (cookie still there, it's dark anyway)
+# THIEF lifts the cookie
+6000 adc 0 3500
+# cookie put back 2 s later -> alarm must keep going until 4 s minimum, then re-arm
+8000 adc 0 800
+# brief 150 ms light flicker (someone bumps the plate) - must NOT trigger (300 ms debounce)
+12000 adc 0 3500
+12150 adc 0 800
+# SANTA holds the secret button and takes the cookie -> jingle, no alarm
+14000 pin D2 0
+14500 adc 0 3500
+15000 pin D2 1
+# Santa puts the cookie back -> re-arm
+19000 adc 0 800

@@ -1,0 +1,14 @@
+# Santa detector: nobody, then a visitor at 30 cm, then they leave; a 2nd visitor stands still
+sonar D9 D10
+log D4
+log D5
+servo D6
+freq D8
+0 dist 999
+1000 dist 30
+1100 dist 200
+# single noisy 1-reading blip above should NOT trigger; real visitor arrives:
+2000 dist 30
+# visitor stays in front during the result and beyond -> must not retrigger
+14000 dist 150
+19000 dist 25
