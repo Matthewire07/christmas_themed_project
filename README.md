@@ -16,15 +16,21 @@ domain) through its buzzer.
 | 4 | **Jingle Spin Carousel** *(original)* | A stepper-driven spinning tree with orbiting LEDs and a 4-carol playlist; a crank sets speed, direction and music tempo | [04_jingle_spin_carousel](04_jingle_spin_carousel/) |
 
 ## Cirkit Designer projects
-These were built in Cirkit Designer by the Claude browser extension from [EXTENSION_INSTRUCTIONS.md](EXTENSION_INSTRUCTIONS.md),
-and are being updated to the latest code with [UPDATE.md](UPDATE.md):
+These were built in Cirkit Designer by the Claude browser extension ([EXTENSION_INSTRUCTIONS.md](EXTENSION_INSTRUCTIONS.md))
+and updated to the current code ([UPDATE.md](UPDATE.md)). All four compile in Cirkit with **exactly** the same sizes as
+the arduino-cli builds below, and all four simulate:
 
-| Project | Cirkit Designer link | Status in Cirkit (first build, older code) |
-|---|---|---|
-| 1 Naughty or Nice | https://app.cirkitdesigner.com/project/099cda6a-c5b0-4e34-85f0-ab566facfcf2 | Compiled + simulated OK |
-| 2 Reflex Challenge | https://app.cirkitdesigner.com/project/a1962cc8-251e-4338-a98c-a5268db63a3b | Compile error, **fixed in current code** |
-| 3 Grinch Cookie Alarm | https://app.cirkitdesigner.com/project/817e9486-5f85-4a8f-979e-f44aaf261098 | Simulated, light response reversed with Cirkit's LDR module, **fixed in current code** |
-| 4 Jingle Spin | https://app.cirkitdesigner.com/project/2b1cef55-9938-4fe7-9dac-a8ab21325f56 | Compiled + motor simulated OK (froze at max crank speed: a simulator limit) |
+| Project | Cirkit Designer link | Compile in Cirkit | Simulation in Cirkit (Serial Monitor evidence) |
+|---|---|---|---|
+| 1 Naughty or Nice | https://app.cirkitdesigner.com/project/099cda6a-c5b0-4e34-85f0-ab566facfcf2 | ✅ 7,118 B | ✅ scan → both NICE and NAUGHTY seen → "Next visitor" → re-armed at 100 cm |
+| 2 Reflex Challenge | https://app.cirkitdesigner.com/project/a1962cc8-251e-4338-a98c-a5268db63a3b | ✅ 6,512 B | ✅ timeout, reaction time + new best, false start |
+| 3 Grinch Cookie Alarm | https://app.cirkitdesigner.com/project/817e9486-5f85-4a8f-979e-f44aaf261098 | ✅ 6,256 B | ✅ arm, theft ×2 (counter 1→2), re-arm, Santa bypass, with Cirkit's LDR module |
+| 4 Jingle Spin | https://app.cirkitdesigner.com/project/2b1cef55-9938-4fe7-9dac-a8ab21325f56 | ✅ 6,160 B | ✅ show on, full 4-carol playlist, motor turning, auto show-off |
+
+**Cirkit simulator quirks (not code faults):** a quick mouse click on a button doesn't register, so press and hold for
+about half a second. Project 3 must be reset with the light set to bright, because the light level resets on restart.
+Project 4's page freezes above about 60 % crank, because the simulator can't keep up with fast stepping; a real Uno
+has no problem. The simulator can't confirm sound, but every song was checked note by note in simavr.
 
 Cirkit substitutions: "Piezo Speaker" for the buzzer, the "Photoresistor (LDR) Sensor" module for the plain LDR (no 10 kΩ),
 and a "Trimmer Potentiometer" for the pot.
