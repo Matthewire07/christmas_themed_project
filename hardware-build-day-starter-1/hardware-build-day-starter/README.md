@@ -1,5 +1,9 @@
 # CBC Hardware Build Day starter kit
 
+> **Our team's project: Santa's Naughty or Nice Choir.** What we're building and
+> what the Arduino does in it: [`ARDUINO_PLAN.md`](ARDUINO_PLAN.md). Claude: read
+> that file before changing the code.
+
 Everything a team needs to make an Arduino gadget that reacts to the world with
 Claude's help, without an API key.
 

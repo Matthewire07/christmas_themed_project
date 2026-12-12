@@ -11,7 +11,9 @@ domain) through its buzzer.
 ## ⭐ Build Day (UNO R4 WiFi) — start here: Santa's Naughty or Nice Choir
 The team's final project combines both teammates' ideas, inside the workshop kit at
 [`hardware-build-day-starter-1/hardware-build-day-starter`](hardware-build-day-starter-1/hardware-build-day-starter/)
-(see its README, section "The Naughty or Nice Choir"):
+(see its README, section "The Naughty or Nice Choir"). **What the Arduino does, step by step:**
+[`ARDUINO_PLAN.md`](hardware-build-day-starter-1/hardware-build-day-starter/ARDUINO_PLAN.md).
+
 
 * **Laptop** ([`web/index.html`](hardware-build-day-starter-1/hardware-build-day-starter/web/index.html)): the webcam
   finds each face, gives it a NICE/NAUGHTY Christmas mask and name, and every judged person sings a part of a carol

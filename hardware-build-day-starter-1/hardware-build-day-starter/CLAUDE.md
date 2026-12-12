@@ -25,6 +25,9 @@ sensors -> UNO R4 --USB cable--> bridge/bridge.py on the laptop --> claude -p
 
 ### The Naughty or Nice Choir (this team's project)
 
+**Read `ARDUINO_PLAN.md` first:** it says what the team is building and exactly
+what the Arduino must do at each moment of the show.
+
 ```
 laptop webcam -> web/index.html (MediaPipe face finder, masks, Web Audio choir)
     -- POST /api/choir {"event":"arrived","faces":N,"part":"Melody"} -->
