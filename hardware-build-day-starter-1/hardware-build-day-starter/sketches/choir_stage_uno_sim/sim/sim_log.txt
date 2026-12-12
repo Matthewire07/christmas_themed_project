@@ -1,0 +1,167 @@
+Loaded 7594 .text at address 0x0
+Loaded 332 .data
+      0.0 ms  INPUT   D2 <- 1
+      3.4 ms  SERIAL  GRID scrolls:    HO HO HO   
+     22.0 ms  SERVO   D9 pulse 1471 us (~89 deg)
+   3000.0 ms  INPUT   serial <- SCAN
+   4801.6 ms  PIN     D3 = 1
+   4803.0 ms  SERIAL  GRID: Christmas tree
+   4807.3 ms  SERIAL  LOG choir stage ready (Cirkit UNO test copy)
+   4809.6 ms  SERIAL  GRID: scan bar sweeping
+   4822.8 ms  SERVO   D9 pulse 1409 us (~83 deg)
+   4842.7 ms  SERVO   D9 pulse 1368 us (~79 deg)
+   4862.7 ms  SERVO   D9 pulse 1306 us (~73 deg)
+   4882.6 ms  SERVO   D9 pulse 1265 us (~69 deg)
+   4902.6 ms  SERVO   D9 pulse 1202 us (~63 deg)
+   4950.5 ms  PIN     D3 = 0
+   4950.5 ms  PIN     D5 = 1
+   5002.6 ms  SERVO   D9 pulse 1245 us (~67 deg)
+   5042.7 ms  SERVO   D9 pulse 1286 us (~71 deg)
+   5101.0 ms  PIN     D3 = 1
+   5101.0 ms  PIN     D5 = 0
+   5122.8 ms  SERVO   D9 pulse 1348 us (~77 deg)
+   5202.8 ms  SERVO   D9 pulse 1410 us (~83 deg)
+   5250.5 ms  PIN     D3 = 0
+   5250.5 ms  PIN     D5 = 1
+   5282.9 ms  SERVO   D9 pulse 1471 us (~89 deg)
+   5323.0 ms  SERVO   D9 pulse 1512 us (~93 deg)
+   5383.0 ms  SERVO   D9 pulse 1553 us (~97 deg)
+   5401.0 ms  PIN     D3 = 1
+   5401.0 ms  PIN     D5 = 0
+   5423.1 ms  SERVO   D9 pulse 1595 us (~101 deg)
+   5500.0 ms  INPUT   serial <- LED green
+   5501.2 ms  PIN     D3 = 0
+   5501.2 ms  PIN     D5 = 1
+   5503.0 ms  SERIAL  GRID: Christmas tree
+   5503.2 ms  SERVO   D9 pulse 1656 us (~107 deg)
+   5505.4 ms  SERIAL  GRID: smiley face (NICE)
+   5520.0 ms  INPUT   serial <- SERVO 155
+   5540.0 ms  INPUT   serial <- SAY Jingle on, elf!
+   5543.2 ms  SERVO   D9 pulse 1719 us (~113 deg)
+   5563.3 ms  SERVO   D9 pulse 1780 us (~119 deg)
+   5583.3 ms  SERVO   D9 pulse 1821 us (~123 deg)
+   5603.4 ms  SERVO   D9 pulse 1862 us (~127 deg)
+   5623.4 ms  SERVO   D9 pulse 1924 us (~133 deg)
+   5643.5 ms  SERVO   D9 pulse 1966 us (~137 deg)
+   5663.6 ms  SERVO   D9 pulse 2027 us (~143 deg)
+   5683.6 ms  SERVO   D9 pulse 2069 us (~147 deg)
+   5703.7 ms  SERVO   D9 pulse 2130 us (~153 deg)
+   6704.1 ms  SERIAL  GRID scrolls:    Jingle on, elf!   
+  13603.4 ms  SERIAL  GRID: smiley face (NICE)
+  16000.0 ms  INPUT   serial <- SCAN
+  16000.5 ms  PIN     D3 = 1
+  16000.5 ms  PIN     D5 = 0
+  16002.9 ms  SERIAL  GRID: scan bar sweeping
+  16022.9 ms  SERVO   D9 pulse 2079 us (~148 deg)
+  16042.9 ms  SERVO   D9 pulse 2038 us (~144 deg)
+  16062.8 ms  SERVO   D9 pulse 1976 us (~138 deg)
+  16102.8 ms  SERVO   D9 pulse 1873 us (~128 deg)
+  16122.7 ms  SERVO   D9 pulse 1831 us (~124 deg)
+  16142.7 ms  SERVO   D9 pulse 1771 us (~118 deg)
+  16162.6 ms  SERVO   D9 pulse 1728 us (~114 deg)
+  16182.6 ms  SERVO   D9 pulse 1666 us (~108 deg)
+  16202.5 ms  SERVO   D9 pulse 1625 us (~104 deg)
+  16222.5 ms  SERVO   D9 pulse 1563 us (~98 deg)
+  16262.4 ms  SERVO   D9 pulse 1461 us (~88 deg)
+  16282.3 ms  SERVO   D9 pulse 1420 us (~84 deg)
+  16300.0 ms  INPUT   serial <- LED red
+  16302.3 ms  SERVO   D9 pulse 1357 us (~78 deg)
+  16320.0 ms  INPUT   serial <- SERVO 25
+  16322.2 ms  SERVO   D9 pulse 1316 us (~74 deg)
+  16342.2 ms  SERVO   D9 pulse 1254 us (~68 deg)
+  16381.8 ms  SERIAL  GRID: Christmas tree
+  16382.1 ms  SERVO   D9 pulse 1141 us (~57 deg)
+  16384.4 ms  SERIAL  GRID: angry face (NAUGHTY)
+  16402.0 ms  SERVO   D9 pulse 1100 us (~53 deg)
+  16422.0 ms  SERVO   D9 pulse 1038 us (~47 deg)
+  16441.9 ms  SERVO   D9 pulse 996 us (~43 deg)
+  16461.9 ms  SERVO   D9 pulse 955 us (~39 deg)
+  16481.8 ms  SERVO   D9 pulse 893 us (~33 deg)
+  16521.8 ms  SERVO   D9 pulse 801 us (~24 deg)
+  20382.1 ms  SERIAL  GRID: Christmas tree
+  24000.0 ms  INPUT   serial <- SCAN  (no newline)
+  24303.4 ms  SERIAL  GRID: scan bar sweeping
+  24322.2 ms  SERVO   D9 pulse 862 us (~30 deg)
+  24342.2 ms  SERVO   D9 pulse 904 us (~34 deg)
+  24362.3 ms  SERVO   D9 pulse 965 us (~40 deg)
+  24382.4 ms  SERVO   D9 pulse 1007 us (~44 deg)
+  24402.4 ms  SERVO   D9 pulse 1069 us (~50 deg)
+  24422.5 ms  SERVO   D9 pulse 1110 us (~54 deg)
+  24442.5 ms  SERVO   D9 pulse 1183 us (~61 deg)
+  24450.5 ms  PIN     D3 = 0
+  24450.5 ms  PIN     D5 = 1
+  24522.6 ms  SERVO   D9 pulse 1244 us (~67 deg)
+  24582.7 ms  SERVO   D9 pulse 1286 us (~71 deg)
+  24601.0 ms  PIN     D3 = 1
+  24601.0 ms  PIN     D5 = 0
+  24642.7 ms  SERVO   D9 pulse 1348 us (~77 deg)
+  24722.8 ms  SERVO   D9 pulse 1409 us (~83 deg)
+  24750.5 ms  PIN     D3 = 0
+  24750.5 ms  PIN     D5 = 1
+  24782.9 ms  SERVO   D9 pulse 1451 us (~87 deg)
+  24842.9 ms  SERVO   D9 pulse 1512 us (~93 deg)
+  24901.0 ms  PIN     D3 = 1
+  24901.0 ms  PIN     D5 = 0
+  24903.0 ms  SERVO   D9 pulse 1554 us (~97 deg)
+  24943.0 ms  SERVO   D9 pulse 1595 us (~101 deg)
+  25023.1 ms  SERVO   D9 pulse 1656 us (~107 deg)
+  25050.5 ms  PIN     D3 = 0
+  25050.5 ms  PIN     D5 = 1
+  25083.2 ms  SERVO   D9 pulse 1697 us (~111 deg)
+  25123.2 ms  SERVO   D9 pulse 1739 us (~115 deg)
+  25183.3 ms  SERVO   D9 pulse 1781 us (~119 deg)
+  25201.1 ms  PIN     D3 = 1
+  25201.1 ms  PIN     D5 = 0
+  25223.2 ms  SERVO   D9 pulse 1739 us (~115 deg)
+  25283.2 ms  SERVO   D9 pulse 1697 us (~111 deg)
+  25343.2 ms  SERVO   D9 pulse 1635 us (~105 deg)
+  25350.6 ms  PIN     D3 = 0
+  25350.6 ms  PIN     D5 = 1
+  25423.1 ms  SERVO   D9 pulse 1574 us (~99 deg)
+  25483.1 ms  SERVO   D9 pulse 1533 us (~95 deg)
+  25501.1 ms  PIN     D3 = 1
+  25501.1 ms  PIN     D5 = 0
+  25523.0 ms  SERVO   D9 pulse 1491 us (~91 deg)
+  25603.0 ms  SERVO   D9 pulse 1429 us (~85 deg)
+  25643.0 ms  SERVO   D9 pulse 1388 us (~81 deg)
+  25650.6 ms  PIN     D3 = 0
+  25650.6 ms  PIN     D5 = 1
+  25722.9 ms  SERVO   D9 pulse 1327 us (~75 deg)
+  25782.9 ms  SERVO   D9 pulse 1285 us (~71 deg)
+  25801.1 ms  PIN     D3 = 1
+  25801.1 ms  PIN     D5 = 0
+  25822.9 ms  SERVO   D9 pulse 1244 us (~67 deg)
+  25882.8 ms  SERVO   D9 pulse 1202 us (~63 deg)
+  25922.8 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  25950.6 ms  PIN     D3 = 0
+  25950.6 ms  PIN     D5 = 1
+  25982.8 ms  SERVO   D9 pulse 1203 us (~63 deg)
+  26000.0 ms  INPUT   serial <- LED green  (no newline)
+  26022.9 ms  SERVO   D9 pulse 1244 us (~67 deg)
+  26082.9 ms  SERVO   D9 pulse 1286 us (~71 deg)
+  26101.2 ms  PIN     D3 = 1
+  26101.2 ms  PIN     D5 = 0
+  26123.0 ms  SERVO   D9 pulse 1327 us (~75 deg)
+  26183.0 ms  SERVO   D9 pulse 1368 us (~79 deg)
+  26223.1 ms  SERVO   D9 pulse 1409 us (~83 deg)
+  26250.7 ms  PIN     D3 = 0
+  26250.7 ms  PIN     D5 = 1
+  26283.1 ms  SERVO   D9 pulse 1451 us (~87 deg)
+  26303.9 ms  SERIAL  GRID: Christmas tree
+  26306.4 ms  SERIAL  GRID: smiley face (NICE)
+  27000.0 ms  INPUT   serial <- SERVO 150  (no newline)
+  27322.9 ms  SERVO   D9 pulse 1533 us (~95 deg)
+  27342.9 ms  SERVO   D9 pulse 1575 us (~99 deg)
+  27363.0 ms  SERVO   D9 pulse 1635 us (~105 deg)
+  27383.0 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  27403.1 ms  SERVO   D9 pulse 1739 us (~115 deg)
+  27423.1 ms  SERVO   D9 pulse 1780 us (~119 deg)
+  27443.2 ms  SERVO   D9 pulse 1842 us (~125 deg)
+  27463.3 ms  SERVO   D9 pulse 1884 us (~129 deg)
+  27483.3 ms  SERVO   D9 pulse 1946 us (~135 deg)
+  27523.4 ms  SERVO   D9 pulse 2049 us (~145 deg)
+  27563.5 ms  SERVO   D9 pulse 2090 us (~149 deg)
+  30304.7 ms  SERIAL  GRID: Christmas tree
+  33000.0 ms  INPUT   D2 <- 0
+  33001.2 ms  SERIAL  EVENT button
+  33500.0 ms  INPUT   D2 <- 1

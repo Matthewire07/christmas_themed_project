@@ -58,6 +58,16 @@ Commands are plain text lines. The full table is in `CLAUDE.md` under "Serial
 protocol". The board must keep accepting the starter commands (`SAY`, `SERVO`,
 `LED`, `BEEP`) as well as `SCAN`.
 
+## Testing in Cirkit Designer
+
+Cirkit Designer can't simulate the UNO R4 WiFi. `sketches/choir_stage_uno_sim` is a
+test copy for the plain UNO (R3): the same code, but the LED grid is replaced by
+`GRID: ...` lines in the Serial Monitor. It is only for Cirkit. **If you change
+`choir_stage.ino`, make the same change in the test copy** (everything below its
+`SerialGrid matrix;` line matches the real sketch, apart from `readCommands()`,
+which also accepts commands without a newline). Upload `sketches/choir_stage` to
+the real board, never the test copy.
+
 ## Hardware (what's in our kit)
 
 UNO R4 WiFi, USB-C cable, a 45-in-1 sensor kit (we use its RGB LED, two-colour
