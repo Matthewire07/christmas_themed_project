@@ -1058,7 +1058,16 @@ const choir = {
     this.started = true;
     for (const v of this.voices) this.wire(v);
     setInterval(() => this.tick(), 25);
+    this.ac.onstatechange = updateChoirPanel;
+    this.ac.resume();
+    this.chime();
     updateChoirPanel();
+  },
+
+  // a quick "ding ding" so you can hear the sound works before anyone sings
+  chime() {
+    const t = this.ac.currentTime + 0.05;
+    [79, 83, 86, 91].forEach((m, i) => playNote(this.ac, this.master, PARTS[3], { naughty: false, detune: 0 }, m, t + i * 0.12, 0.3));
   },
 
   wire(v) {
@@ -1208,7 +1217,10 @@ function updateChoirPanel() {
   const btn = document.getElementById("choirBtn");
   btn.textContent = !choir.started ? "\u{1F3B6} Start the choir" : choir.muted ? "Unmute the choir" : "Mute the choir";
   btn.classList.toggle("pulse", !choir.started);
+  const blocked = choir.started && choir.ac.state !== "running";
+  if (blocked) btn.textContent = "Sound is paused: click to turn it on";
   document.getElementById("nowSinging").textContent = !choir.started ? "The choir is waiting for you to press Start."
+    : blocked ? "The browser has paused the sound (" + choir.ac.state + ")."
     : choir.playing ? "Now singing: " + choir.arrangement.song.title
     : "Waiting for someone to step into view...";
   const list = document.getElementById("parts");
@@ -1227,7 +1239,12 @@ function updateChoirPanel() {
 // Start up
 // ---------------------------------------------------------------------------
 document.getElementById("cameraBtn").onclick = startCamera;
-document.getElementById("choirBtn").onclick = () => (choir.started ? choir.setMuted(!choir.muted) : choir.start(), updateChoirPanel());
+document.getElementById("choirBtn").onclick = () => {
+  if (!choir.started) choir.start();
+  else if (choir.ac.state !== "running") { choir.ac.resume(); choir.chime(); }   // the browser had paused sound
+  else choir.setMuted(!choir.muted);
+  updateChoirPanel();
+};
 document.getElementById("songSelect").onchange = e => { choir.songMode = e.target.value; if (!choir.playing) choir.pickSong(true); };
 document.getElementById("volume").oninput = e => choir.setVolume(e.target.value / 100);
 updateChoirPanel();
