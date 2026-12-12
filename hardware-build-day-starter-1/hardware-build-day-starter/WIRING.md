@@ -7,6 +7,9 @@ first.
 
 ## Current build: Santa's Naughty or Nice Choir, the stage (`sketches/choir_stage`)
 
+Picture of all of this: [wiring_diagram.png](wiring_diagram.png). If you change a pin, update
+the table below and the picture (or ask Claude to redraw it).
+
 | Part | Its pin | Board pin | Power |
 | - | - | - | - |
 | Servo (9g), Santa's arm | orange (signal) | D9 | red to 5V, brown to GND |
