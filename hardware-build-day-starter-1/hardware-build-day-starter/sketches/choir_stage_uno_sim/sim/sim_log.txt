@@ -1,167 +1,705 @@
-Loaded 7594 .text at address 0x0
-Loaded 332 .data
+Loaded 9584 .text at address 0x0
+Loaded 390 .data
       0.0 ms  INPUT   D2 <- 1
-      3.4 ms  SERIAL  GRID scrolls:    HO HO HO   
-     22.0 ms  SERVO   D9 pulse 1471 us (~89 deg)
+      0.0 ms  INPUT   A1 <- 1500 mV
+      3.5 ms  SERIAL  GRID scrolls:    HO HO HO   
+     22.0 ms  SERVO   D9 pulse 1472 us (~90 deg)
    3000.0 ms  INPUT   serial <- SCAN
-   4801.6 ms  PIN     D3 = 1
+   4801.7 ms  PIN     D3 = 1
+   4801.7 ms  PIN     D11 = 1
    4803.0 ms  SERIAL  GRID: Christmas tree
    4807.3 ms  SERIAL  LOG choir stage ready (Cirkit UNO test copy)
-   4809.6 ms  SERIAL  GRID: scan bar sweeping
+   4809.7 ms  SERIAL  GRID: scan bar sweeping
    4822.8 ms  SERVO   D9 pulse 1409 us (~83 deg)
-   4842.7 ms  SERVO   D9 pulse 1368 us (~79 deg)
+   4842.8 ms  SERVO   D9 pulse 1367 us (~79 deg)
    4862.7 ms  SERVO   D9 pulse 1306 us (~73 deg)
-   4882.6 ms  SERVO   D9 pulse 1265 us (~69 deg)
-   4902.6 ms  SERVO   D9 pulse 1202 us (~63 deg)
-   4950.5 ms  PIN     D3 = 0
-   4950.5 ms  PIN     D5 = 1
-   5002.6 ms  SERVO   D9 pulse 1245 us (~67 deg)
-   5042.7 ms  SERVO   D9 pulse 1286 us (~71 deg)
-   5101.0 ms  PIN     D3 = 1
-   5101.0 ms  PIN     D5 = 0
-   5122.8 ms  SERVO   D9 pulse 1348 us (~77 deg)
-   5202.8 ms  SERVO   D9 pulse 1410 us (~83 deg)
-   5250.5 ms  PIN     D3 = 0
-   5250.5 ms  PIN     D5 = 1
-   5282.9 ms  SERVO   D9 pulse 1471 us (~89 deg)
-   5323.0 ms  SERVO   D9 pulse 1512 us (~93 deg)
-   5383.0 ms  SERVO   D9 pulse 1553 us (~97 deg)
-   5401.0 ms  PIN     D3 = 1
-   5401.0 ms  PIN     D5 = 0
-   5423.1 ms  SERVO   D9 pulse 1595 us (~101 deg)
+   4882.7 ms  SERVO   D9 pulse 1264 us (~69 deg)
+   4902.6 ms  SERVO   D9 pulse 1203 us (~63 deg)
+   4950.6 ms  PIN     D3 = 0
+   4950.6 ms  PIN     D5 = 1
+   4950.6 ms  PIN     D10 = 1
+   4950.6 ms  PIN     D11 = 0
+   5002.7 ms  SERVO   D9 pulse 1244 us (~67 deg)
+   5062.7 ms  SERVO   D9 pulse 1285 us (~71 deg)
+   5101.1 ms  PIN     D3 = 1
+   5101.1 ms  PIN     D5 = 0
+   5101.1 ms  PIN     D10 = 0
+   5101.1 ms  PIN     D11 = 1
+   5102.8 ms  SERVO   D9 pulse 1327 us (~75 deg)
+   5162.8 ms  SERVO   D9 pulse 1368 us (~79 deg)
+   5202.9 ms  SERVO   D9 pulse 1409 us (~83 deg)
+   5250.6 ms  PIN     D3 = 0
+   5250.6 ms  PIN     D5 = 1
+   5250.6 ms  PIN     D10 = 1
+   5250.6 ms  PIN     D11 = 0
+   5262.9 ms  SERVO   D9 pulse 1450 us (~87 deg)
+   5303.0 ms  SERVO   D9 pulse 1491 us (~91 deg)
+   5363.0 ms  SERVO   D9 pulse 1532 us (~95 deg)
+   5401.1 ms  PIN     D3 = 1
+   5401.1 ms  PIN     D5 = 0
+   5401.1 ms  PIN     D10 = 0
+   5401.1 ms  PIN     D11 = 1
+   5403.1 ms  SERVO   D9 pulse 1575 us (~99 deg)
+   5483.2 ms  SERVO   D9 pulse 1636 us (~105 deg)
    5500.0 ms  INPUT   serial <- LED green
-   5501.2 ms  PIN     D3 = 0
-   5501.2 ms  PIN     D5 = 1
-   5503.0 ms  SERIAL  GRID: Christmas tree
-   5503.2 ms  SERVO   D9 pulse 1656 us (~107 deg)
-   5505.4 ms  SERIAL  GRID: smiley face (NICE)
+   5501.3 ms  PIN     D3 = 0
+   5501.3 ms  PIN     D5 = 1
+   5503.1 ms  SERIAL  GRID: Christmas tree
+   5505.5 ms  SERIAL  GRID: smiley face (NICE)
    5520.0 ms  INPUT   serial <- SERVO 155
+   5523.2 ms  SERVO   D9 pulse 1678 us (~109 deg)
    5540.0 ms  INPUT   serial <- SAY Jingle on, elf!
-   5543.2 ms  SERVO   D9 pulse 1719 us (~113 deg)
    5563.3 ms  SERVO   D9 pulse 1780 us (~119 deg)
-   5583.3 ms  SERVO   D9 pulse 1821 us (~123 deg)
+   5583.4 ms  SERVO   D9 pulse 1821 us (~123 deg)
    5603.4 ms  SERVO   D9 pulse 1862 us (~127 deg)
-   5623.4 ms  SERVO   D9 pulse 1924 us (~133 deg)
-   5643.5 ms  SERVO   D9 pulse 1966 us (~137 deg)
-   5663.6 ms  SERVO   D9 pulse 2027 us (~143 deg)
-   5683.6 ms  SERVO   D9 pulse 2069 us (~147 deg)
-   5703.7 ms  SERVO   D9 pulse 2130 us (~153 deg)
-   6704.1 ms  SERIAL  GRID scrolls:    Jingle on, elf!   
-  13603.4 ms  SERIAL  GRID: smiley face (NICE)
+   5623.5 ms  SERVO   D9 pulse 1925 us (~133 deg)
+   5663.6 ms  SERVO   D9 pulse 2028 us (~143 deg)
+   5683.6 ms  SERVO   D9 pulse 2070 us (~147 deg)
+   5703.7 ms  SERVO   D9 pulse 2131 us (~153 deg)
+   6704.2 ms  SERIAL  GRID scrolls:    Jingle on, elf!   
+  13603.5 ms  SERIAL  GRID: smiley face (NICE)
   16000.0 ms  INPUT   serial <- SCAN
-  16000.5 ms  PIN     D3 = 1
-  16000.5 ms  PIN     D5 = 0
-  16002.9 ms  SERIAL  GRID: scan bar sweeping
-  16022.9 ms  SERVO   D9 pulse 2079 us (~148 deg)
-  16042.9 ms  SERVO   D9 pulse 2038 us (~144 deg)
-  16062.8 ms  SERVO   D9 pulse 1976 us (~138 deg)
+  16000.6 ms  PIN     D3 = 1
+  16000.6 ms  PIN     D5 = 0
+  16003.0 ms  SERIAL  GRID: scan bar sweeping
+  16023.0 ms  SERVO   D9 pulse 2079 us (~148 deg)
+  16043.0 ms  SERVO   D9 pulse 2038 us (~144 deg)
+  16062.9 ms  SERVO   D9 pulse 1983 us (~139 deg)
+  16082.9 ms  SERVO   D9 pulse 1935 us (~134 deg)
   16102.8 ms  SERVO   D9 pulse 1873 us (~128 deg)
-  16122.7 ms  SERVO   D9 pulse 1831 us (~124 deg)
+  16122.8 ms  SERVO   D9 pulse 1831 us (~124 deg)
   16142.7 ms  SERVO   D9 pulse 1771 us (~118 deg)
-  16162.6 ms  SERVO   D9 pulse 1728 us (~114 deg)
+  16162.7 ms  SERVO   D9 pulse 1728 us (~114 deg)
   16182.6 ms  SERVO   D9 pulse 1666 us (~108 deg)
-  16202.5 ms  SERVO   D9 pulse 1625 us (~104 deg)
-  16222.5 ms  SERVO   D9 pulse 1563 us (~98 deg)
-  16262.4 ms  SERVO   D9 pulse 1461 us (~88 deg)
-  16282.3 ms  SERVO   D9 pulse 1420 us (~84 deg)
+  16202.6 ms  SERVO   D9 pulse 1625 us (~104 deg)
+  16222.5 ms  SERVO   D9 pulse 1564 us (~98 deg)
+  16242.5 ms  SERVO   D9 pulse 1522 us (~94 deg)
+  16262.4 ms  SERVO   D9 pulse 1460 us (~88 deg)
+  16282.4 ms  SERVO   D9 pulse 1419 us (~84 deg)
   16300.0 ms  INPUT   serial <- LED red
-  16302.3 ms  SERVO   D9 pulse 1357 us (~78 deg)
+  16302.4 ms  SERVO   D9 pulse 1357 us (~78 deg)
   16320.0 ms  INPUT   serial <- SERVO 25
-  16322.2 ms  SERVO   D9 pulse 1316 us (~74 deg)
-  16342.2 ms  SERVO   D9 pulse 1254 us (~68 deg)
-  16381.8 ms  SERIAL  GRID: Christmas tree
+  16342.3 ms  SERVO   D9 pulse 1255 us (~68 deg)
+  16362.2 ms  SERVO   D9 pulse 1213 us (~64 deg)
+  16380.1 ms  PIN     D10 = 1
+  16380.1 ms  PIN     D11 = 0
+  16381.9 ms  SERIAL  GRID: Christmas tree
   16382.1 ms  SERVO   D9 pulse 1141 us (~57 deg)
-  16384.4 ms  SERIAL  GRID: angry face (NAUGHTY)
-  16402.0 ms  SERVO   D9 pulse 1100 us (~53 deg)
-  16422.0 ms  SERVO   D9 pulse 1038 us (~47 deg)
-  16441.9 ms  SERVO   D9 pulse 996 us (~43 deg)
-  16461.9 ms  SERVO   D9 pulse 955 us (~39 deg)
-  16481.8 ms  SERVO   D9 pulse 893 us (~33 deg)
-  16521.8 ms  SERVO   D9 pulse 801 us (~24 deg)
-  20382.1 ms  SERIAL  GRID: Christmas tree
+  16384.5 ms  SERIAL  GRID: angry face (NAUGHTY)
+  16402.1 ms  SERVO   D9 pulse 1099 us (~53 deg)
+  16422.1 ms  SERVO   D9 pulse 1038 us (~47 deg)
+  16442.0 ms  SERVO   D9 pulse 996 us (~43 deg)
+  16462.0 ms  SERVO   D9 pulse 955 us (~39 deg)
+  16481.9 ms  SERVO   D9 pulse 893 us (~33 deg)
+  16501.9 ms  SERVO   D9 pulse 852 us (~29 deg)
+  16521.8 ms  SERVO   D9 pulse 800 us (~24 deg)
+  20382.3 ms  SERIAL  GRID: Christmas tree
   24000.0 ms  INPUT   serial <- SCAN  (no newline)
-  24303.4 ms  SERIAL  GRID: scan bar sweeping
-  24322.2 ms  SERVO   D9 pulse 862 us (~30 deg)
-  24342.2 ms  SERVO   D9 pulse 904 us (~34 deg)
-  24362.3 ms  SERVO   D9 pulse 965 us (~40 deg)
-  24382.4 ms  SERVO   D9 pulse 1007 us (~44 deg)
-  24402.4 ms  SERVO   D9 pulse 1069 us (~50 deg)
-  24422.5 ms  SERVO   D9 pulse 1110 us (~54 deg)
-  24442.5 ms  SERVO   D9 pulse 1183 us (~61 deg)
-  24450.5 ms  PIN     D3 = 0
-  24450.5 ms  PIN     D5 = 1
-  24522.6 ms  SERVO   D9 pulse 1244 us (~67 deg)
-  24582.7 ms  SERVO   D9 pulse 1286 us (~71 deg)
-  24601.0 ms  PIN     D3 = 1
-  24601.0 ms  PIN     D5 = 0
-  24642.7 ms  SERVO   D9 pulse 1348 us (~77 deg)
-  24722.8 ms  SERVO   D9 pulse 1409 us (~83 deg)
-  24750.5 ms  PIN     D3 = 0
-  24750.5 ms  PIN     D5 = 1
-  24782.9 ms  SERVO   D9 pulse 1451 us (~87 deg)
-  24842.9 ms  SERVO   D9 pulse 1512 us (~93 deg)
-  24901.0 ms  PIN     D3 = 1
-  24901.0 ms  PIN     D5 = 0
-  24903.0 ms  SERVO   D9 pulse 1554 us (~97 deg)
-  24943.0 ms  SERVO   D9 pulse 1595 us (~101 deg)
-  25023.1 ms  SERVO   D9 pulse 1656 us (~107 deg)
-  25050.5 ms  PIN     D3 = 0
-  25050.5 ms  PIN     D5 = 1
-  25083.2 ms  SERVO   D9 pulse 1697 us (~111 deg)
-  25123.2 ms  SERVO   D9 pulse 1739 us (~115 deg)
-  25183.3 ms  SERVO   D9 pulse 1781 us (~119 deg)
-  25201.1 ms  PIN     D3 = 1
-  25201.1 ms  PIN     D5 = 0
-  25223.2 ms  SERVO   D9 pulse 1739 us (~115 deg)
-  25283.2 ms  SERVO   D9 pulse 1697 us (~111 deg)
-  25343.2 ms  SERVO   D9 pulse 1635 us (~105 deg)
+  24301.2 ms  PIN     D10 = 0
+  24301.2 ms  PIN     D11 = 1
+  24303.5 ms  SERIAL  GRID: scan bar sweeping
+  24322.4 ms  SERVO   D9 pulse 862 us (~30 deg)
+  24342.4 ms  SERVO   D9 pulse 904 us (~34 deg)
+  24362.5 ms  SERVO   D9 pulse 965 us (~40 deg)
+  24382.5 ms  SERVO   D9 pulse 1008 us (~45 deg)
+  24402.6 ms  SERVO   D9 pulse 1068 us (~50 deg)
+  24422.6 ms  SERVO   D9 pulse 1111 us (~54 deg)
+  24442.7 ms  SERVO   D9 pulse 1183 us (~61 deg)
+  24450.6 ms  PIN     D3 = 0
+  24450.6 ms  PIN     D5 = 1
+  24450.6 ms  PIN     D10 = 1
+  24450.6 ms  PIN     D11 = 0
+  24502.8 ms  SERVO   D9 pulse 1224 us (~65 deg)
+  24582.8 ms  SERVO   D9 pulse 1285 us (~71 deg)
+  24601.1 ms  PIN     D3 = 1
+  24601.1 ms  PIN     D5 = 0
+  24601.1 ms  PIN     D10 = 0
+  24601.1 ms  PIN     D11 = 1
+  24622.9 ms  SERVO   D9 pulse 1327 us (~75 deg)
+  24682.9 ms  SERVO   D9 pulse 1368 us (~79 deg)
+  24723.0 ms  SERVO   D9 pulse 1410 us (~83 deg)
+  24750.7 ms  PIN     D3 = 0
+  24750.7 ms  PIN     D5 = 1
+  24750.7 ms  PIN     D10 = 1
+  24750.7 ms  PIN     D11 = 0
+  24783.0 ms  SERVO   D9 pulse 1451 us (~87 deg)
+  24843.1 ms  SERVO   D9 pulse 1513 us (~93 deg)
+  24901.1 ms  PIN     D3 = 1
+  24901.1 ms  PIN     D5 = 0
+  24901.1 ms  PIN     D10 = 0
+  24901.1 ms  PIN     D11 = 1
+  24923.2 ms  SERVO   D9 pulse 1574 us (~99 deg)
+  24983.2 ms  SERVO   D9 pulse 1615 us (~103 deg)
+  25023.3 ms  SERVO   D9 pulse 1656 us (~107 deg)
+  25050.7 ms  PIN     D3 = 0
+  25050.7 ms  PIN     D5 = 1
+  25050.7 ms  PIN     D10 = 1
+  25050.7 ms  PIN     D11 = 0
+  25083.3 ms  SERVO   D9 pulse 1697 us (~111 deg)
+  25123.4 ms  SERVO   D9 pulse 1739 us (~115 deg)
+  25183.4 ms  SERVO   D9 pulse 1780 us (~119 deg)
+  25201.2 ms  PIN     D3 = 1
+  25201.2 ms  PIN     D5 = 0
+  25201.2 ms  PIN     D10 = 0
+  25201.2 ms  PIN     D11 = 1
+  25223.4 ms  SERVO   D9 pulse 1739 us (~115 deg)
+  25283.4 ms  SERVO   D9 pulse 1697 us (~111 deg)
+  25323.3 ms  SERVO   D9 pulse 1656 us (~107 deg)
   25350.6 ms  PIN     D3 = 0
   25350.6 ms  PIN     D5 = 1
-  25423.1 ms  SERVO   D9 pulse 1574 us (~99 deg)
-  25483.1 ms  SERVO   D9 pulse 1533 us (~95 deg)
-  25501.1 ms  PIN     D3 = 1
-  25501.1 ms  PIN     D5 = 0
-  25523.0 ms  SERVO   D9 pulse 1491 us (~91 deg)
-  25603.0 ms  SERVO   D9 pulse 1429 us (~85 deg)
-  25643.0 ms  SERVO   D9 pulse 1388 us (~81 deg)
-  25650.6 ms  PIN     D3 = 0
-  25650.6 ms  PIN     D5 = 1
-  25722.9 ms  SERVO   D9 pulse 1327 us (~75 deg)
-  25782.9 ms  SERVO   D9 pulse 1285 us (~71 deg)
-  25801.1 ms  PIN     D3 = 1
-  25801.1 ms  PIN     D5 = 0
-  25822.9 ms  SERVO   D9 pulse 1244 us (~67 deg)
-  25882.8 ms  SERVO   D9 pulse 1202 us (~63 deg)
-  25922.8 ms  SERVO   D9 pulse 1161 us (~59 deg)
-  25950.6 ms  PIN     D3 = 0
-  25950.6 ms  PIN     D5 = 1
-  25982.8 ms  SERVO   D9 pulse 1203 us (~63 deg)
+  25350.6 ms  PIN     D10 = 1
+  25350.7 ms  PIN     D11 = 0
+  25403.3 ms  SERVO   D9 pulse 1594 us (~101 deg)
+  25443.3 ms  SERVO   D9 pulse 1553 us (~97 deg)
+  25501.2 ms  PIN     D3 = 1
+  25501.2 ms  PIN     D5 = 0
+  25501.2 ms  PIN     D10 = 0
+  25501.2 ms  PIN     D11 = 1
+  25523.2 ms  SERVO   D9 pulse 1492 us (~91 deg)
+  25583.2 ms  SERVO   D9 pulse 1450 us (~87 deg)
+  25643.1 ms  SERVO   D9 pulse 1388 us (~81 deg)
+  25650.7 ms  PIN     D3 = 0
+  25650.7 ms  PIN     D5 = 1
+  25650.7 ms  PIN     D10 = 1
+  25650.7 ms  PIN     D11 = 0
+  25703.1 ms  SERVO   D9 pulse 1347 us (~77 deg)
+  25763.1 ms  SERVO   D9 pulse 1306 us (~73 deg)
+  25801.2 ms  PIN     D3 = 1
+  25801.3 ms  PIN     D5 = 0
+  25801.3 ms  PIN     D10 = 0
+  25801.3 ms  PIN     D11 = 1
+  25803.0 ms  SERVO   D9 pulse 1265 us (~69 deg)
+  25843.0 ms  SERVO   D9 pulse 1223 us (~65 deg)
+  25903.0 ms  SERVO   D9 pulse 1182 us (~61 deg)
+  25950.8 ms  PIN     D3 = 0
+  25950.8 ms  PIN     D5 = 1
+  25950.8 ms  PIN     D10 = 1
+  25950.8 ms  PIN     D11 = 0
   26000.0 ms  INPUT   serial <- LED green  (no newline)
-  26022.9 ms  SERVO   D9 pulse 1244 us (~67 deg)
-  26082.9 ms  SERVO   D9 pulse 1286 us (~71 deg)
-  26101.2 ms  PIN     D3 = 1
-  26101.2 ms  PIN     D5 = 0
-  26123.0 ms  SERVO   D9 pulse 1327 us (~75 deg)
-  26183.0 ms  SERVO   D9 pulse 1368 us (~79 deg)
-  26223.1 ms  SERVO   D9 pulse 1409 us (~83 deg)
-  26250.7 ms  PIN     D3 = 0
-  26250.7 ms  PIN     D5 = 1
-  26283.1 ms  SERVO   D9 pulse 1451 us (~87 deg)
-  26303.9 ms  SERIAL  GRID: Christmas tree
+  26003.0 ms  SERVO   D9 pulse 1223 us (~65 deg)
+  26043.1 ms  SERVO   D9 pulse 1265 us (~69 deg)
+  26101.3 ms  PIN     D3 = 1
+  26101.3 ms  PIN     D5 = 0
+  26101.3 ms  PIN     D10 = 0
+  26101.3 ms  PIN     D11 = 1
+  26103.1 ms  SERVO   D9 pulse 1306 us (~73 deg)
+  26143.2 ms  SERVO   D9 pulse 1348 us (~77 deg)
+  26203.2 ms  SERVO   D9 pulse 1389 us (~81 deg)
+  26243.3 ms  SERVO   D9 pulse 1430 us (~85 deg)
+  26250.8 ms  PIN     D3 = 0
+  26250.8 ms  PIN     D5 = 1
+  26250.8 ms  PIN     D10 = 1
+  26250.8 ms  PIN     D11 = 0
+  26302.2 ms  PIN     D10 = 0
+  26302.2 ms  PIN     D11 = 1
+  26303.3 ms  SERVO   D9 pulse 1471 us (~89 deg)
+  26304.0 ms  SERIAL  GRID: Christmas tree
   26306.4 ms  SERIAL  GRID: smiley face (NICE)
   27000.0 ms  INPUT   serial <- SERVO 150  (no newline)
-  27322.9 ms  SERVO   D9 pulse 1533 us (~95 deg)
-  27342.9 ms  SERVO   D9 pulse 1575 us (~99 deg)
+  27322.9 ms  SERVO   D9 pulse 1532 us (~95 deg)
+  27343.0 ms  SERVO   D9 pulse 1574 us (~99 deg)
   27363.0 ms  SERVO   D9 pulse 1635 us (~105 deg)
-  27383.0 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  27383.1 ms  SERVO   D9 pulse 1678 us (~109 deg)
   27403.1 ms  SERVO   D9 pulse 1739 us (~115 deg)
-  27423.1 ms  SERVO   D9 pulse 1780 us (~119 deg)
-  27443.2 ms  SERVO   D9 pulse 1842 us (~125 deg)
-  27463.3 ms  SERVO   D9 pulse 1884 us (~129 deg)
-  27483.3 ms  SERVO   D9 pulse 1946 us (~135 deg)
-  27523.4 ms  SERVO   D9 pulse 2049 us (~145 deg)
-  27563.5 ms  SERVO   D9 pulse 2090 us (~149 deg)
+  27423.2 ms  SERVO   D9 pulse 1781 us (~119 deg)
+  27443.3 ms  SERVO   D9 pulse 1842 us (~125 deg)
+  27463.3 ms  SERVO   D9 pulse 1883 us (~129 deg)
+  27483.4 ms  SERVO   D9 pulse 1945 us (~135 deg)
+  27503.4 ms  SERVO   D9 pulse 1987 us (~139 deg)
+  27523.5 ms  SERVO   D9 pulse 2048 us (~145 deg)
+  27543.5 ms  SERVO   D9 pulse 2090 us (~149 deg)
   30304.7 ms  SERIAL  GRID: Christmas tree
+  31000.0 ms  INPUT   serial <- LED off
+  31000.9 ms  PIN     D5 = 0
+  31000.9 ms  PIN     D11 = 0
+  31600.2 ms  PIN     D11 = 1
+  32200.2 ms  PIN     D11 = 0
+  32800.3 ms  PIN     D10 = 1
   33000.0 ms  INPUT   D2 <- 0
-  33001.2 ms  SERIAL  EVENT button
+  33001.3 ms  SERIAL  EVENT button
+  33400.4 ms  PIN     D10 = 0
   33500.0 ms  INPUT   D2 <- 1
+  34000.0 ms  INPUT   A1 <- 1500 mV
+  34000.4 ms  PIN     D11 = 1
+  34010.0 ms  INPUT   A1 <- 1530 mV
+  34020.0 ms  INPUT   A1 <- 1500 mV
+  34030.0 ms  INPUT   A1 <- 1530 mV
+  34040.0 ms  INPUT   A1 <- 1500 mV
+  34050.0 ms  INPUT   A1 <- 1530 mV
+  34060.0 ms  INPUT   A1 <- 1500 mV
+  34070.0 ms  INPUT   A1 <- 1530 mV
+  34080.0 ms  INPUT   A1 <- 1500 mV
+  34090.0 ms  INPUT   A1 <- 1530 mV
+  34100.0 ms  INPUT   A1 <- 1500 mV
+  34110.0 ms  INPUT   A1 <- 1530 mV
+  34120.0 ms  INPUT   A1 <- 1500 mV
+  34130.0 ms  INPUT   A1 <- 1530 mV
+  34140.0 ms  INPUT   A1 <- 1500 mV
+  34150.0 ms  INPUT   A1 <- 1530 mV
+  34160.0 ms  INPUT   A1 <- 1500 mV
+  34170.0 ms  INPUT   A1 <- 1530 mV
+  34180.0 ms  INPUT   A1 <- 1500 mV
+  34190.0 ms  INPUT   A1 <- 1530 mV
+  34200.0 ms  INPUT   A1 <- 1500 mV
+  34210.0 ms  INPUT   A1 <- 1530 mV
+  34220.0 ms  INPUT   A1 <- 1500 mV
+  34230.0 ms  INPUT   A1 <- 1530 mV
+  34240.0 ms  INPUT   A1 <- 1500 mV
+  34250.0 ms  INPUT   A1 <- 1530 mV
+  34260.0 ms  INPUT   A1 <- 1500 mV
+  34270.0 ms  INPUT   A1 <- 1530 mV
+  34280.0 ms  INPUT   A1 <- 1500 mV
+  34290.0 ms  INPUT   A1 <- 1530 mV
+  34300.0 ms  INPUT   A1 <- 1500 mV
+  34310.0 ms  INPUT   A1 <- 1530 mV
+  34320.0 ms  INPUT   A1 <- 1500 mV
+  34330.0 ms  INPUT   A1 <- 1530 mV
+  34340.0 ms  INPUT   A1 <- 1500 mV
+  34350.0 ms  INPUT   A1 <- 1530 mV
+  34360.0 ms  INPUT   A1 <- 1500 mV
+  34370.0 ms  INPUT   A1 <- 1530 mV
+  34380.0 ms  INPUT   A1 <- 1500 mV
+  34390.0 ms  INPUT   A1 <- 1530 mV
+  34400.0 ms  INPUT   A1 <- 1500 mV
+  34410.0 ms  INPUT   A1 <- 1530 mV
+  34420.0 ms  INPUT   A1 <- 1500 mV
+  34430.0 ms  INPUT   A1 <- 1530 mV
+  34440.0 ms  INPUT   A1 <- 1500 mV
+  34450.0 ms  INPUT   A1 <- 1530 mV
+  34460.0 ms  INPUT   A1 <- 1500 mV
+  34470.0 ms  INPUT   A1 <- 1530 mV
+  34480.0 ms  INPUT   A1 <- 1500 mV
+  34490.0 ms  INPUT   A1 <- 1530 mV
+  34500.0 ms  INPUT   A1 <- 1500 mV
+  34510.0 ms  INPUT   A1 <- 1530 mV
+  34520.0 ms  INPUT   A1 <- 1500 mV
+  34530.0 ms  INPUT   A1 <- 1530 mV
+  34540.0 ms  INPUT   A1 <- 1500 mV
+  34550.0 ms  INPUT   A1 <- 1530 mV
+  34560.0 ms  INPUT   A1 <- 1500 mV
+  34570.0 ms  INPUT   A1 <- 1530 mV
+  34580.0 ms  INPUT   A1 <- 1500 mV
+  34590.0 ms  INPUT   A1 <- 1530 mV
+  34600.0 ms  INPUT   A1 <- 1500 mV
+  34600.4 ms  PIN     D11 = 0
+  34610.0 ms  INPUT   A1 <- 1530 mV
+  34620.0 ms  INPUT   A1 <- 1500 mV
+  34630.0 ms  INPUT   A1 <- 1530 mV
+  34640.0 ms  INPUT   A1 <- 1500 mV
+  34650.0 ms  INPUT   A1 <- 1530 mV
+  34660.0 ms  INPUT   A1 <- 1500 mV
+  34670.0 ms  INPUT   A1 <- 1530 mV
+  34680.0 ms  INPUT   A1 <- 1500 mV
+  34690.0 ms  INPUT   A1 <- 1530 mV
+  34700.0 ms  INPUT   A1 <- 1500 mV
+  34710.0 ms  INPUT   A1 <- 1530 mV
+  34720.0 ms  INPUT   A1 <- 1500 mV
+  34730.0 ms  INPUT   A1 <- 1530 mV
+  34740.0 ms  INPUT   A1 <- 1500 mV
+  34750.0 ms  INPUT   A1 <- 1530 mV
+  34760.0 ms  INPUT   A1 <- 1500 mV
+  34770.0 ms  INPUT   A1 <- 1530 mV
+  34780.0 ms  INPUT   A1 <- 1500 mV
+  34790.0 ms  INPUT   A1 <- 1530 mV
+  34800.0 ms  INPUT   A1 <- 1500 mV
+  34810.0 ms  INPUT   A1 <- 1530 mV
+  34820.0 ms  INPUT   A1 <- 1500 mV
+  34830.0 ms  INPUT   A1 <- 1530 mV
+  34840.0 ms  INPUT   A1 <- 1500 mV
+  34850.0 ms  INPUT   A1 <- 1530 mV
+  34860.0 ms  INPUT   A1 <- 1500 mV
+  34870.0 ms  INPUT   A1 <- 1530 mV
+  34880.0 ms  INPUT   A1 <- 1500 mV
+  34890.0 ms  INPUT   A1 <- 1530 mV
+  34900.0 ms  INPUT   A1 <- 1500 mV
+  34910.0 ms  INPUT   A1 <- 1530 mV
+  34920.0 ms  INPUT   A1 <- 1500 mV
+  34930.0 ms  INPUT   A1 <- 1530 mV
+  34940.0 ms  INPUT   A1 <- 1500 mV
+  34950.0 ms  INPUT   A1 <- 1530 mV
+  34960.0 ms  INPUT   A1 <- 1500 mV
+  34970.0 ms  INPUT   A1 <- 1530 mV
+  34980.0 ms  INPUT   A1 <- 1500 mV
+  34990.0 ms  INPUT   A1 <- 1530 mV
+  35000.0 ms  INPUT   A1 <- 1500 mV
+  35010.0 ms  INPUT   A1 <- 1530 mV
+  35020.0 ms  INPUT   A1 <- 1500 mV
+  35030.0 ms  INPUT   A1 <- 1530 mV
+  35040.0 ms  INPUT   A1 <- 1500 mV
+  35050.0 ms  INPUT   A1 <- 1530 mV
+  35060.0 ms  INPUT   A1 <- 1500 mV
+  35070.0 ms  INPUT   A1 <- 1530 mV
+  35080.0 ms  INPUT   A1 <- 1500 mV
+  35090.0 ms  INPUT   A1 <- 1530 mV
+  35100.0 ms  INPUT   A1 <- 1500 mV
+  35110.0 ms  INPUT   A1 <- 1530 mV
+  35120.0 ms  INPUT   A1 <- 1500 mV
+  35130.0 ms  INPUT   A1 <- 1530 mV
+  35140.0 ms  INPUT   A1 <- 1500 mV
+  35150.0 ms  INPUT   A1 <- 1530 mV
+  35160.0 ms  INPUT   A1 <- 1500 mV
+  35170.0 ms  INPUT   A1 <- 1530 mV
+  35180.0 ms  INPUT   A1 <- 1500 mV
+  35190.0 ms  INPUT   A1 <- 1530 mV
+  35200.0 ms  INPUT   A1 <- 1500 mV
+  35200.6 ms  PIN     D10 = 1
+  35210.0 ms  INPUT   A1 <- 1530 mV
+  35220.0 ms  INPUT   A1 <- 1500 mV
+  35230.0 ms  INPUT   A1 <- 1530 mV
+  35240.0 ms  INPUT   A1 <- 1500 mV
+  35250.0 ms  INPUT   A1 <- 1530 mV
+  35260.0 ms  INPUT   A1 <- 1500 mV
+  35270.0 ms  INPUT   A1 <- 1530 mV
+  35280.0 ms  INPUT   A1 <- 1500 mV
+  35290.0 ms  INPUT   A1 <- 1530 mV
+  35300.0 ms  INPUT   A1 <- 1500 mV
+  35310.0 ms  INPUT   A1 <- 1530 mV
+  35320.0 ms  INPUT   A1 <- 1500 mV
+  35330.0 ms  INPUT   A1 <- 1530 mV
+  35340.0 ms  INPUT   A1 <- 1500 mV
+  35350.0 ms  INPUT   A1 <- 1530 mV
+  35360.0 ms  INPUT   A1 <- 1500 mV
+  35370.0 ms  INPUT   A1 <- 1530 mV
+  35380.0 ms  INPUT   A1 <- 1500 mV
+  35390.0 ms  INPUT   A1 <- 1530 mV
+  35400.0 ms  INPUT   A1 <- 1500 mV
+  35410.0 ms  INPUT   A1 <- 1530 mV
+  35420.0 ms  INPUT   A1 <- 1500 mV
+  35430.0 ms  INPUT   A1 <- 1530 mV
+  35440.0 ms  INPUT   A1 <- 1500 mV
+  35450.0 ms  INPUT   A1 <- 1530 mV
+  35460.0 ms  INPUT   A1 <- 1500 mV
+  35470.0 ms  INPUT   A1 <- 1530 mV
+  35480.0 ms  INPUT   A1 <- 1500 mV
+  35490.0 ms  INPUT   A1 <- 1530 mV
+  35500.0 ms  INPUT   A1 <- 1500 mV
+  35510.0 ms  INPUT   A1 <- 1530 mV
+  35520.0 ms  INPUT   A1 <- 1500 mV
+  35530.0 ms  INPUT   A1 <- 1530 mV
+  35540.0 ms  INPUT   A1 <- 1500 mV
+  35550.0 ms  INPUT   A1 <- 1530 mV
+  35560.0 ms  INPUT   A1 <- 1500 mV
+  35570.0 ms  INPUT   A1 <- 1530 mV
+  35580.0 ms  INPUT   A1 <- 1500 mV
+  35590.0 ms  INPUT   A1 <- 1530 mV
+  35600.0 ms  INPUT   A1 <- 1500 mV
+  35610.0 ms  INPUT   A1 <- 1530 mV
+  35620.0 ms  INPUT   A1 <- 1500 mV
+  35630.0 ms  INPUT   A1 <- 1530 mV
+  35640.0 ms  INPUT   A1 <- 1500 mV
+  35650.0 ms  INPUT   A1 <- 1530 mV
+  35660.0 ms  INPUT   A1 <- 1500 mV
+  35670.0 ms  INPUT   A1 <- 1530 mV
+  35680.0 ms  INPUT   A1 <- 1500 mV
+  35690.0 ms  INPUT   A1 <- 1530 mV
+  35700.0 ms  INPUT   A1 <- 1500 mV
+  35710.0 ms  INPUT   A1 <- 1530 mV
+  35720.0 ms  INPUT   A1 <- 1500 mV
+  35730.0 ms  INPUT   A1 <- 1530 mV
+  35740.0 ms  INPUT   A1 <- 1500 mV
+  35750.0 ms  INPUT   A1 <- 1530 mV
+  35760.0 ms  INPUT   A1 <- 1500 mV
+  35770.0 ms  INPUT   A1 <- 1530 mV
+  35780.0 ms  INPUT   A1 <- 1500 mV
+  35790.0 ms  INPUT   A1 <- 1530 mV
+  35800.0 ms  INPUT   A1 <- 1500 mV
+  35800.6 ms  PIN     D10 = 0
+  35810.0 ms  INPUT   A1 <- 1530 mV
+  35820.0 ms  INPUT   A1 <- 1500 mV
+  35830.0 ms  INPUT   A1 <- 1530 mV
+  35840.0 ms  INPUT   A1 <- 1500 mV
+  35850.0 ms  INPUT   A1 <- 1530 mV
+  35860.0 ms  INPUT   A1 <- 1500 mV
+  35870.0 ms  INPUT   A1 <- 1530 mV
+  35880.0 ms  INPUT   A1 <- 1500 mV
+  35890.0 ms  INPUT   A1 <- 1530 mV
+  35900.0 ms  INPUT   A1 <- 1500 mV
+  35910.0 ms  INPUT   A1 <- 1530 mV
+  35920.0 ms  INPUT   A1 <- 1500 mV
+  35930.0 ms  INPUT   A1 <- 1530 mV
+  35940.0 ms  INPUT   A1 <- 1500 mV
+  35950.0 ms  INPUT   A1 <- 1530 mV
+  35960.0 ms  INPUT   A1 <- 1500 mV
+  35970.0 ms  INPUT   A1 <- 1530 mV
+  35980.0 ms  INPUT   A1 <- 1500 mV
+  35990.0 ms  INPUT   A1 <- 1530 mV
+  36000.0 ms  INPUT   A1 <- 1500 mV
+  36000.0 ms  INPUT   A1 <- 1500 mV
+  36010.0 ms  INPUT   A1 <- 2300 mV
+  36020.0 ms  INPUT   A1 <- 1500 mV
+  36030.0 ms  INPUT   A1 <- 2300 mV
+  36040.0 ms  INPUT   A1 <- 1500 mV
+  36050.0 ms  INPUT   A1 <- 2300 mV
+  36060.0 ms  INPUT   A1 <- 1500 mV
+  36070.0 ms  INPUT   A1 <- 2300 mV
+  36080.0 ms  INPUT   A1 <- 1500 mV
+  36090.0 ms  INPUT   A1 <- 2300 mV
+  36100.0 ms  INPUT   A1 <- 1500 mV
+  36110.0 ms  INPUT   A1 <- 2300 mV
+  36120.0 ms  INPUT   A1 <- 1500 mV
+  36130.0 ms  INPUT   A1 <- 2300 mV
+  36140.0 ms  INPUT   A1 <- 1500 mV
+  36150.0 ms  INPUT   A1 <- 2300 mV
+  36160.0 ms  INPUT   A1 <- 1500 mV
+  36170.0 ms  INPUT   A1 <- 2300 mV
+  36180.0 ms  INPUT   A1 <- 1500 mV
+  36190.0 ms  INPUT   A1 <- 2300 mV
+  36200.0 ms  INPUT   A1 <- 1500 mV
+  36210.0 ms  INPUT   A1 <- 2300 mV
+  36220.0 ms  INPUT   A1 <- 1500 mV
+  36230.0 ms  INPUT   A1 <- 2300 mV
+  36240.0 ms  INPUT   A1 <- 1500 mV
+  36250.0 ms  INPUT   A1 <- 2300 mV
+  36260.0 ms  INPUT   A1 <- 1500 mV
+  36270.0 ms  INPUT   A1 <- 2300 mV
+  36280.0 ms  INPUT   A1 <- 1500 mV
+  36290.0 ms  INPUT   A1 <- 2300 mV
+  36300.0 ms  INPUT   A1 <- 1500 mV
+  36310.0 ms  INPUT   A1 <- 2300 mV
+  36320.0 ms  INPUT   A1 <- 1500 mV
+  36330.0 ms  INPUT   A1 <- 2300 mV
+  36340.0 ms  INPUT   A1 <- 1500 mV
+  36350.0 ms  INPUT   A1 <- 2300 mV
+  36360.0 ms  INPUT   A1 <- 1500 mV
+  36370.0 ms  INPUT   A1 <- 2300 mV
+  36380.0 ms  INPUT   A1 <- 1500 mV
+  36390.0 ms  INPUT   A1 <- 2300 mV
+  36400.0 ms  INPUT   A1 <- 1500 mV
+  36400.7 ms  PIN     D11 = 1
+  36410.0 ms  INPUT   A1 <- 2300 mV
+  36420.0 ms  INPUT   A1 <- 1500 mV
+  36430.0 ms  INPUT   A1 <- 2300 mV
+  36440.0 ms  INPUT   A1 <- 1500 mV
+  36450.0 ms  INPUT   A1 <- 2300 mV
+  36460.0 ms  INPUT   A1 <- 1500 mV
+  36470.0 ms  INPUT   A1 <- 2300 mV
+  36480.0 ms  INPUT   A1 <- 1500 mV
+  36490.0 ms  INPUT   A1 <- 2300 mV
+  36500.0 ms  INPUT   A1 <- 1500 mV
+  36510.0 ms  INPUT   A1 <- 2300 mV
+  36520.0 ms  INPUT   A1 <- 1500 mV
+  36530.0 ms  INPUT   A1 <- 2300 mV
+  36540.0 ms  INPUT   A1 <- 1500 mV
+  36541.1 ms  SERIAL  EVENT loud level=164
+  36544.5 ms  SERIAL  GRID: music note (the room sang up)
+  36550.0 ms  INPUT   A1 <- 2300 mV
+  36560.0 ms  INPUT   A1 <- 1500 mV
+  36570.0 ms  INPUT   A1 <- 2300 mV
+  36580.0 ms  INPUT   A1 <- 1500 mV
+  36590.0 ms  INPUT   A1 <- 2300 mV
+  36600.0 ms  INPUT   A1 <- 1500 mV
+  36610.0 ms  INPUT   A1 <- 2300 mV
+  36620.0 ms  INPUT   A1 <- 1500 mV
+  36630.0 ms  INPUT   A1 <- 2300 mV
+  36640.0 ms  INPUT   A1 <- 1500 mV
+  36650.0 ms  INPUT   A1 <- 2300 mV
+  36660.0 ms  INPUT   A1 <- 1500 mV
+  36670.0 ms  INPUT   A1 <- 2300 mV
+  36680.0 ms  INPUT   A1 <- 1500 mV
+  36690.0 ms  INPUT   A1 <- 2300 mV
+  36700.0 ms  INPUT   A1 <- 1500 mV
+  36710.0 ms  INPUT   A1 <- 2300 mV
+  36720.0 ms  INPUT   A1 <- 1500 mV
+  36730.0 ms  INPUT   A1 <- 2300 mV
+  36740.0 ms  INPUT   A1 <- 1500 mV
+  36750.0 ms  INPUT   A1 <- 2300 mV
+  36760.0 ms  INPUT   A1 <- 1500 mV
+  36770.0 ms  INPUT   A1 <- 2300 mV
+  36780.0 ms  INPUT   A1 <- 1500 mV
+  36790.0 ms  INPUT   A1 <- 2300 mV
+  36800.0 ms  INPUT   A1 <- 1500 mV
+  36810.0 ms  INPUT   A1 <- 2300 mV
+  36820.0 ms  INPUT   A1 <- 1500 mV
+  36830.0 ms  INPUT   A1 <- 2300 mV
+  36840.0 ms  INPUT   A1 <- 1500 mV
+  36850.0 ms  INPUT   A1 <- 2300 mV
+  36860.0 ms  INPUT   A1 <- 1500 mV
+  36870.0 ms  INPUT   A1 <- 2300 mV
+  36880.0 ms  INPUT   A1 <- 1500 mV
+  36890.0 ms  INPUT   A1 <- 2300 mV
+  36900.0 ms  INPUT   A1 <- 1500 mV
+  36910.0 ms  INPUT   A1 <- 2300 mV
+  36920.0 ms  INPUT   A1 <- 1500 mV
+  36930.0 ms  INPUT   A1 <- 2300 mV
+  36940.0 ms  INPUT   A1 <- 1500 mV
+  36950.0 ms  INPUT   A1 <- 2300 mV
+  36960.0 ms  INPUT   A1 <- 1500 mV
+  36970.0 ms  INPUT   A1 <- 2300 mV
+  36980.0 ms  INPUT   A1 <- 1500 mV
+  36990.0 ms  INPUT   A1 <- 2300 mV
+  37000.0 ms  INPUT   A1 <- 1500 mV
+  37000.8 ms  PIN     D11 = 0
+  37600.8 ms  PIN     D10 = 1
+  38200.9 ms  PIN     D10 = 0
+  38541.8 ms  SERIAL  GRID: Christmas tree
+  38800.9 ms  PIN     D11 = 1
+  39000.0 ms  INPUT   A1 <- 1500 mV
+  39010.0 ms  INPUT   A1 <- 2300 mV
+  39020.0 ms  INPUT   A1 <- 1500 mV
+  39030.0 ms  INPUT   A1 <- 2300 mV
+  39040.0 ms  INPUT   A1 <- 1500 mV
+  39050.0 ms  INPUT   A1 <- 2300 mV
+  39060.0 ms  INPUT   A1 <- 1500 mV
+  39070.0 ms  INPUT   A1 <- 2300 mV
+  39080.0 ms  INPUT   A1 <- 1500 mV
+  39090.0 ms  INPUT   A1 <- 2300 mV
+  39100.0 ms  INPUT   A1 <- 1500 mV
+  39110.0 ms  INPUT   A1 <- 2300 mV
+  39120.0 ms  INPUT   A1 <- 1500 mV
+  39130.0 ms  INPUT   A1 <- 2300 mV
+  39140.0 ms  INPUT   A1 <- 1500 mV
+  39150.0 ms  INPUT   A1 <- 2300 mV
+  39160.0 ms  INPUT   A1 <- 1500 mV
+  39170.0 ms  INPUT   A1 <- 2300 mV
+  39180.0 ms  INPUT   A1 <- 1500 mV
+  39190.0 ms  INPUT   A1 <- 2300 mV
+  39200.0 ms  INPUT   A1 <- 1500 mV
+  39210.0 ms  INPUT   A1 <- 2300 mV
+  39220.0 ms  INPUT   A1 <- 1500 mV
+  39230.0 ms  INPUT   A1 <- 2300 mV
+  39240.0 ms  INPUT   A1 <- 1500 mV
+  39250.0 ms  INPUT   A1 <- 2300 mV
+  39260.0 ms  INPUT   A1 <- 1500 mV
+  39270.0 ms  INPUT   A1 <- 2300 mV
+  39280.0 ms  INPUT   A1 <- 1500 mV
+  39290.0 ms  INPUT   A1 <- 2300 mV
+  39300.0 ms  INPUT   A1 <- 1500 mV
+  39401.0 ms  PIN     D11 = 0
+  40001.1 ms  PIN     D10 = 1
+  40601.2 ms  PIN     D10 = 0
+  41201.2 ms  PIN     D11 = 1
+  41801.3 ms  PIN     D11 = 0
+  42401.3 ms  PIN     D10 = 1
+  43001.4 ms  PIN     D10 = 0
+  43601.5 ms  PIN     D11 = 1
+  44000.0 ms  INPUT   A1 <- 1500 mV
+  44010.0 ms  INPUT   A1 <- 2300 mV
+  44020.0 ms  INPUT   A1 <- 1500 mV
+  44030.0 ms  INPUT   A1 <- 2300 mV
+  44040.0 ms  INPUT   A1 <- 1500 mV
+  44050.0 ms  INPUT   A1 <- 2300 mV
+  44060.0 ms  INPUT   A1 <- 1500 mV
+  44070.0 ms  INPUT   A1 <- 2300 mV
+  44080.0 ms  INPUT   A1 <- 1500 mV
+  44090.0 ms  INPUT   A1 <- 2300 mV
+  44100.0 ms  INPUT   A1 <- 1500 mV
+  44110.0 ms  INPUT   A1 <- 2300 mV
+  44120.0 ms  INPUT   A1 <- 1500 mV
+  44130.0 ms  INPUT   A1 <- 2300 mV
+  44140.0 ms  INPUT   A1 <- 1500 mV
+  44150.0 ms  INPUT   A1 <- 2300 mV
+  44160.0 ms  INPUT   A1 <- 1500 mV
+  44170.0 ms  INPUT   A1 <- 2300 mV
+  44180.0 ms  INPUT   A1 <- 1500 mV
+  44190.0 ms  INPUT   A1 <- 2300 mV
+  44200.0 ms  INPUT   A1 <- 1500 mV
+  44201.5 ms  PIN     D11 = 0
+  44210.0 ms  INPUT   A1 <- 2300 mV
+  44220.0 ms  INPUT   A1 <- 1500 mV
+  44230.0 ms  INPUT   A1 <- 2300 mV
+  44240.0 ms  INPUT   A1 <- 1500 mV
+  44250.0 ms  INPUT   A1 <- 2300 mV
+  44260.0 ms  INPUT   A1 <- 1500 mV
+  44270.0 ms  INPUT   A1 <- 2300 mV
+  44280.0 ms  INPUT   A1 <- 1500 mV
+  44290.0 ms  INPUT   A1 <- 2300 mV
+  44300.0 ms  INPUT   A1 <- 1500 mV
+  44310.0 ms  INPUT   A1 <- 2300 mV
+  44320.0 ms  INPUT   A1 <- 1500 mV
+  44330.0 ms  INPUT   A1 <- 2300 mV
+  44340.0 ms  INPUT   A1 <- 1500 mV
+  44350.0 ms  INPUT   A1 <- 2300 mV
+  44360.0 ms  INPUT   A1 <- 1500 mV
+  44370.0 ms  INPUT   A1 <- 2300 mV
+  44380.0 ms  INPUT   A1 <- 1500 mV
+  44390.0 ms  INPUT   A1 <- 2300 mV
+  44400.0 ms  INPUT   A1 <- 1500 mV
+  44410.0 ms  INPUT   A1 <- 2300 mV
+  44420.0 ms  INPUT   A1 <- 1500 mV
+  44430.0 ms  INPUT   A1 <- 2300 mV
+  44440.0 ms  INPUT   A1 <- 1500 mV
+  44450.0 ms  INPUT   A1 <- 2300 mV
+  44460.0 ms  INPUT   A1 <- 1500 mV
+  44470.0 ms  INPUT   A1 <- 2300 mV
+  44480.0 ms  INPUT   A1 <- 1500 mV
+  44490.0 ms  INPUT   A1 <- 2300 mV
+  44500.0 ms  INPUT   A1 <- 1500 mV
+  44510.0 ms  INPUT   A1 <- 2300 mV
+  44520.0 ms  INPUT   A1 <- 1500 mV
+  44530.0 ms  INPUT   A1 <- 2300 mV
+  44540.0 ms  INPUT   A1 <- 1500 mV
+  44544.6 ms  SERIAL  EVENT loud level=164
+  44548.1 ms  SERIAL  GRID: music note (the room sang up)
+  44550.0 ms  INPUT   A1 <- 2300 mV
+  44560.0 ms  INPUT   A1 <- 1500 mV
+  44570.0 ms  INPUT   A1 <- 2300 mV
+  44580.0 ms  INPUT   A1 <- 1500 mV
+  44590.0 ms  INPUT   A1 <- 2300 mV
+  44600.0 ms  INPUT   A1 <- 1500 mV
+  44610.0 ms  INPUT   A1 <- 2300 mV
+  44620.0 ms  INPUT   A1 <- 1500 mV
+  44630.0 ms  INPUT   A1 <- 2300 mV
+  44640.0 ms  INPUT   A1 <- 1500 mV
+  44650.0 ms  INPUT   A1 <- 2300 mV
+  44660.0 ms  INPUT   A1 <- 1500 mV
+  44670.0 ms  INPUT   A1 <- 2300 mV
+  44680.0 ms  INPUT   A1 <- 1500 mV
+  44690.0 ms  INPUT   A1 <- 2300 mV
+  44700.0 ms  INPUT   A1 <- 1500 mV
+  44710.0 ms  INPUT   A1 <- 2300 mV
+  44720.0 ms  INPUT   A1 <- 1500 mV
+  44730.0 ms  INPUT   A1 <- 2300 mV
+  44740.0 ms  INPUT   A1 <- 1500 mV
+  44750.0 ms  INPUT   A1 <- 2300 mV
+  44760.0 ms  INPUT   A1 <- 1500 mV
+  44770.0 ms  INPUT   A1 <- 2300 mV
+  44780.0 ms  INPUT   A1 <- 1500 mV
+  44790.0 ms  INPUT   A1 <- 2300 mV
+  44800.0 ms  INPUT   A1 <- 1500 mV
+  44800.5 ms  PIN     D10 = 1
+  44810.0 ms  INPUT   A1 <- 2300 mV
+  44820.0 ms  INPUT   A1 <- 1500 mV
+  44830.0 ms  INPUT   A1 <- 2300 mV
+  44840.0 ms  INPUT   A1 <- 1500 mV
+  44850.0 ms  INPUT   A1 <- 2300 mV
+  44860.0 ms  INPUT   A1 <- 1500 mV
+  44870.0 ms  INPUT   A1 <- 2300 mV
+  44880.0 ms  INPUT   A1 <- 1500 mV
+  44890.0 ms  INPUT   A1 <- 2300 mV
+  44900.0 ms  INPUT   A1 <- 1500 mV
+  44910.0 ms  INPUT   A1 <- 2300 mV
+  44920.0 ms  INPUT   A1 <- 1500 mV
+  44930.0 ms  INPUT   A1 <- 2300 mV
+  44940.0 ms  INPUT   A1 <- 1500 mV
+  44950.0 ms  INPUT   A1 <- 2300 mV
+  44960.0 ms  INPUT   A1 <- 1500 mV
+  44970.0 ms  INPUT   A1 <- 2300 mV
+  44980.0 ms  INPUT   A1 <- 1500 mV
+  44990.0 ms  INPUT   A1 <- 2300 mV
+  45000.0 ms  INPUT   A1 <- 1500 mV
+  45010.0 ms  INPUT   A1 <- 2300 mV
+  45020.0 ms  INPUT   A1 <- 1500 mV
+  45030.0 ms  INPUT   A1 <- 2300 mV
+  45040.0 ms  INPUT   A1 <- 1500 mV
+  45050.0 ms  INPUT   A1 <- 2300 mV
+  45060.0 ms  INPUT   A1 <- 1500 mV
+  45070.0 ms  INPUT   A1 <- 2300 mV
+  45080.0 ms  INPUT   A1 <- 1500 mV
+  45090.0 ms  INPUT   A1 <- 2300 mV
+  45100.0 ms  INPUT   A1 <- 1500 mV
+  45110.0 ms  INPUT   A1 <- 2300 mV
+  45120.0 ms  INPUT   A1 <- 1500 mV
+  45130.0 ms  INPUT   A1 <- 2300 mV
+  45140.0 ms  INPUT   A1 <- 1500 mV
+  45150.0 ms  INPUT   A1 <- 2300 mV
+  45160.0 ms  INPUT   A1 <- 1500 mV
+  45170.0 ms  INPUT   A1 <- 2300 mV
+  45180.0 ms  INPUT   A1 <- 1500 mV
+  45190.0 ms  INPUT   A1 <- 2300 mV
+  45200.0 ms  INPUT   A1 <- 1500 mV
+  45400.6 ms  PIN     D10 = 0
+  46000.7 ms  PIN     D11 = 1
+  46545.5 ms  SERIAL  GRID: Christmas tree
+  46600.7 ms  PIN     D11 = 0
+  47200.8 ms  PIN     D10 = 1
+  47800.9 ms  PIN     D10 = 0
