@@ -131,9 +131,10 @@ You can still build a whole gadget:
 
 Our project: the laptop webcam gives everyone a NICE or NAUGHTY Christmas mask
 and a character name, and each person adds a voice to a carol. Claude is Santa's
-List judge, and the board is the stage: the LED flashes red and green while
-Claude decides, then shows green or red, Santa's cardboard arm points at the
-verdict and the grid scrolls Claude's line.
+List judge, and the board is the stage: while Claude decides, the LED flashes
+red and green, a scan bar sweeps the LED grid and Santa's cardboard arm swings to
+and fro; then the LED goes green or red, the grid shows a smiley (NICE) or angry
+(NAUGHTY) face, the arm points at the verdict and the grid scrolls Claude's line.
 
 1. Upload the stage sketch: `python upload.py sketches/choir_stage`
 2. Start the bridge with the camera page: `python bridge/bridge.py --choir`

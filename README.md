@@ -8,16 +8,25 @@ domain) through its buzzer.
 * **Building in Cirkit Designer with the Claude browser extension?** [EXTENSION_INSTRUCTIONS.md](EXTENSION_INSTRUCTIONS.md).
 * **Kit is missing a part?** Send Claude the list of components that *are* available, and the design can be adapted or replaced.
 
-## ⭐ Build Day (UNO R4 WiFi) — start here
-The actual event uses an **Arduino UNO R4 WiFi** and the workshop starter kit in
-[`hardware-build-day-starter-1/hardware-build-day-starter`](hardware-build-day-starter-1/hardware-build-day-starter/).
-The recommended build, **Santa's Naughty or Nice Detector: Build Day edition**, is in
-[`sketches/naughty_or_nice`](hardware-build-day-starter-1/hardware-build-day-starter/sketches/naughty_or_nice/) with a
-step-by-step [BUILD_GUIDE.md](hardware-build-day-starter-1/hardware-build-day-starter/sketches/naughty_or_nice/BUILD_GUIDE.md).
-It uses the built-in LED grid for faces and text, Claude as Santa through the kit's bridge
-(`bridge/santa_personality.txt`), the kit's standard pins, and R4-safe 1 kΩ LED resistors. The original four projects
-below were designed for an UNO R3 and also compile for the R4 unchanged; on an R4, use 1 kΩ LED resistors and a
-transistor-driven buzzer.
+## ⭐ Build Day (UNO R4 WiFi) — start here: Santa's Naughty or Nice Choir
+The team's final project combines both teammates' ideas, inside the workshop kit at
+[`hardware-build-day-starter-1/hardware-build-day-starter`](hardware-build-day-starter-1/hardware-build-day-starter/)
+(see its README, section "The Naughty or Nice Choir"):
+
+* **Laptop** ([`web/index.html`](hardware-build-day-starter-1/hardware-build-day-starter/web/index.html)): the webcam
+  finds each face, gives it a NICE/NAUGHTY Christmas mask and name, and every judged person sings a part of a carol
+  (NAUGHTY voices sing off-key).
+* **Claude** (through `bridge/bridge.py --choir` and `bridge/personality_choir.txt`) is Santa's List judge.
+* **Board** ([`sketches/choir_stage`](hardware-build-day-starter-1/hardware-build-day-starter/sketches/choir_stage/)) is
+  the stage: while Claude decides, the RGB LED flashes, a scan bar sweeps the LED grid and Santa's arm swings; then a
+  smiley or angry face, green or red light, the arm points at the verdict and Claude's line scrolls. The scan, swing
+  and faces come from our Naughty or Nice Detector
+  ([`sketches/naughty_or_nice`](hardware-build-day-starter-1/hardware-build-day-starter/sketches/naughty_or_nice/),
+  which also works on its own with the HC-SR04 sensor; see its BUILD_GUIDE.md).
+
+Run it: `python upload.py sketches/choir_stage`, then `python bridge/bridge.py --choir`, then open
+http://127.0.0.1:8000 in Chrome or Edge. The original four projects below were designed for an UNO R3 and also compile
+for the R4; on an R4, use 1 kΩ LED resistors and a transistor-driven buzzer.
 
 | # | Project | One-liner | Folder |
 |---|---|---|---|

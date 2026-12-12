@@ -40,7 +40,11 @@ bridge/bridge.py --choir (serves web/ on 127.0.0.1:8000, asks claude -p)
   as board events; a person arriving during the cooldown gets an instant random
   verdict (LED and SERVO, no SAY) instead of a Claude call.
 - `sketches/choir_stage/choir_stage.ino` is the starter sketch plus `SCAN`
-  (flash red and green, "?" on the grid) and a Christmas tree between people.
+  (flash red and green, a scan bar sweeping the grid, Santa's arm swinging
+  gently between 60 and 120 degrees), a NICE smiley or NAUGHTY angry face on
+  `LED green` / `LED red`, and a Christmas tree between people. The scan bar,
+  swing and faces come from the team's Naughty or Nice Detector
+  (`sketches/naughty_or_nice`, which also works on its own with the HC-SR04).
 
 ### Serial protocol (plain text lines, 115200 baud)
 
@@ -52,7 +56,7 @@ bridge/bridge.py --choir (serves web/ on 127.0.0.1:8000, asks claude -p)
 | laptop -> board | `SERVO <0-180>` | move the servo |
 | laptop -> board | `LED <colour>` | off, red, green, blue, yellow, purple or white |
 | laptop -> board | `BEEP <ms>` | buzzer, only if a transistor-driven buzzer is fitted |
-| laptop -> board | `SCAN` | choir sketch only: flash red and green until the next `LED` |
+| laptop -> board | `SCAN` | choir sketch only: flash red and green, sweep the grid and swing the arm until the next `LED` |
 
 Add new event names and `key=value` readings freely. Keep the line format.
 

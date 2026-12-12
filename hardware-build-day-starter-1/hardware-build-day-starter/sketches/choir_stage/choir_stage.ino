@@ -2,12 +2,17 @@
   Naughty or Nice Choir: the stage. For the Arduino UNO R4 WiFi.
 
   Works with "python bridge/bridge.py --choir" on the laptop. The camera page
-  spots a new person, the bridge sends SCAN (the LED flashes red and green and
-  the grid shows "?"), asks Claude for a verdict, then sends:
-    LED green / LED red      the verdict colour (stops the flashing)
+  spots a new person, the bridge sends SCAN (the LED flashes red and green, a
+  scan bar sweeps across the grid and Santa's arm swings to and fro), asks
+  Claude for a verdict, then sends:
+    LED green / LED red      the verdict colour (stops the scan) and a NICE
+                             smiley or NAUGHTY angry face on the grid
     SERVO <angle>            Santa's arm points at the NICE or NAUGHTY card
-    SAY <text>               scroll Claude's line on the LED grid
+    SAY <text>               scroll Claude's line on the LED grid (the face
+                             shows first for a moment, and again afterwards)
   Between people, the grid shows a little Christmas tree.
+  The scan bar, swinging arm and verdict faces come from the team's
+  Naughty or Nice Detector (sketches/naughty_or_nice).
 
   Same commands as the starter sketch (SAY, SERVO, LED, BEEP) plus SCAN, and
   the button still sends "EVENT button".
@@ -42,6 +47,12 @@ const bool BUZZER_CONNECTED = false;
 const unsigned long EVENT_GAP_MS = 3000;    // at most one button event every 3 seconds
 const unsigned long FLASH_MS = 150;         // red/green swap speed while scanning
 const unsigned long SCAN_GIVE_UP_MS = 15000;  // stop flashing if no verdict ever comes
+const unsigned long SCAN_FRAME_MS = 50;     // scan bar moves one column every 50 ms
+const unsigned long FACE_BEFORE_SAY_MS = 1200;  // show the verdict face this long before scrolling
+const unsigned long FACE_HOLD_MS = 4000;    // then keep it up this long before the tree comes back
+// While scanning, Santa's arm swings gently between these angles (2 degrees per step).
+const int SWING_LEFT = 60, SWING_RIGHT = 120;
+const unsigned long SWING_STEP_MS = 25;
 
 // Servo safety: see CLAUDE.md. Always move it with moveServo().
 const int SERVO_MIN = 10;
@@ -62,6 +73,33 @@ bool scanning = false;
 unsigned long scanStartMs = 0;
 unsigned long lastFlashMs = 0;
 bool flashRed = true;
+unsigned long lastScanFrameMs = 0, lastSwingMs = 0;
+int swingDir = 2;
+
+// Verdict faces (from the Naughty or Nice Detector), 8 rows x 12 columns.
+uint8_t FACE_NICE[8][12] = {
+  {0,0,0,0,0,0,0,0,0,0,0,0},
+  {0,0,0,1,1,0,0,1,1,0,0,0},
+  {0,0,0,1,1,0,0,1,1,0,0,0},
+  {0,0,0,0,0,0,0,0,0,0,0,0},
+  {0,0,1,0,0,0,0,0,0,1,0,0},
+  {0,0,0,1,0,0,0,0,1,0,0,0},
+  {0,0,0,0,1,1,1,1,0,0,0,0},
+  {0,0,0,0,0,0,0,0,0,0,0,0}
+};
+uint8_t FACE_NAUGHTY[8][12] = {
+  {0,0,1,0,0,0,0,0,0,1,0,0},
+  {0,0,0,1,0,0,0,0,1,0,0,0},
+  {0,0,0,1,1,0,0,1,1,0,0,0},
+  {0,0,0,0,0,0,0,0,0,0,0,0},
+  {0,0,0,0,0,0,0,0,0,0,0,0},
+  {0,0,0,0,1,1,1,1,0,0,0,0},
+  {0,0,0,1,0,0,0,0,1,0,0,0},
+  {0,0,1,0,0,0,0,0,0,1,0,0}
+};
+uint8_t scanFrame[8][12];
+int faceShown = 0;                 // 0 = none, 1 = NICE face, -1 = NAUGHTY face
+unsigned long faceShownMs = 0;
 
 void setRGB(bool r, bool g, bool b) {
   digitalWrite(RED_PIN,   r ? HIGH : LOW);
@@ -94,16 +132,22 @@ void drawTree() {
   matrix.endDraw();
 }
 
-// A big "?" while Santa makes up his mind.
-void drawQuestion() {
-  matrix.beginDraw();
-  matrix.clear();
-  matrix.stroke(0xFFFFFFFF);
-  matrix.textFont(Font_5x7);
-  matrix.beginText(4, 1, 0xFFFFFF);
-  matrix.print("?");
-  matrix.endText();
-  matrix.endDraw();
+// The verdict face, shown until FACE_HOLD_MS has passed (then the tree comes back).
+void drawFace(int which) {
+  faceShown = which;
+  faceShownMs = millis();
+  if (which > 0) matrix.renderBitmap(FACE_NICE, 8, 12);
+  else           matrix.renderBitmap(FACE_NAUGHTY, 8, 12);
+}
+
+// One frame of the scanning bar sweeping left and right across the grid.
+void drawScanBar(unsigned long t) {
+  unsigned long p = t % 1100;
+  int col = p < 550 ? p / 50 : 11 - (p - 550) / 50;
+  col = constrain(col, 0, 11);
+  memset(scanFrame, 0, sizeof(scanFrame));
+  for (int r = 0; r < 8; r++) scanFrame[r][col] = 1;
+  matrix.renderBitmap(scanFrame, 8, 12);
 }
 
 void scrollText(const char *text) {
@@ -117,7 +161,8 @@ void scrollText(const char *text) {
   matrix.println(padded);
   matrix.endText(SCROLL_LEFT);   // waits until the text has scrolled past
   matrix.endDraw();
-  drawTree();
+  if (faceShown) drawFace(faceShown);   // the verdict face again for a few seconds
+  else drawTree();
 }
 
 void moveServo(int target) {
@@ -152,10 +197,13 @@ void beep(int ms) {
 
 void startScan() {
   scanning = true;
-  scanStartMs = lastFlashMs = millis();
+  scanStartMs = lastFlashMs = lastScanFrameMs = lastSwingMs = millis();
   flashRed = true;
+  faceShown = 0;
   setRGB(true, false, false);
-  drawQuestion();
+  drawScanBar(0);
+  moveServo(SWING_LEFT);         // gently into the swing range, then swing to and fro
+  swingDir = 2;
 }
 
 // Called every loop: swap red and green while scanning, without blocking.
@@ -173,21 +221,43 @@ void updateScan() {
     flashRed = !flashRed;
     setRGB(flashRed, !flashRed, false);
   }
+  if (now - lastScanFrameMs >= SCAN_FRAME_MS) {
+    lastScanFrameMs = now;
+    drawScanBar(now - scanStartMs);
+  }
+  // Santa's arm swings to and fro in small steps (servo-safe: 2 degrees at a time,
+  // inside 60-120 degrees), so it looks like it's weighing up the verdict.
+  if (now - lastSwingMs >= SWING_STEP_MS) {
+    lastSwingMs = now;
+    if (servoAngle >= SWING_RIGHT) swingDir = -2;
+    if (servoAngle <= SWING_LEFT)  swingDir = 2;
+    if (!servo.attached()) servo.attach(SERVO_PIN);
+    servoAngle = constrain(servoAngle + swingDir, SERVO_MIN, SERVO_MAX);
+    servo.write(servoAngle);
+    servoMovedMs = now;
+  }
 }
 
 void handleCommand(char *cmd) {
   if (!strcmp(cmd, "SCAN")) {
     startScan();
   } else if (!strncmp(cmd, "SAY ", 4)) {
+    // Let people see the verdict face for a moment before the text scrolls over it.
+    if (faceShown) {
+      unsigned long shown = millis() - faceShownMs;
+      if (shown < FACE_BEFORE_SAY_MS) delay(FACE_BEFORE_SAY_MS - shown);
+    }
     scrollText(cmd + 4);
   } else if (!strncmp(cmd, "SERVO ", 6)) {
     moveServo(atoi(cmd + 6));
   } else if (!strncmp(cmd, "LED ", 4)) {
-    if (scanning) {        // the verdict is in: stop flashing
+    if (scanning) {        // the verdict is in: stop the scan
       scanning = false;
       drawTree();
     }
     setColour(cmd + 4);
+    if (!strcmp(cmd + 4, "green")) drawFace(1);        // NICE smiley
+    else if (!strcmp(cmd + 4, "red")) drawFace(-1);    // NAUGHTY angry face
   } else if (!strncmp(cmd, "BEEP ", 5)) {
     beep(constrain(atoi(cmd + 5), 0, 2000));
   } else {
@@ -236,6 +306,10 @@ void loop() {
   readCommands();
   updateScan();
   restServo();
+  if (faceShown && !scanning && millis() - faceShownMs > FACE_HOLD_MS) {
+    faceShown = 0;               // the verdict has had its moment: back to the tree
+    drawTree();
+  }
   if (millis() - lastEventMs < EVENT_GAP_MS) return;
   if (digitalRead(BUTTON_PIN) != buttonIdleLevel) {
     sendEvent("button");

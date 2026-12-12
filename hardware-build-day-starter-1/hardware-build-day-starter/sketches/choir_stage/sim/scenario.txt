@@ -1,0 +1,13 @@
+# Choir stage test: the exact command sequence bridge.py --choir sends.
+# Person 1: Claude verdict NICE with a line. Person 2 (during cooldown): NAUGHTY, no line.
+servo D9
+log D3
+log D5
+0 pin D2 1
+3000 serial SCAN
+5500 serial LED green
+5520 serial SERVO 155
+5540 serial SAY Jingle on, Lady Tinsel!
+16000 serial SCAN
+16300 serial LED red
+16320 serial SERVO 25
