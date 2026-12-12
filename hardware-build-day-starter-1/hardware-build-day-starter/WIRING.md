@@ -7,7 +7,8 @@ first.
 
 ## Current build: Santa's Naughty or Nice Choir, the stage (`sketches/choir_stage`)
 
-Picture of all of this: [wiring_diagram.png](wiring_diagram.png). If you change a pin, update
+Picture of all of this: [wiring_diagram.png](wiring_diagram.png). Building it for the first time? Follow
+[WIRING_STEP_BY_STEP.docx](WIRING_STEP_BY_STEP.docx): one picture per part, in order. If you change a pin, update
 the table below and the picture (or ask Claude to redraw it).
 
 | Part | Its pin | Board pin | Power |
