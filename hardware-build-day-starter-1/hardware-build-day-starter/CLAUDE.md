@@ -45,7 +45,9 @@ bridge/bridge.py --choir (serves web/ on 127.0.0.1:8000, asks claude -p)
 - `sketches/choir_stage/choir_stage.ino` is the starter sketch plus `SCAN`
   (flash red and green, a scan bar sweeping the grid, Santa's arm swinging
   gently between 60 and 120 degrees), a NICE smiley or NAUGHTY angry face on
-  `LED green` / `LED red`, and a Christmas tree between people. The scan bar,
+  `LED green` / `LED red`, and a Christmas tree between people. A two-colour LED
+  (D10/D11) flashes opposite the RGB LED while scanning and twinkles while
+  waiting; the big sound sensor (A1) sends `EVENT loud level=<n>` once per cheer. The scan bar,
   swing and faces come from the team's Naughty or Nice Detector
   (`sketches/naughty_or_nice`, which also works on its own with the HC-SR04).
 
@@ -55,6 +57,7 @@ bridge/bridge.py --choir (serves web/ on 127.0.0.1:8000, asks claude -p)
 | - | - | - |
 | board -> laptop | `EVENT <name> [key=value ...]` | something happened, e.g. `EVENT near distance=18` |
 | board -> laptop | `LOG <text>` | debug text, printed by the bridge |
+| board -> laptop | `EVENT loud level=<n>` | choir sketch: the room cheered or sang up (once per cheer) |
 | laptop -> board | `SAY <text>` | scroll text on the LED grid (ASCII, up to 32 characters) |
 | laptop -> board | `SERVO <0-180>` | move the servo |
 | laptop -> board | `LED <colour>` | off, red, green, blue, yellow, purple or white |
