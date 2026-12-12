@@ -127,6 +127,25 @@ You can still build a whole gadget:
    all: the gadget says the backup lines from `bridge/personality.txt`, so write
    good ones (free Claude can help with those too).
 
+## The Naughty or Nice Choir
+
+Our project: the laptop webcam gives everyone a NICE or NAUGHTY Christmas mask
+and a character name, and each person adds a voice to a carol. Claude is Santa's
+List judge, and the board is the stage: the LED flashes red and green while
+Claude decides, then shows green or red, Santa's cardboard arm points at the
+verdict and the grid scrolls Claude's line.
+
+1. Upload the stage sketch: `python upload.py sketches/choir_stage`
+2. Start the bridge with the camera page: `python bridge/bridge.py --choir`
+3. Open http://127.0.0.1:8000 in Chrome or Edge, allow the camera and click
+   **Start the choir**.
+
+No board? The page still works: the bridge says "No board yet" and carries on.
+No bridge? Open the page any other way and it picks verdicts itself. Add
+`?demo` to the address for pretend people, `?debug` for the face boxes and
+`?mask=santa` (or reindeer, snowman, devilelf, coal, grump) to try a mask on.
+`python bridge/bridge.py --choir --fake` tests the whole thing without Claude.
+
 ## Safety rules for the R4 (these are borrowed boards)
 
 - Unplug the board before you move wires.

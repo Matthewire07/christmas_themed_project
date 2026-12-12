@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa's Naughty or Nice Choir</title>
+<style>
+  :root {
+    --red: #c8102e; --green: #1b7f3b; --gold: #f4c542; --snow: #f7fbff;
+    --night: #0b1d33; --panel: rgba(10, 30, 50, 0.85);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--snow);
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 50% -20%, #1d4a7a 0%, var(--night) 60%, #050d18 100%);
+  }
+  header {
+    text-align: center; padding: 14px 10px 6px;
+    background: repeating-linear-gradient(135deg, var(--red) 0 18px, var(--snow) 18px 36px) top / 100% 8px no-repeat;
+  }
+  h1 { margin: 10px 0 2px; font-size: clamp(24px, 4vw, 44px); letter-spacing: 1px; color: var(--gold);
+       text-shadow: 0 0 12px rgba(244, 197, 66, 0.6), 2px 2px 0 var(--red); }
+  header p { margin: 0; opacity: 0.85; }
+  main { display: flex; gap: 16px; padding: 12px 16px 20px; align-items: flex-start; justify-content: center; flex-wrap: wrap; }
+  #stage {
+    position: relative; flex: 1 1 640px; max-width: 1100px;
+    border: 6px solid var(--gold); border-radius: 18px; overflow: hidden; background: #000;
+    box-shadow: 0 0 0 6px var(--red), 0 0 40px rgba(244, 197, 66, 0.35);
+  }
+  #view { display: block; width: 100%; height: auto; }
+  #message {
+    position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px;
+    align-items: center; justify-content: center; text-align: center; padding: 20px;
+    background: rgba(5, 13, 24, 0.82); font-size: 20px;
+  }
+  #message.hidden { display: none; }
+  aside {
+    flex: 0 1 300px; background: var(--panel); border: 2px solid var(--green);
+    border-radius: 14px; padding: 14px;
+  }
+  .count { text-align: center; }
+  .count .num { font-size: 72px; font-weight: bold; color: var(--gold); line-height: 1; }
+  .tally { display: flex; gap: 8px; margin: 12px 0; }
+  .tally div { flex: 1; text-align: center; border-radius: 10px; padding: 8px 4px; font-weight: bold; }
+  .tally .nice { background: var(--green); }
+  .tally .naughty { background: var(--red); }
+  .tally span { display: block; font-size: 28px; }
+  h2 { font-size: 16px; margin: 14px 0 6px; color: var(--gold); }
+  #log { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; font-size: 14px; }
+  #log li { padding: 4px 6px; border-bottom: 1px dashed rgba(255, 255, 255, 0.15); }
+  #log li.nice b { color: #6ee58f; }
+  #log li.naughty b { color: #ff7a8a; }
+  button {
+    font: inherit; font-weight: bold; cursor: pointer; border: 2px solid var(--gold);
+    background: var(--red); color: var(--snow); border-radius: 999px; padding: 8px 18px;
+  }
+  button:hover { background: #e0213f; }
+  button.secondary { background: var(--green); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .hint { font-size: 12px; opacity: 0.7; margin-top: 10px; }
+  #choirBtn { width: 100%; font-size: 18px; }
+  #choirBtn.pulse { animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 18px 4px rgba(244, 197, 66, 0.8); } }
+  #nowSinging { font-size: 13px; margin: 8px 0 4px; opacity: 0.9; }
+  #parts { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  #parts li { padding: 3px 6px; }
+  #parts li b { display: inline-block; min-width: 92px; }
+  #parts li.nice b { color: #6ee58f; }
+  #parts li.naughty b { color: #ff7a8a; }
+  .choirControls { display: flex; gap: 8px; align-items: center; font-size: 13px; margin-top: 6px; }
+  .choirControls select { flex: 1; font: inherit; border-radius: 8px; padding: 3px; }
+  .choirControls input { flex: 1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>&#127877; Santa's Naughty or Nice Choir &#127876;</h1>
+  <p>Step into view to be judged, masked and recruited.</p>
+</header>
+
+<main>
+  <div id="stage">
+    <canvas id="view" width="1280" height="720"></canvas>
+    <video id="video" playsinline muted style="display:none"></video>
+    <div id="message">
+      <div id="messageText">Loading Santa's magic face finder...</div>
+      <div class="row">
+        <button id="cameraBtn">Use the camera</button>
+        <button id="demoBtn" class="secondary">Demo with pretend people</button>
+      </div>
+    </div>
+  </div>
+
+  <aside>
+    <div class="count">
+      <div>Faces in view</div>
+      <div class="num" id="faceCount">0</div>
+    </div>
+    <div class="hint" id="brain"></div>
+    <div class="tally">
+      <div class="nice">NICE<span id="niceCount">0</span></div>
+      <div class="naughty">NAUGHTY<span id="naughtyCount">0</span></div>
+    </div>
+    <h2>The Choir</h2>
+    <button id="choirBtn">&#127926; Start the choir</button>
+    <div id="nowSinging"></div>
+    <ul id="parts"></ul>
+    <div class="choirControls">
+      <label for="songSelect">Carol</label>
+      <select id="songSelect">
+        <option value="turns">Take turns</option>
+      </select>
+    </div>
+    <div class="choirControls">
+      <label for="volume">Volume</label>
+      <input id="volume" type="range" min="0" max="100" value="80">
+    </div>
+    <h2>Santa's List</h2>
+    <ul id="log"></ul>
+    <div class="row">
+      <button id="switchBtn" class="secondary">Switch to demo</button>
+    </div>
+    <div class="hint">
+      Demo mode: press + to add a pretend person and - to remove one.
+      Add <code>?debug</code> to the address to see the face boxes.
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+// ---------------------------------------------------------------------------
+// Settings
+// ---------------------------------------------------------------------------
+const MEDIAPIPE = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+const FACE_MODEL = "https://storage.googleapis.com/mediapipe-models/face_detector/" +
+                   "blaze_face_short_range/float16/1/blaze_face_short_range.tflite";
+const CONFIRM_MS = 400;   // a face must be seen this long before it counts as a new person
+const LEAVE_MS = 1500;    // and missing this long before it counts as gone (so flicker isn't a leave)
+const SCAN_MS = 1200;     // how long the "SCANNING..." drum roll lasts before the verdict
+const MAX_FACES = 6;
+const PARAMS = new URLSearchParams(location.search);
+const DEBUG = PARAMS.has("debug");           // ?debug  shows the face boxes and IDs
+const FORCE_MASK = PARAMS.get("mask");       // ?mask=santa  always uses that character (for trying masks on)
+
+// ---------------------------------------------------------------------------
+// Characters: each one is drawn in code in "face units" (1 unit = face width,
+// origin at the middle of the face box, y goes down. With MediaPipe's face box
+// the eyes are at about y=-0.2, the nose 0.05, the mouth 0.25 and the chin 0.5).
+// ---------------------------------------------------------------------------
+const CHARACTERS = [
+  { key: "santa",    verdict: "NICE",    draw: drawSanta,
+    names: ["Mr Mince Pie", "Father Fruitcake", "Saint Snuggles", "Captain Cocoa"] },
+  { key: "reindeer", verdict: "NICE",    draw: drawReindeer,
+    names: ["Twinkle Hooves", "Sir Sprinkles", "Lady Tinsel", "Prancing Pudding"] },
+  { key: "snowman",  verdict: "NICE",    draw: drawSnowman,
+    names: ["Frosty Fiona", "Mister Mittens", "Sleet Pete", "Jolly Holly"] },
+  { key: "devilelf", verdict: "NAUGHTY", draw: drawDevilElf,
+    names: ["Elfis Prankster", "Jingle Menace", "Tinsel Thief", "Sneaky Sprout"] },
+  { key: "coal",     verdict: "NAUGHTY", draw: drawCountCoal,
+    names: ["Count Coal", "Baron Bah-Humbug", "Lord Lump", "Duke of Soot"] },
+  { key: "grump",    verdict: "NAUGHTY", draw: drawGrump,
+    names: ["The Green Grump", "Sir Sulks-a-Lot", "Old Mean Gene", "Gloomy Gus"] },
+];
+
+// ---------------------------------------------------------------------------
+// Page bits
+// ---------------------------------------------------------------------------
+const canvas = document.getElementById("view");
+const ctx = canvas.getContext("2d");
+const video = document.getElementById("video");
+const message = document.getElementById("message");
+const messageText = document.getElementById("messageText");
+const faceCountEl = document.getElementById("faceCount");
+const niceCountEl = document.getElementById("niceCount");
+const naughtyCountEl = document.getElementById("naughtyCount");
+const logEl = document.getElementById("log");
+
+let mode = "none";          // "camera" or "demo"
+let detector = null;
+let lastVideoTime = -1;
+let tracks = [];
+let nextId = 1;
+const tally = { NICE: 0, NAUGHTY: 0 };
+
+function showMessage(text) { messageText.textContent = text; message.classList.remove("hidden"); }
+function hideMessage() { message.classList.add("hidden"); }
+
+// ---------------------------------------------------------------------------
+// Hooks for later stages: the choir (stage 2) and Claude + the board (stage 3)
+// plug in here. Each one fires once per person, not once per frame.
+// ---------------------------------------------------------------------------
+function onArrive(track) {
+  // A new person has been seen steadily for CONFIRM_MS. Ask the bridge (and so
+  // Claude) for a verdict; keep scanning until it answers. If there's no bridge,
+  // or it takes too long, pick one here so the show never waits.
+  track.verdictReadyAt = Infinity;
+  const faces = tracks.filter(t => t.confirmed).length;
+  const part = choir.partFor(choir.nextSlot()).name;
+  askBridge({ event: "arrived", faces, part }).then(reply => {
+    Object.assign(track, verdictFrom(reply));
+    track.verdictReadyAt = Math.max(track.confirmedAt + SCAN_MS, performance.now());
+  });
+}
+
+// ---------------------------------------------------------------------------
+// The bridge (stage 3): bridge.py --choir serves this page and answers on /api.
+// Opened any other way (a file, or python -m http.server), the page judges by itself.
+// ---------------------------------------------------------------------------
+const BRIDGE_TIMEOUT_MS = 10000;   // the bridge gives up on Claude at 8 s, so this is a backstop
+let bridge = { online: false, mode: "", board: false };
+
+async function checkBridge() {
+  if (location.protocol === "file:") return updateBrainStatus();
+  try {
+    const r = await fetch("/api/status", { signal: AbortSignal.timeout(1500), cache: "no-store" });
+    const j = r.ok ? await r.json() : {};
+    bridge = { online: !!j.bridge, mode: j.mode || "", board: !!j.board };
+  } catch (e) {
+    bridge.online = false;
+  }
+  updateBrainStatus();
+}
+
+async function askBridge(body) {
+  if (!bridge.online) return null;
+  try {
+    const r = await fetch("/api/choir", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body), signal: AbortSignal.timeout(BRIDGE_TIMEOUT_MS),
+    });
+    return r.ok ? await r.json() : null;
+  } catch (e) {
+    console.warn("bridge didn't answer in time, judging locally", e);
+    return null;
+  }
+}
+
+function updateBrainStatus() {
+  const el = document.getElementById("brain");
+  if (!bridge.online) {
+    el.textContent = "Santa's brain: random picks on this page. Run bridge.py --choir to use Claude and the board.";
+  } else {
+    const brain = { claude: "Claude", fake: "canned test replies", offline: "backup lines (offline)" }[bridge.mode] || bridge.mode;
+    el.textContent = `Santa's brain: ${brain}, via the bridge. Board: ${bridge.board ? "connected" : "not plugged in"}.`;
+  }
+}
+
+// Turn the bridge's answer into a verdict, a character and a name; anything
+// missing or odd is filled in locally.
+function verdictFrom(reply) {
+  if (!reply || !reply.verdict || FORCE_MASK) return { ...localVerdict(), source: "local" };
+  const verdict = reply.verdict === "NICE" ? "NICE" : "NAUGHTY";
+  const options = CHARACTERS.filter(c => c.verdict === verdict);
+  const character = options.find(c => c.key === reply.mask) || options[Math.floor(Math.random() * options.length)];
+  return { verdict, character, name: reply.name || pickName(character), say: reply.say || "", source: reply.source };
+}
+
+function onVerdictShown(track) {
+  tally[track.verdict]++;
+  niceCountEl.textContent = tally.NICE;
+  naughtyCountEl.textContent = tally.NAUGHTY;
+  choir.join(track);
+  const how = { claude: "Claude", backup: "backup line", cooldown: "quick pick", busy: "quick pick",
+                fake: "test reply", local: "" }[track.source] ?? "";
+  addLog(`<b>${track.verdict}</b> ${escapeHtml(track.name)} joined the choir (${track.part.toLowerCase()})` +
+         (track.say ? `<br><i>"${escapeHtml(track.say)}"</i>` : "") +
+         (how ? ` <small>[${how}]</small>` : ""), track.verdict.toLowerCase());
+  burst(track);
+}
+
+function onLeave(track) {
+  if (track.verdict) addLog(`${escapeHtml(track.name)} left the stage`, "");
+  choir.leave(track);
+  if (track.confirmed) {
+    askBridge({ event: "left", faces: tracks.filter(t => t.confirmed && t !== track).length });
+  }
+}
+
+function localVerdict() {
+  const forced = CHARACTERS.find(c => c.key === FORCE_MASK);
+  const verdict = forced ? forced.verdict : Math.random() < 0.5 ? "NICE" : "NAUGHTY";
+  const options = CHARACTERS.filter(c => c.verdict === verdict);
+  const character = forced || options[Math.floor(Math.random() * options.length)];
+  return { verdict, character, name: pickName(character) };
+}
+
+function pickName(character) {
+  const inUse = new Set(tracks.map(t => t.name));
+  const free = character.names.filter(n => !inUse.has(n));
+  const list = free.length ? free : character.names;
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function addLog(html, cls) {
+  const li = document.createElement("li");
+  li.className = cls;
+  li.innerHTML = `<small>${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</small> ${html}`;
+  logEl.prepend(li);
+  while (logEl.children.length > 40) logEl.lastChild.remove();
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// ---------------------------------------------------------------------------
+// Face tracking: give each face a stable ID across frames.
+// Detections are matched to existing tracks by distance between centres.
+// A new face is only "arrived" once seen for CONFIRM_MS, and only "left"
+// once missing for LEAVE_MS, so a dropped frame or two changes nothing.
+// ---------------------------------------------------------------------------
+function updateTracks(faces, now) {
+  const pairs = [];
+  tracks.forEach((t, ti) => faces.forEach((f, fi) => {
+    const d = Math.hypot(t.cx - f.cx, t.cy - f.cy) / Math.max(t.w, f.w);
+    if (d < 0.9) pairs.push({ ti, fi, d });
+  }));
+  pairs.sort((a, b) => a.d - b.d);
+  const usedT = new Set(), usedF = new Set();
+  for (const p of pairs) {
+    if (usedT.has(p.ti) || usedF.has(p.fi)) continue;
+    usedT.add(p.ti); usedF.add(p.fi);
+    const t = tracks[p.ti], f = faces[p.fi];
+    const k = 0.5;  // smoothing
+    t.cx += (f.cx - t.cx) * k; t.cy += (f.cy - t.cy) * k;
+    t.w += (f.w - t.w) * k;    t.h += (f.h - t.h) * k;
+    t.angle += (f.angle - t.angle) * k;
+    t.lastSeen = now;
+  }
+  faces.forEach((f, fi) => {
+    if (usedF.has(fi) || tracks.length >= MAX_FACES * 2) return;
+    tracks.push({ id: nextId++, ...f, firstSeen: now, lastSeen: now, confirmed: false });
+  });
+  sweepTracks(now);
+}
+
+function sweepTracks(now) {
+  for (const t of tracks) {
+    if (!t.confirmed && t.lastSeen - t.firstSeen >= CONFIRM_MS && now - t.lastSeen < 200) {
+      t.confirmed = true;
+      t.confirmedAt = now;
+      onArrive(t);
+    }
+    if (t.confirmed && !t.shown && t.verdict && now >= t.verdictReadyAt) {
+      t.shown = true;
+      t.shownAt = now;
+      onVerdictShown(t);
+    }
+  }
+  tracks = tracks.filter(t => {
+    const missing = now - t.lastSeen;
+    if (t.confirmed && missing > LEAVE_MS) { onLeave(t); return false; }
+    if (!t.confirmed && missing > 300) return false;   // a blip that never became a person
+    return true;
+  });
+  faceCountEl.textContent = tracks.filter(t => t.confirmed).length;
+}
+
+// Convert a MediaPipe detection into {cx, cy, w, h, angle} in canvas pixels.
+function toFace(det, width, height, mirror) {
+  const b = det.boundingBox;
+  let x = b.originX;
+  if (mirror) x = width - b.originX - b.width;
+  let angle = 0;
+  const kp = det.keypoints || [];
+  if (kp.length >= 2) {
+    const px = p => (mirror ? 1 - p.x : p.x) * width;
+    let a = { x: px(kp[0]), y: kp[0].y * height }, c = { x: px(kp[1]), y: kp[1].y * height };
+    if (a.x > c.x) [a, c] = [c, a];
+    angle = Math.max(-0.6, Math.min(0.6, Math.atan2(c.y - a.y, c.x - a.x)));
+  }
+  return { cx: x + b.width / 2, cy: b.originY + b.height / 2, w: b.width, h: b.height, angle };
+}
+
+// ---------------------------------------------------------------------------
+// Camera + MediaPipe
+// ---------------------------------------------------------------------------
+async function loadDetector() {
+  const { FilesetResolver, FaceDetector } = await import(`${MEDIAPIPE}/vision_bundle.mjs`);
+  const fileset = await FilesetResolver.forVisionTasks(`${MEDIAPIPE}/wasm`);
+  const options = delegate => ({
+    baseOptions: { modelAssetPath: FACE_MODEL, delegate },
+    runningMode: "VIDEO",
+    minDetectionConfidence: 0.5,
+  });
+  try {
+    return await FaceDetector.createFromOptions(fileset, options("GPU"));
+  } catch (e) {
+    console.warn("GPU face detector failed, using CPU", e);
+    return await FaceDetector.createFromOptions(fileset, options("CPU"));
+  }
+}
+
+async function startCamera() {
+  stopCamera();
+  showMessage("Asking for the camera... (click Allow if your browser asks)");
+  try {
+    if (!detector) {
+      showMessage("Loading Santa's magic face finder...");
+      detector = await loadDetector();
+    }
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: "user" }, audio: false,
+    });
+    video.srcObject = stream;
+    await video.play();
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    resetPeople();
+    mode = "camera";
+    document.getElementById("switchBtn").textContent = "Switch to demo";
+    hideMessage();
+  } catch (e) {
+    console.error(e);
+    showMessage("Couldn't start the camera or face finder: " + (e.message || e) +
+                ". Check the camera permission and internet connection, or try the demo.");
+  }
+}
+
+function stopCamera() {
+  const s = video.srcObject;
+  if (s) s.getTracks().forEach(t => t.stop());
+  video.srcObject = null;
+}
+
+function resetPeople() {
+  for (const t of tracks) if (t.confirmed) onLeave(t);
+  tracks = [];
+  lastVideoTime = -1;
+}
+
+// ---------------------------------------------------------------------------
+// Demo mode: pretend people wander in and out, and the "detector" sometimes
+// misses a frame, so the tracker's tolerance gets exercised without a camera.
+// ---------------------------------------------------------------------------
+const demo = {
+  people: [], nextChange: 0,
+  add(now) {
+    if (this.people.length >= 4) return;
+    const size = 160 + Math.random() * 70;
+    const fromLeft = Math.random() < 0.5;
+    this.people.push({
+      x: fromLeft ? -size : canvas.width + size, y: 280 + Math.random() * 200, size,
+      vx: (fromLeft ? 1 : -1) * (0.08 + Math.random() * 0.06),
+      target: this.freeSpot(),
+      skin: ["#f1c7a5", "#d9a57b", "#a8754f", "#7a4e2d", "#f6d7bf"][Math.floor(Math.random() * 5)],
+      hair: ["#2b1b10", "#6b3e1f", "#d8b25a", "#1a1a1a", "#a33a1a"][Math.floor(Math.random() * 5)],
+      phase: Math.random() * 6, leaving: false,
+    });
+  },
+  freeSpot() {
+    // four spots across the room; pick one nobody is standing in
+    const spots = [0.16, 0.39, 0.62, 0.85].map(f => f * canvas.width);
+    const free = spots.filter(x => !this.people.some(p => !p.leaving && Math.abs(p.target - x) < 50));
+    const list = free.length ? free : spots;
+    return list[Math.floor(Math.random() * list.length)];
+  },
+  remove() {
+    const here = this.people.filter(p => !p.leaving);
+    if (here.length) here[Math.floor(Math.random() * here.length)].leaving = true;
+  },
+  step(now, dt) {
+    if (now > this.nextChange) {
+      this.nextChange = now + 4000 + Math.random() * 4000;
+      const n = this.people.filter(p => !p.leaving).length;
+      if (n === 0 || (n < 4 && Math.random() < 0.6)) this.add(now); else this.remove();
+    }
+    for (const p of this.people) {
+      if (p.leaving) {
+        p.x += Math.sign(p.x - canvas.width / 2 || 1) * 0.25 * dt;
+      } else if (Math.abs(p.target - p.x) > 2) {
+        p.x += Math.sign(p.target - p.x) * Math.min(Math.abs(p.target - p.x), Math.abs(p.vx) * dt * 3);
+      } else if (Math.random() < 0.002) {
+        p.target = this.freeSpot();   // occasionally shuffle along to an empty spot
+      }
+    }
+    this.people = this.people.filter(p => p.x > -p.size * 1.5 && p.x < canvas.width + p.size * 1.5);
+    // what the "detector" sees: visible faces, with 15% of frames dropped
+    return this.people
+      .filter(p => p.x > p.size * 0.3 && p.x < canvas.width - p.size * 0.3 && Math.random() > 0.15)
+      .map(p => ({ cx: p.x, cy: p.y + p.size * 0.11 + Math.sin(now / 600 + p.phase) * 6, w: p.size * 0.8, h: p.size * 0.8,
+                   angle: Math.sin(now / 900 + p.phase) * 0.15 }));
+  },
+  draw(now) {
+    // a cosy room: wall, window with night sky, floor
+    const W = canvas.width, H = canvas.height;
+    ctx.fillStyle = "#3b2a2a"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#5a3d32";
+    for (let x = 0; x < W; x += 80) ctx.fillRect(x, 0, 40, H * 0.75);
+    ctx.fillStyle = "#2a1a12"; ctx.fillRect(0, H * 0.75, W, H * 0.25);
+    ctx.fillStyle = "#0e2747"; ctx.fillRect(W * 0.38, 60, W * 0.24, 200);
+    ctx.strokeStyle = "#e8e0d0"; ctx.lineWidth = 10; ctx.strokeRect(W * 0.38, 60, W * 0.24, 200);
+    ctx.beginPath(); ctx.moveTo(W * 0.5, 60); ctx.lineTo(W * 0.5, 260); ctx.stroke();
+    for (const p of this.people) {
+      const y = p.y + Math.sin(now / 600 + p.phase) * 6, s = p.size;
+      ctx.save();
+      ctx.translate(p.x, y);
+      ctx.rotate(Math.sin(now / 900 + p.phase) * 0.15);
+      ctx.fillStyle = "#355c7d";
+      ctx.beginPath(); ctx.ellipse(0, s * 1.25, s * 0.85, s * 0.6, 0, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = p.skin;
+      ctx.beginPath(); ctx.ellipse(0, 0, s * 0.45, s * 0.56, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = p.hair;
+      ctx.beginPath(); ctx.ellipse(0, -s * 0.3, s * 0.48, s * 0.32, 0, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = "#222";
+      ctx.beginPath(); ctx.arc(-s * 0.16, -s * 0.05, s * 0.04, 0, 7); ctx.arc(s * 0.16, -s * 0.05, s * 0.04, 0, 7); ctx.fill();
+      ctx.strokeStyle = "#7a3b2e"; ctx.lineWidth = s * 0.03;
+      ctx.beginPath(); ctx.arc(0, s * 0.18, s * 0.13, 0.2, Math.PI - 0.2); ctx.stroke();
+      ctx.restore();
+    }
+  },
+};
+
+function startDemo() {
+  stopCamera();
+  canvas.width = 1280; canvas.height = 720;
+  resetPeople();
+  demo.people = []; demo.nextChange = 0;
+  mode = "demo";
+  document.getElementById("switchBtn").textContent = "Switch to camera";
+  hideMessage();
+}
+
+// ---------------------------------------------------------------------------
+// Main loop
+// ---------------------------------------------------------------------------
+let lastFrame = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(100, now - lastFrame);
+  lastFrame = now;
+
+  if (mode === "camera" && video.readyState >= 2) {
+    ctx.save();
+    ctx.translate(canvas.width, 0); ctx.scale(-1, 1);   // mirror, like a selfie
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    ctx.restore();
+    if (video.currentTime !== lastVideoTime) {
+      lastVideoTime = video.currentTime;
+      const result = detector.detectForVideo(video, now);
+      updateTracks(result.detections.map(d => toFace(d, canvas.width, canvas.height, true)), now);
+    } else {
+      sweepTracks(now);
+    }
+  } else if (mode === "demo") {
+    const faces = demo.step(now, dt);
+    demo.draw(now);
+    updateTracks(faces, now);
+  } else {
+    ctx.fillStyle = "#0b1d33"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  labels = [];
+  for (const t of tracks) drawTrack(t, now);
+  drawLabels();
+  choir.update();
+  drawFloaters(now);
+  drawBursts(now);
+  drawSnow(dt);
+}
+
+// ---------------------------------------------------------------------------
+// Drawing a person: scanning ring, then mask + label
+// ---------------------------------------------------------------------------
+function drawTrack(t, now) {
+  if (DEBUG) {
+    ctx.strokeStyle = t.confirmed ? "#0f0" : "#ff0"; ctx.lineWidth = 2;
+    ctx.strokeRect(t.cx - t.w / 2, t.cy - t.h / 2, t.w, t.h);
+    ctx.fillStyle = "#ff0"; ctx.font = "14px monospace"; ctx.fillText("#" + t.id, t.cx - t.w / 2, t.cy + t.h / 2 + 14);
+  }
+  if (!t.confirmed) return;
+  const missing = now - t.lastSeen;
+  ctx.save();
+  ctx.globalAlpha = missing > 150 ? Math.max(0.25, 1 - missing / LEAVE_MS) : 1;
+
+  if (!t.shown) {
+    drawScanning(t, now);
+  } else {
+    const u = t.w;
+    const pop = Math.min(1, (now - t.shownAt) / 250);       // little pop-in
+    ctx.save();
+    ctx.translate(t.cx, t.cy);
+    ctx.rotate(t.angle);
+    ctx.scale(u * (0.7 + 0.3 * pop), u * (0.7 + 0.3 * pop));
+    t.character.draw(ctx, u, now);
+    ctx.restore();
+    queueLabel(`${t.verdict}: ${t.name}`, t.cx, t.cy - t.w * 1.05,
+               t.verdict === "NICE" ? "#1b7f3b" : "#c8102e", u, t.part ? "\u266A " + t.part : "");
+  }
+  ctx.restore();
+}
+
+function drawScanning(t, now) {
+  const r = t.w * 0.75;
+  ctx.save();
+  ctx.translate(t.cx, t.cy);
+  ctx.lineWidth = Math.max(3, t.w * 0.03);
+  ctx.setLineDash([t.w * 0.12, t.w * 0.08]);
+  ctx.lineDashOffset = -now / 8;
+  ctx.strokeStyle = "#f4c542";
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.setLineDash([]);
+  // a sweeping scan line
+  const y = Math.sin(now / 150) * r * 0.8;
+  ctx.strokeStyle = "rgba(110, 229, 143, 0.8)";
+  ctx.beginPath(); ctx.moveTo(-r * 0.8, y); ctx.lineTo(r * 0.8, y); ctx.stroke();
+  ctx.restore();
+  const flick = Math.floor(now / 120) % 2 ? "NICE?" : "NAUGHTY?";
+  const what = now - t.confirmedAt < SCAN_MS ? "SCANNING..." : "CHECKING THE LIST...";
+  queueLabel(what + " " + flick, t.cx, t.cy - t.w * 1.05, "#7a5a00", t.w);
+}
+
+// Labels are queued while the masks are drawn, then placed so they don't overlap:
+// a label that would cover one already placed is nudged upwards (or down at the top).
+let labels = [];
+function queueLabel(text, x, y, colour, u, sub = "") {
+  labels.push({ text, sub, x, y, colour, alpha: ctx.globalAlpha,
+                size: Math.max(16, Math.min(34, u * 0.16)) });
+}
+
+function drawLabels() {
+  const placed = [];
+  labels.sort((a, b) => a.y - b.y);
+  for (const l of labels) {
+    ctx.font = `bold ${l.size}px "Trebuchet MS", sans-serif`;
+    const w = ctx.measureText(l.text).width + l.size * 1.2, h = l.size * (l.sub ? 2.5 : 1.6);
+    let x = Math.max(w / 2 + 4, Math.min(canvas.width - w / 2 - 4, l.x));
+    let y = Math.max(h / 2 + 4, l.y);
+    const hits = (yy) => placed.some(p => Math.abs(p.x - x) < (p.w + w) / 2 + 4 && Math.abs(p.y - yy) < (p.h + h) / 2 + 2);
+    for (let i = 0; i < 6 && hits(y); i++) {
+      const up = y - h - 4;
+      y = up > h / 2 + 4 && !hits(up) ? up : y + h + 4;
+    }
+    placed.push({ x, y, w, h });
+    ctx.globalAlpha = l.alpha;
+    ctx.fillStyle = l.colour;
+    ctx.strokeStyle = "#f4c542";
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, h / 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#fff";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    if (l.sub) {
+      ctx.fillText(l.text, x, y - l.size * 0.38);
+      ctx.font = `${Math.round(l.size * 0.72)}px "Trebuchet MS", sans-serif`;
+      ctx.fillStyle = "#ffe9a8";
+      ctx.fillText(l.sub, x, y + l.size * 0.68);
+    } else {
+      ctx.fillText(l.text, x, y + 1);
+    }
+  }
+  ctx.globalAlpha = 1;
+  ctx.textAlign = "start"; ctx.textBaseline = "alphabetic";
+}
+
+// ---------------------------------------------------------------------------
+// The masks. All coordinates are in face units (see CHARACTERS above).
+// ---------------------------------------------------------------------------
+function circle(c, x, y, r) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
+
+function fluffyBrim(c, x0, x1, y, r) {
+  c.fillStyle = "#fdfdfd";
+  for (let x = x0; x <= x1 + 1e-6; x += r * 0.9) circle(c, x, y + Math.sin(x * 40) * r * 0.15, r);
+}
+
+function santaHat(c, colour = "#d62828", droop = 1) {
+  c.fillStyle = colour;
+  c.beginPath();
+  c.moveTo(-0.55, -0.55);
+  c.quadraticCurveTo(-0.35, -1.45, 0.15 * droop, -1.42);
+  c.quadraticCurveTo(0.6 * droop, -1.35, 0.8 * droop, -0.95);
+  c.quadraticCurveTo(0.45, -1.0, 0.55, -0.55);
+  c.closePath(); c.fill();
+  c.fillStyle = "rgba(0,0,0,0.18)";
+  c.beginPath(); c.moveTo(0.1, -0.55); c.quadraticCurveTo(0.35, -1.0, 0.8 * droop, -0.95);
+  c.quadraticCurveTo(0.45, -1.0, 0.55, -0.55); c.closePath(); c.fill();
+  fluffyBrim(c, -0.6, 0.6, -0.58, 0.12);
+  c.fillStyle = "#fff"; circle(c, 0.8 * droop, -0.95, 0.14);
+}
+
+function drawSanta(c) {
+  // rosy cheeks
+  c.fillStyle = "rgba(255, 90, 110, 0.45)";
+  circle(c, -0.28, 0.12, 0.1); circle(c, 0.28, 0.12, 0.1);
+  // big fluffy beard
+  c.fillStyle = "#f8f8f8";
+  for (const [x, y, r] of [[-0.42, 0.2, 0.16], [0.42, 0.2, 0.16], [-0.35, 0.42, 0.2], [0.35, 0.42, 0.2],
+                           [-0.15, 0.55, 0.22], [0.15, 0.55, 0.22], [0, 0.7, 0.2], [-0.45, 0.0, 0.1], [0.45, 0.0, 0.1]])
+    circle(c, x, y, r);
+  // moustache
+  c.fillStyle = "#e9e9e9";
+  c.beginPath(); c.ellipse(-0.13, 0.25, 0.15, 0.07, 0.3, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.ellipse(0.13, 0.25, 0.15, 0.07, -0.3, 0, Math.PI * 2); c.fill();
+  santaHat(c);
+}
+
+function antler(c, s) {
+  c.strokeStyle = "#7a4a1e"; c.lineCap = "round"; c.lineJoin = "round"; c.lineWidth = 0.08;
+  c.beginPath();
+  c.moveTo(s * 0.25, -0.5); c.quadraticCurveTo(s * 0.55, -0.85, s * 0.48, -1.45);
+  c.moveTo(s * 0.4, -0.8); c.lineTo(s * 0.8, -1.0);
+  c.moveTo(s * 0.5, -1.05); c.lineTo(s * 0.25, -1.35);
+  c.moveTo(s * 0.52, -1.18); c.lineTo(s * 0.82, -1.4);
+  c.stroke();
+}
+
+function drawReindeer(c, u, now) {
+  antler(c, -1); antler(c, 1);
+  // ears
+  c.fillStyle = "#8b5a2b";
+  c.beginPath(); c.ellipse(-0.58, -0.35, 0.2, 0.09, -0.5, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.ellipse(0.58, -0.35, 0.2, 0.09, 0.5, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "#e8b48a";
+  c.beginPath(); c.ellipse(-0.58, -0.35, 0.12, 0.04, -0.5, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.ellipse(0.58, -0.35, 0.12, 0.04, 0.5, 0, Math.PI * 2); c.fill();
+  // glowing red nose
+  c.save();
+  c.shadowColor = "#ff2030"; c.shadowBlur = u * (0.25 + 0.1 * Math.sin(now / 200));
+  c.fillStyle = "#ff1a2a"; circle(c, 0, 0.05, 0.11);
+  c.restore();
+  c.fillStyle = "rgba(255,255,255,0.7)"; circle(c, -0.035, 0.015, 0.03);
+}
+
+function drawSnowman(c) {
+  // snowball face
+  c.fillStyle = "rgba(250, 253, 255, 0.93)";
+  c.beginPath(); c.ellipse(0, 0.02, 0.58, 0.64, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "rgba(160, 190, 220, 0.35)";
+  c.beginPath(); c.ellipse(0.18, 0.15, 0.4, 0.45, 0, 0, Math.PI * 2); c.fill();
+  // coal eyes and smile
+  c.fillStyle = "#151515";
+  circle(c, -0.19, -0.2, 0.065); circle(c, 0.19, -0.2, 0.065);
+  for (let i = 0; i < 7; i++) {
+    const a = Math.PI * (0.2 + 0.6 * i / 6);
+    circle(c, Math.cos(a) * 0.28, 0.12 + Math.sin(a) * 0.22, 0.035);
+  }
+  // carrot nose
+  c.fillStyle = "#ff8c1a";
+  c.beginPath(); c.moveTo(-0.03, 0.0); c.lineTo(0.42, 0.1); c.lineTo(-0.03, 0.14); c.closePath(); c.fill();
+  // scarf
+  c.fillStyle = "#c8102e"; c.fillRect(-0.55, 0.6, 1.1, 0.16);
+  c.fillStyle = "#1b7f3b";
+  for (let x = -0.5; x < 0.55; x += 0.2) c.fillRect(x, 0.6, 0.08, 0.16);
+  // top hat
+  c.fillStyle = "#111";
+  c.fillRect(-0.5, -0.64, 1.0, 0.09);
+  c.fillRect(-0.32, -1.25, 0.64, 0.64);
+  c.fillStyle = "#c8102e"; c.fillRect(-0.32, -0.78, 0.64, 0.1);
+  c.fillStyle = "#1b7f3b"; circle(c, 0.2, -0.74, 0.06);
+}
+
+function drawDevilElf(c, u, now) {
+  // cheeky red glow
+  c.fillStyle = "rgba(220, 30, 40, 0.22)";
+  c.beginPath(); c.ellipse(0, 0, 0.52, 0.62, 0, 0, Math.PI * 2); c.fill();
+  // pointy elf ears
+  c.fillStyle = "#f0b48c";
+  c.beginPath(); c.moveTo(-0.48, -0.15); c.lineTo(-0.88, -0.45); c.lineTo(-0.5, 0.12); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(0.48, -0.15); c.lineTo(0.88, -0.45); c.lineTo(0.5, 0.12); c.closePath(); c.fill();
+  // horns
+  c.fillStyle = "#b5121b";
+  c.beginPath(); c.moveTo(-0.5, -0.5); c.quadraticCurveTo(-0.75, -0.8, -0.62, -1.05); c.quadraticCurveTo(-0.55, -0.8, -0.3, -0.58); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(0.5, -0.5); c.quadraticCurveTo(0.75, -0.8, 0.62, -1.05); c.quadraticCurveTo(0.55, -0.8, 0.3, -0.58); c.closePath(); c.fill();
+  // elf hat, curly tip with a bell
+  c.fillStyle = "#1f8a3c";
+  c.beginPath(); c.moveTo(-0.34, -0.55); c.quadraticCurveTo(-0.1, -1.2, 0.05, -1.5);
+  c.quadraticCurveTo(0.3, -1.65, 0.45, -1.45); c.quadraticCurveTo(0.2, -1.4, 0.34, -0.55); c.closePath(); c.fill();
+  c.fillStyle = "#c8102e"; c.fillRect(-0.4, -0.66, 0.8, 0.12);
+  c.fillStyle = "#fff";
+  for (let x = -0.36; x < 0.4; x += 0.16) c.fillRect(x, -0.66, 0.07, 0.12);
+  c.fillStyle = "#f4c542"; circle(c, 0.47, -1.43 + Math.sin(now / 150) * 0.02, 0.07);
+  // wicked eyebrows
+  c.strokeStyle = "#5a0a0a"; c.lineWidth = 0.05; c.lineCap = "round";
+  c.beginPath(); c.moveTo(-0.32, -0.44); c.lineTo(-0.08, -0.33); c.moveTo(0.32, -0.44); c.lineTo(0.08, -0.33); c.stroke();
+  // little pointed beard
+  c.fillStyle = "#5a0a0a";
+  c.beginPath(); c.moveTo(-0.08, 0.5); c.lineTo(0.08, 0.5); c.lineTo(0, 0.72); c.closePath(); c.fill();
+}
+
+function drawCountCoal(c) {
+  // soot smudges
+  c.fillStyle = "rgba(30, 30, 30, 0.35)";
+  c.beginPath(); c.ellipse(0, 0, 0.52, 0.62, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "rgba(10, 10, 10, 0.5)";
+  circle(c, -0.3, 0.25, 0.08); circle(c, 0.33, -0.35, 0.06); circle(c, 0.25, 0.35, 0.05);
+  // villain eyebrows
+  c.strokeStyle = "#111"; c.lineWidth = 0.06; c.lineCap = "round";
+  c.beginPath(); c.moveTo(-0.34, -0.4); c.lineTo(-0.08, -0.32); c.moveTo(0.34, -0.44); c.lineTo(0.08, -0.34); c.stroke();
+  // monocle and chain
+  c.strokeStyle = "#f4c542"; c.lineWidth = 0.035;
+  c.beginPath(); c.arc(0.19, -0.2, 0.14, 0, Math.PI * 2); c.stroke();
+  c.fillStyle = "rgba(200, 230, 255, 0.25)"; circle(c, 0.19, -0.2, 0.13);
+  c.lineWidth = 0.015;
+  c.beginPath(); c.moveTo(0.31, -0.12); c.quadraticCurveTo(0.45, 0.3, 0.38, 0.6); c.stroke();
+  // curly moustache
+  c.fillStyle = "#111";
+  c.beginPath();
+  c.moveTo(0, 0.2);
+  c.bezierCurveTo(-0.15, 0.12, -0.3, 0.32, -0.42, 0.18);
+  c.bezierCurveTo(-0.38, 0.3, -0.2, 0.33, 0, 0.27);
+  c.bezierCurveTo(0.2, 0.33, 0.38, 0.3, 0.42, 0.18);
+  c.bezierCurveTo(0.3, 0.32, 0.15, 0.12, 0, 0.2);
+  c.fill();
+  // tall top hat with lumps of coal on the band
+  c.fillStyle = "#0d0d0d";
+  c.beginPath(); c.ellipse(0, -0.6, 0.55, 0.08, 0, 0, Math.PI * 2); c.fill();
+  c.fillRect(-0.33, -1.45, 0.66, 0.86);
+  c.fillStyle = "#555"; c.fillRect(-0.33, -0.78, 0.66, 0.1);
+  c.fillStyle = "#222";
+  for (const x of [-0.2, 0, 0.2]) { c.beginPath(); c.moveTo(x - 0.06, -0.74); c.lineTo(x, -0.82); c.lineTo(x + 0.07, -0.75); c.lineTo(x + 0.02, -0.68); c.closePath(); c.fill(); }
+}
+
+function drawGrump(c, u, now) {
+  // shaggy green fur
+  c.fillStyle = "rgba(110, 170, 40, 0.6)";
+  c.beginPath();
+  for (let i = 0; i <= 40; i++) {
+    const a = (i / 40) * Math.PI * 2;
+    const r = (i % 2 ? 0.6 : 0.68);
+    const x = Math.cos(a) * r * 0.9, y = Math.sin(a) * r * 1.0;
+    i ? c.lineTo(x, y) : c.moveTo(x, y);
+  }
+  c.closePath(); c.fill();
+  // sly yellow eyes
+  c.fillStyle = "rgba(240, 220, 40, 0.9)";
+  c.beginPath(); c.ellipse(-0.19, -0.2, 0.11, 0.06, 0.2, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.ellipse(0.19, -0.2, 0.11, 0.06, -0.2, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "#b11"; circle(c, -0.17, -0.2, 0.035); circle(c, 0.21, -0.2, 0.035);
+  // heavy eyebrows
+  c.strokeStyle = "#3d5a12"; c.lineWidth = 0.08; c.lineCap = "round";
+  c.beginPath(); c.moveTo(-0.38, -0.46); c.quadraticCurveTo(-0.2, -0.3, -0.06, -0.32);
+  c.moveTo(0.38, -0.46); c.quadraticCurveTo(0.2, -0.3, 0.06, -0.32); c.stroke();
+  // wide sneaky grin
+  c.strokeStyle = "#2b3d0a"; c.lineWidth = 0.04;
+  c.beginPath(); c.moveTo(-0.32, 0.22); c.quadraticCurveTo(0, 0.42 + Math.sin(now / 400) * 0.02, 0.36, 0.12); c.stroke();
+  // droopy, slightly sad santa hat
+  c.save(); c.rotate(-0.25); santaHat(c, "#a3172b", 1.15); c.restore();
+}
+
+// ---------------------------------------------------------------------------
+// Effects: star bursts on a verdict, and gentle snow
+// ---------------------------------------------------------------------------
+let bursts = [];
+function burst(t) {
+  const colour = t.verdict === "NICE" ? ["#f4c542", "#6ee58f", "#fff"] : ["#ff4d4d", "#333", "#ff9a3c"];
+  for (let i = 0; i < 28; i++) {
+    const a = Math.random() * Math.PI * 2, v = 0.15 + Math.random() * 0.35;
+    bursts.push({ x: t.cx, y: t.cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, born: performance.now(),
+                  colour: colour[i % 3], size: 4 + Math.random() * 6 });
+  }
+}
+function drawBursts(now) {
+  bursts = bursts.filter(b => now - b.born < 1000);
+  for (const b of bursts) {
+    const age = now - b.born;
+    ctx.globalAlpha = 1 - age / 1000;
+    ctx.fillStyle = b.colour;
+    star(ctx, b.x + b.vx * age, b.y + b.vy * age + 0.0002 * age * age, b.size);
+  }
+  ctx.globalAlpha = 1;
+}
+function star(c, x, y, r) {
+  c.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r;
+    c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+  }
+  c.closePath(); c.fill();
+}
+
+const flakes = Array.from({ length: 90 }, () => ({
+  x: Math.random(), y: Math.random(), r: 1 + Math.random() * 3, v: 0.00003 + Math.random() * 0.00006,
+  drift: Math.random() * 6,
+}));
+function drawSnow(dt) {
+  ctx.fillStyle = "rgba(255,255,255,0.8)";
+  for (const f of flakes) {
+    f.y += f.v * dt;
+    if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+    const x = (f.x + Math.sin(f.y * 8 + f.drift) * 0.01) * canvas.width;
+    circle(ctx, x, f.y * canvas.height, f.r);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// The choir (stage 2). Each person who has had their verdict sings one part:
+// 1st melody, 2nd harmony, 3rd bass, 4th bells, 5th tenor, 6th sleigh bells.
+// NICE voices are smooth and in tune; NAUGHTY ones are gruff, wobbly, a bit
+// sharp or flat, sometimes hit a wrong note and drag behind the beat.
+// When someone leaves, their voice fades out, and if the melody (or another
+// low-numbered part) goes quiet, the newest singer moves over to cover it.
+//
+// Songs are traditional carols in the public domain. Notes are written as
+// NAME+OCTAVE:BEATS (C5:1.5 = a dotted crotchet C), bars separated by |.
+// Chords are one per bar, or several spread evenly across the bar.
+// The harmony, bass, tenor and bells are worked out from the chords.
+// ---------------------------------------------------------------------------
+const SONGS = [
+  { title: "Jingle Bells", key: "G", bpm: 150, beatsPerBar: 4,
+    melody: `B4:1 B4:1 B4:2 | B4:1 B4:1 B4:2 | B4:1 D5:1 G4:1.5 A4:.5 | B4:4 |
+             C5:1 C5:1 C5:1.5 C5:.5 | C5:1 B4:1 B4:1 B4:.5 B4:.5 | B4:1 A4:1 A4:1 B4:1 | A4:2 D5:2 |
+             B4:1 B4:1 B4:2 | B4:1 B4:1 B4:2 | B4:1 D5:1 G4:1.5 A4:.5 | B4:4 |
+             C5:1 C5:1 C5:1.5 C5:.5 | C5:1 B4:1 B4:1 B4:.5 B4:.5 | D5:1 D5:1 C5:1 A4:1 | G4:4`,
+    chords: "G | G | G | G | C | G | A7 | D7 | G | G | G | G | C | G | D7 | G" },
+  { title: "We Wish You a Merry Christmas", key: "G", bpm: 140, beatsPerBar: 3,
+    melody: `G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 | E4:1 E4:1 E4:1 | A4:1 A4:.5 B4:.5 A4:.5 G4:.5 | F#4:1 D4:1 D4:1 |
+             B4:1 B4:.5 C5:.5 B4:.5 A4:.5 | G4:1 E4:1 D4:.5 D4:.5 | E4:1 A4:1 F#4:1 | G4:2 D4:1 |
+             G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 | E4:1 E4:1 E4:1 | A4:1 A4:.5 B4:.5 A4:.5 G4:.5 | F#4:1 D4:1 D4:1 |
+             B4:1 B4:.5 C5:.5 B4:.5 A4:.5 | G4:1 E4:1 D4:.5 D4:.5 | E4:1 A4:1 F#4:1 | G4:3`,
+    chords: "G | C | A7 | D7 | B7 | Em | C D7 D7 | G | G | C | A7 | D7 | B7 | Em | C D7 D7 | G" },
+  { title: "Deck the Halls", key: "G", bpm: 132, beatsPerBar: 4,
+    melody: `D5:1.5 C5:.5 B4:1 A4:1 | G4:1 A4:1 B4:1 G4:1 | A4:.5 B4:.5 C5:.5 A4:.5 B4:1.5 A4:.5 | G4:1 F#4:1 G4:2 |
+             D5:1.5 C5:.5 B4:1 A4:1 | G4:1 A4:1 B4:1 G4:1 | A4:.5 B4:.5 C5:.5 A4:.5 B4:1.5 A4:.5 | G4:1 F#4:1 G4:2 |
+             A4:1.5 B4:.5 C5:1 A4:1 | B4:1.5 C5:.5 D5:1 A4:1 | B4:.5 C#5:.5 D5:1 E5:.5 F#5:.5 G5:1 | F#5:1 E5:1 D5:2 |
+             D5:1.5 C5:.5 B4:1 A4:1 | G4:1 A4:1 B4:1 G4:1 | E5:.5 E5:.5 E5:.5 E5:.5 D5:1.5 C5:.5 | B4:1 A4:1 G4:2`,
+    chords: `G | G | D7 G | G D7 G G | G | G | D7 G | G D7 G G |
+             D7 | G D7 | A7 D A7 D | D A7 D D | G | G | C C G D7 | G D7 G G` },
+  { title: "Good King Wenceslas", key: "G", bpm: 120, beatsPerBar: 4,
+    melody: `G4:1 G4:1 G4:1 A4:1 | G4:1 G4:1 D4:2 | E4:1 D4:1 E4:1 F#4:1 | G4:2 G4:2 |
+             G4:1 G4:1 G4:1 A4:1 | G4:1 G4:1 D4:2 | E4:1 D4:1 E4:1 F#4:1 | G4:2 G4:2 |
+             D5:1 C5:1 B4:1 A4:1 | B4:1 A4:1 G4:2 | E4:1 D4:1 E4:1 F#4:1 | G4:2 G4:2 |
+             D4:1 D4:1 E4:1 F#4:1 | G4:1 G4:1 A4:2 | D5:1 C5:1 B4:1 A4:1 | G4:2 C5:2 | G4:4`,
+    chords: `G | G D | C D | G | G | G D | C D | G |
+             G D7 | G | C D | G | G G C D | G D7 | G D7 | G C | G` },
+  { title: "Silent Night", key: "C", bpm: 84, beatsPerBar: 3,
+    melody: `G4:1.5 A4:.5 G4:1 | E4:3 | G4:1.5 A4:.5 G4:1 | E4:3 | D5:2 D5:1 | B4:3 | C5:2 C5:1 | G4:3 |
+             A4:2 A4:1 | C5:1.5 B4:.5 A4:1 | G4:1.5 A4:.5 G4:1 | E4:3 | A4:2 A4:1 | C5:1.5 B4:.5 A4:1 | G4:1.5 A4:.5 G4:1 | E4:3 |
+             D5:2 D5:1 | F5:1.5 D5:.5 B4:1 | C5:3 | E5:3 | C5:1.5 G4:.5 E4:1 | G4:1.5 F4:.5 D4:1 | C4:6`,
+    chords: `C | C | C | C | G7 | G7 | C | C | F | F | C | C | F | F | C | C |
+             G7 | G7 | C | C | C | G7 | C | C` },
+];
+
+const CHORD_NOTES = {   // pitch classes, root first (C=0, C#=1 ... B=11)
+  G: [7, 11, 2], C: [0, 4, 7], D: [2, 6, 9], D7: [2, 6, 9, 0], A7: [9, 1, 4, 7], B7: [11, 3, 6, 9],
+  Em: [4, 7, 11], F: [5, 9, 0], G7: [7, 11, 2, 5],
+};
+const KEYS = { C: 0, G: 7 };
+const majorScale = key => [0, 2, 4, 5, 7, 9, 11].map(i => (KEYS[key] + i) % 12);
+
+const PARTS = [
+  { key: "melody",  name: "Melody",       kind: "sing", level: 1.0,  vowel: "ah" },
+  { key: "harmony", name: "Harmony",      kind: "sing", level: 0.75, vowel: "ah" },
+  { key: "bass",    name: "Bass",         kind: "sing", level: 0.95, vowel: "oo" },
+  { key: "bells",   name: "Bells",        kind: "bell", level: 0.35 },
+  { key: "tenor",   name: "Tenor",        kind: "sing", level: 0.55, vowel: "oo" },
+  { key: "jingle",  name: "Sleigh bells", kind: "jingle", level: 0.3 },
+];
+
+function noteToMidi(n) {
+  const m = /^([A-G]#?)(\d)$/.exec(n);
+  return 12 * (Number(m[2]) + 1) + { C: 0, "C#": 1, D: 2, "D#": 3, E: 4, F: 5, "F#": 6, G: 7, "G#": 8, A: 9, "A#": 10, B: 11 }[m[1]];
+}
+const pcOf = m => ((m % 12) + 12) % 12;
+
+// Build every part of a song as {step: [{midi, beats}]}, with steps of half a beat.
+function buildArrangement(song) {
+  const bpb = song.beatsPerBar;
+  const scale = majorScale(song.key);
+  const melody = [];
+  let beat = 0;
+  for (const tok of song.melody.split(/[\s|]+/).filter(Boolean)) {
+    const [n, b] = tok.split(":");
+    melody.push({ beat, beats: Number(b), midi: noteToMidi(n) });
+    beat += Number(b);
+  }
+  const totalBeats = beat;
+  const segments = [];   // chord segments {beat, beats, chord}
+  song.chords.split("|").forEach((bar, i) => {
+    const names = bar.trim().split(/\s+/);
+    names.forEach((name, j) => {
+      const start = i * bpb + j * bpb / names.length, len = bpb / names.length;
+      const last = segments[segments.length - 1];
+      if (last && last.chord === name && last.beat + last.beats === start) last.beats += len;
+      else segments.push({ beat: start, beats: len, chord: name });
+    });
+  });
+  const chordAt = b => segments.find(s => b >= s.beat && b < s.beat + s.beats).chord;
+
+  const parts = Object.fromEntries(PARTS.map(p => [p.key, []]));
+  const add = (key, beat, beats, midi) => {
+    const step = Math.round(beat * 2);
+    (parts[key][step] ||= []).push({ midi, beats });
+  };
+
+  for (const n of melody) {
+    add("melody", n.beat, n.beats, n.midi);
+    // harmony: a third below in the song's key; on longer notes (and notes from
+    // outside the key), slide to a note of the chord instead
+    const tones = CHORD_NOTES[chordAt(n.beat)];
+    const deg = scale.indexOf(pcOf(n.midi));
+    let h = n.midi - 3;
+    if (deg >= 0) {
+      const target = scale[(deg + 5) % 7];
+      h = n.midi - 1; while (pcOf(h) !== target) h--;
+    }
+    if (!tones.includes(pcOf(h)) && (n.beats >= 1 || deg < 0)) {
+      for (let x = n.midi - 3; x >= n.midi - 9; x--) if (tones.includes(pcOf(x))) { h = x; break; }
+    }
+    add("harmony", n.beat, n.beats, h);
+  }
+
+  let tenor = 57;
+  for (const s of segments) {
+    const tones = CHORD_NOTES[s.chord];
+    const root = 40 + pcOf(tones[0] - 4);                 // E2..D#3
+    const fifth = root + 7 > 52 ? root - 5 : root + 7;
+    // bass: root then fifth in every bar the chord lasts ("oom ... pah")
+    const ends = s.beat + s.beats;
+    const chunks = [];
+    for (let b = s.beat; b < ends; b = Math.min(ends, (Math.floor(b / bpb) + 1) * bpb)) {
+      chunks.push([b, Math.min(ends, (Math.floor(b / bpb) + 1) * bpb) - b]);
+    }
+    for (const [b, len] of chunks) {
+      add("bass", b, Math.min(2, len) * 0.95, root);
+      if (len >= 3) add("bass", b + 2, (len - 2) * 0.95, fifth);
+    }
+    // tenor: hold a chord note, moving as little as possible
+    let best = tenor, bestD = 99;
+    for (let x = 52; x <= 64; x++) {
+      if (tones.includes(pcOf(x)) && Math.abs(x - tenor) < bestD && pcOf(x) !== pcOf(root)) { best = x; bestD = Math.abs(x - tenor); }
+    }
+    tenor = best;
+    for (const [b, len] of chunks) add("tenor", b, len * 0.97, tenor);
+    // bells: a twinkly broken chord, one note per beat, high up
+    const up = tones.map(pc => 79 + pcOf(pc - 7)).sort((a, b) => a - b);
+    const pattern = [up[0], up[1], up[2], up[1]];
+    for (let b = 0; b < s.beats; b++) add("bells", s.beat + b, 1, pattern[(s.beat + b) % 4]);
+  }
+  for (let b = 0; b < totalBeats; b += 0.5) add("jingle", b, 0.25, b % bpb === 0 ? 1 : b % 1 === 0 ? 0.6 : 0.35);
+
+  return { song, parts, steps: totalBeats * 2, secPerStep: 30 / song.bpm };
+}
+
+const ARRANGEMENTS = SONGS.map(buildArrangement);
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+const VOWELS = { ah: [730, 1090, 2440], oo: [330, 870, 2240] };
+
+let noiseBuffer = null;
+function getNoise(ac) {
+  if (!noiseBuffer || noiseBuffer.sampleRate !== ac.sampleRate) {
+    noiseBuffer = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const d = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  return noiseBuffer;
+}
+
+// Play one note on Web Audio context `ac` into node `out`.
+// v = {naughty, detune} describes the singer. Returns nothing; nodes clean up after themselves.
+function playNote(ac, out, part, v, midi, when, dur) {
+  if (part.kind === "sing") {
+    const attack = v.naughty ? 0.05 : 0.09, release = v.naughty ? 0.18 : 0.3;
+    const end = when + dur;
+    const env = ac.createGain();
+    env.gain.setValueAtTime(0, when);
+    env.gain.linearRampToValueAtTime(0.5, when + attack);
+    env.gain.setTargetAtTime(0.38, when + attack, 0.25);
+    env.gain.setTargetAtTime(0, end, release / 3);
+    env.connect(out);
+    // a "voice": two slightly detuned buzzy oscillators through vowel filters
+    const src = ac.createGain();
+    const formants = VOWELS[part.vowel].map((f, i) => {
+      const bp = ac.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.value = f * (v.naughty ? 0.85 : 1);
+      bp.Q.value = v.naughty ? 4 : 7;
+      const g = ac.createGain();
+      g.gain.value = [1.6, 1.0, 0.35][i];
+      src.connect(bp); bp.connect(g); g.connect(env);
+      return bp;
+    });
+    const body = ac.createBiquadFilter();
+    body.type = "lowpass"; body.frequency.value = v.naughty ? 700 : 1100;
+    const bodyGain = ac.createGain(); bodyGain.gain.value = 0.25;
+    src.connect(body); body.connect(bodyGain); bodyGain.connect(env);
+    // vibrato: gentle for NICE, wide and wobbly for NAUGHTY
+    const lfo = ac.createOscillator(), lfoGain = ac.createGain();
+    lfo.frequency.value = v.naughty ? 3.2 : 5.2;
+    lfoGain.gain.setValueAtTime(0, when);
+    lfoGain.gain.linearRampToValueAtTime(v.naughty ? 35 : 12, when + 0.35);
+    lfo.connect(lfoGain);
+    const oscs = [0, 7].map(spread => {
+      const o = ac.createOscillator();
+      o.type = v.naughty ? "square" : "sawtooth";
+      o.frequency.value = mtof(midi);
+      o.detune.value = v.detune + spread;
+      lfoGain.connect(o.detune);
+      o.connect(src);
+      return o;
+    });
+    // NAUGHTY growl: a fast flutter on the volume
+    if (v.naughty) {
+      const growl = ac.createOscillator(), depth = ac.createGain();
+      growl.frequency.value = 27; depth.gain.value = 0.09;
+      src.gain.value = 0.22;   // square waves are louder than sawtooths: keep NAUGHTY level with NICE
+      growl.connect(depth); depth.connect(src.gain);
+      growl.start(when); growl.stop(end + release * 2);
+    }
+    [lfo, ...oscs].forEach(o => { o.start(when); o.stop(end + release * 2); });
+  } else if (part.kind === "bell") {
+    const env = ac.createGain();
+    env.gain.setValueAtTime(0, when);
+    env.gain.linearRampToValueAtTime(0.5, when + 0.005);
+    env.gain.exponentialRampToValueAtTime(0.001, when + 1.4);
+    env.connect(out);
+    const ratios = v.naughty ? [1, 2.9, 4.3] : [1, 2.76, 5.4];
+    ratios.forEach((r, i) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine";
+      o.frequency.value = mtof(midi) * r;
+      o.detune.value = v.detune;
+      g.gain.value = [1, 0.4, 0.15][i];
+      o.connect(g); g.connect(env);
+      o.start(when); o.stop(when + 1.5);
+    });
+  } else if (part.kind === "jingle") {
+    const n = ac.createBufferSource();
+    n.buffer = getNoise(ac);
+    const hp = ac.createBiquadFilter();
+    hp.type = v.naughty ? "bandpass" : "highpass";
+    hp.frequency.value = v.naughty ? 2500 : 6500;
+    const env = ac.createGain();
+    const peak = 0.9 * midi;   // for sleigh bells, "midi" carries the accent (0..1)
+    env.gain.setValueAtTime(0, when);
+    env.gain.linearRampToValueAtTime(peak, when + 0.004);
+    env.gain.exponentialRampToValueAtTime(0.001, when + (v.naughty ? 0.07 : 0.14));
+    n.connect(hp); hp.connect(env); env.connect(out);
+    n.start(when, Math.random() * 0.5); n.stop(when + 0.2);
+  }
+}
+
+const choir = {
+  ac: null, master: null, started: false, muted: false, volume: 0.8,
+  voices: [],            // {track, slot, naughty, detune, out, pan, leaving}
+  songMode: "turns",     // "turns" or a song index
+  songIndex: 0, arrangement: ARRANGEMENTS[0],
+  playing: false, step: 0, nextStepTime: 0, notes: [],
+
+  start() {
+    if (this.started) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    this.ac = new AC();
+    const comp = this.ac.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.ratio.value = 4;
+    this.master = this.ac.createGain();
+    this.master.gain.value = this.volume;
+    const mix = this.ac.createGain();
+    mix.gain.value = 0.6;   // headroom: six voices at full volume stay below clipping
+    this.master.connect(mix); mix.connect(comp); comp.connect(this.ac.destination);
+    this.started = true;
+    for (const v of this.voices) this.wire(v);
+    setInterval(() => this.tick(), 25);
+    this.ac.onstatechange = updateChoirPanel;
+    this.ac.resume();
+    this.chime();
+    updateChoirPanel();
+  },
+
+  // a quick "ding ding" so you can hear the sound works before anyone sings
+  chime() {
+    const t = this.ac.currentTime + 0.05;
+    [79, 83, 86, 91].forEach((m, i) => playNote(this.ac, this.master, PARTS[3], { naughty: false, detune: 0 }, m, t + i * 0.12, 0.3));
+  },
+
+  wire(v) {
+    if (!this.ac || v.out) return;
+    v.out = this.ac.createGain();
+    v.out.gain.value = 0;
+    v.out.gain.setTargetAtTime(1, this.ac.currentTime, 0.4);     // soft fade in
+    v.pan = this.ac.createStereoPanner ? this.ac.createStereoPanner() : null;
+    if (v.pan) { v.out.connect(v.pan); v.pan.connect(this.master); } else v.out.connect(this.master);
+  },
+
+  nextSlot() {
+    const used = new Set(this.voices.filter(v => !v.leaving).map(v => v.slot));
+    let slot = 0; while (used.has(slot)) slot++;
+    return slot;
+  },
+
+  join(track) {
+    if (this.voices.some(v => v.track === track)) return;
+    const slot = this.nextSlot();
+    const naughty = track.verdict === "NAUGHTY";
+    const v = { track, slot, naughty, leaving: false,
+                detune: naughty ? (Math.random() < 0.5 ? -1 : 1) * (25 + Math.random() * 20) : Math.random() * 6 - 3 };
+    track.part = this.partFor(slot).name;
+    this.voices.push(v);
+    this.wire(v);
+    updateChoirPanel();
+  },
+
+  leave(track) {
+    const v = this.voices.find(x => x.track === track && !x.leaving);
+    if (!v) return;
+    v.leaving = true;
+    if (v.out) v.out.gain.setTargetAtTime(0, this.ac.currentTime, 0.35);   // soft fade out
+    setTimeout(() => {
+      this.voices = this.voices.filter(x => x !== v);
+      if (v.pan) v.pan.disconnect(); else if (v.out) v.out.disconnect();
+      this.fillGaps();
+      updateChoirPanel();
+    }, this.ac ? 1600 : 0);
+    updateChoirPanel();
+  },
+
+  // If a low part (like the melody) is empty, the singer on the highest part takes it over.
+  fillGaps() {
+    for (;;) {
+      const active = this.voices.filter(v => !v.leaving);
+      const used = new Set(active.map(v => v.slot));
+      let free = 0; while (used.has(free)) free++;
+      const top = active.reduce((a, b) => (!a || b.slot > a.slot ? b : a), null);
+      if (!top || top.slot < free) return;
+      top.slot = free;
+      top.track.part = this.partFor(free).name;
+      addLog(`${escapeHtml(top.track.name)} takes over the ${top.track.part.toLowerCase()}`, "");
+    }
+  },
+
+  partFor(slot) {
+    const p = PARTS[slot % PARTS.length];
+    return slot < PARTS.length ? p : { ...p, name: p.name + " (high)", octave: 12 };
+  },
+
+  setMuted(m) {
+    this.muted = m;
+    if (this.master) this.master.gain.setTargetAtTime(m ? 0 : this.volume, this.ac.currentTime, 0.1);
+  },
+
+  setVolume(x) {
+    this.volume = x;
+    if (this.master && !this.muted) this.master.gain.setTargetAtTime(x, this.ac.currentTime, 0.05);
+  },
+
+  pickSong(first) {
+    if (this.songMode === "turns") { if (!first) this.songIndex = (this.songIndex + 1) % ARRANGEMENTS.length; }
+    else this.songIndex = Number(this.songMode);
+    this.arrangement = ARRANGEMENTS[this.songIndex];
+    updateChoirPanel();
+  },
+
+  tick() {
+    const ac = this.ac;
+    const singing = this.voices.length > 0;
+    if (!this.playing) {
+      if (!singing) return;
+      // the first singer starts the carol from the top
+      this.playing = true; this.step = 0; this.nextStepTime = ac.currentTime + 0.15;
+      this.pickSong(true);
+    } else if (!singing) {
+      this.playing = false;
+      updateChoirPanel();
+      return;
+    }
+    while (this.nextStepTime < ac.currentTime + 0.15) {
+      this.scheduleStep(this.step, this.nextStepTime);
+      this.nextStepTime += this.arrangement.secPerStep;
+      if (++this.step >= this.arrangement.steps) { this.step = 0; this.pickSong(false); }
+    }
+  },
+
+  scheduleStep(step, when) {
+    const beatSec = this.arrangement.secPerStep * 2;
+    for (const v of this.voices) {
+      const part = this.partFor(v.slot);
+      const events = this.arrangement.parts[part.key][step];
+      if (!events) continue;
+      for (const e of events) {
+        let midi = e.midi + (part.kind === "jingle" ? 0 : part.octave || 0);
+        let t = when;
+        if (v.naughty) {
+          t += Math.random() * 0.045;                                    // drags behind the beat
+          if (part.kind === "sing" && Math.random() < 0.08) midi += Math.random() < 0.5 ? -1 : 1;  // oops
+        }
+        playNote(this.ac, v.out, part, v, midi, t, e.beats * beatSec);
+        if (part.kind !== "jingle" || e.midi === 1) this.notes.push({ track: v.track, at: t, naughty: v.naughty });
+      }
+    }
+  },
+
+  // called every animation frame: follow faces left/right in stereo, spawn floating notes
+  update() {
+    if (!this.ac) return;
+    for (const v of this.voices) {
+      if (v.pan) v.pan.pan.setTargetAtTime(Math.max(-0.8, Math.min(0.8, (v.track.cx / canvas.width) * 2 - 1)), this.ac.currentTime, 0.1);
+    }
+    const now = this.ac.currentTime;
+    this.notes = this.notes.filter(n => {
+      if (n.at > now) return true;
+      if (!this.muted) floaters.push({ x: n.track.cx + n.track.w * (Math.random() * 0.6 - 0.3), y: n.track.cy + n.track.h * 0.3,
+                                       born: performance.now(), glyph: Math.random() < 0.5 ? "♪" : "♫",
+                                       colour: n.naughty ? "#ff7a8a" : "#f4c542", size: Math.max(18, n.track.w * 0.16) });
+      return false;
+    });
+  },
+};
+
+let floaters = [];
+function drawFloaters(now) {
+  floaters = floaters.filter(f => now - f.born < 1500);
+  ctx.textAlign = "center";
+  for (const f of floaters) {
+    const age = (now - f.born) / 1500;
+    ctx.globalAlpha = 1 - age;
+    ctx.fillStyle = f.colour;
+    ctx.font = `bold ${f.size}px serif`;
+    ctx.fillText(f.glyph, f.x + Math.sin(age * 9) * 8, f.y - age * f.size * 4);
+  }
+  ctx.globalAlpha = 1;
+  ctx.textAlign = "start";
+}
+
+function updateChoirPanel() {
+  const btn = document.getElementById("choirBtn");
+  btn.textContent = !choir.started ? "\u{1F3B6} Start the choir" : choir.muted ? "Unmute the choir" : "Mute the choir";
+  btn.classList.toggle("pulse", !choir.started);
+  const blocked = choir.started && choir.ac.state !== "running";
+  if (blocked) btn.textContent = "Sound is paused: click to turn it on";
+  document.getElementById("nowSinging").textContent = !choir.started ? "The choir is waiting for you to press Start."
+    : blocked ? "The browser has paused the sound (" + choir.ac.state + ")."
+    : choir.playing ? "Now singing: " + choir.arrangement.song.title
+    : "Waiting for someone to step into view...";
+  const list = document.getElementById("parts");
+  list.innerHTML = "";
+  const active = choir.voices.filter(v => !v.leaving).sort((a, b) => a.slot - b.slot);
+  if (!active.length) list.innerHTML = "<li><i>Nobody yet</i></li>";
+  for (const v of active) {
+    const li = document.createElement("li");
+    li.className = v.naughty ? "naughty" : "nice";
+    li.innerHTML = `<b>${escapeHtml(choir.partFor(v.slot).name)}</b> ${escapeHtml(v.track.name)}${v.naughty ? " (off-key)" : ""}`;
+    list.appendChild(li);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Start up
+// ---------------------------------------------------------------------------
+document.getElementById("cameraBtn").onclick = startCamera;
+document.getElementById("choirBtn").onclick = () => {
+  if (!choir.started) choir.start();
+  else if (choir.ac.state !== "running") { choir.ac.resume(); choir.chime(); }   // the browser had paused sound
+  else choir.setMuted(!choir.muted);
+  updateChoirPanel();
+};
+SONGS.forEach((song, i) => document.getElementById("songSelect").add(new Option(song.title, i)));
+document.getElementById("songSelect").onchange = e => { choir.songMode = e.target.value; if (!choir.playing) choir.pickSong(true); };
+document.getElementById("volume").oninput = e => choir.setVolume(e.target.value / 100);
+updateChoirPanel();
+checkBridge();
+setInterval(checkBridge, 5000);    // notices the bridge or the board coming and going
+document.getElementById("demoBtn").onclick = startDemo;
+document.getElementById("switchBtn").onclick = () => (mode === "demo" ? startCamera() : startDemo());
+addEventListener("keydown", e => {
+  if (mode !== "demo") return;
+  if (e.key === "+" || e.key === "=") demo.add(performance.now());
+  if (e.key === "-" || e.key === "_") demo.remove();
+});
+window.choirDebug = { demo, choir, ARRANGEMENTS, PARTS, playNote, get tracks() { return tracks; } };   // poke at it from the browser console
+requestAnimationFrame(frame);
+if (PARAMS.has("demo")) startDemo(); else startCamera();
+</script>
+</body>
+</html>
