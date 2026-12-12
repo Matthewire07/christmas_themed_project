@@ -44,7 +44,7 @@ replaced by lines printed in the Serial Monitor (for example `GRID: smiley face 
 * Click **Raw** (or the copy-file button), copy **all** of it, and paste it into the code editor, replacing any default code.
 * It needs only the **Servo** library (no LED-grid libraries). If the compile says it's missing, add it through
   Cirkit's library manager and compile again.
-* **Compile.** Expected size: about **7,926 bytes (24 %)** of program storage. Report pass/fail.
+* **Compile.** Expected size: about 8–10 KB (24–30 %) of program storage, depending on Cirkit's library versions. Report pass/fail.
 
 ## 5. Simulate (you are the laptop)
 Start the simulation and open the **Serial Monitor at 115200 baud**. At start-up expect, within about 2 seconds:
@@ -57,8 +57,8 @@ lines (if there's a line-ending setting, choose "Newline"; it also works with no
 |---|---|
 | `SCAN` | Serial shows `GRID: scan bar sweeping`; the RGB LED flashes red/green; the servo swings gently to and fro between about 60° and 120° |
 | `LED green` | Flashing stops, LED **green**; Serial shows `GRID: Christmas tree` then `GRID: smiley face (NICE)` |
-| `SERVO 155` | Servo moves smoothly to about 155° (the NICE card) |
-| `SAY Jingle on, elf!` | About a second later Serial shows `GRID scrolls:    Jingle on, elf!` (the board is busy for ~7 s while the real grid would scroll), then `GRID: smiley face (NICE)` again, then `GRID: Christmas tree` about 4 s after that |
+| `SERVO 155` | Servo moves smoothly to about 155° (the NICE card). About 4 s after `LED green`, Serial shows `GRID: Christmas tree` (the face's time is up) unless SAY came first |
+| `SAY Jingle on, elf!` | Serial shows `GRID scrolls:    Jingle on, elf!` (the board is busy for ~7 s while the real grid would scroll). If SAY was sent **within 4 s of `LED green`** (as the laptop does: it sends LED, SERVO and SAY together), `GRID: smiley face (NICE)` comes back after the scroll, then the tree 4 s later; if sent later, the face has already timed out and it goes straight to `GRID: Christmas tree`. Both are correct |
 | `SCAN` | Scanning again (scan bar line, flashing, swing) |
 | `LED red` | LED **red**; Serial shows `GRID: angry face (NAUGHTY)` |
 | `SERVO 25` | Servo moves to about 25° (the NAUGHTY card); about 4 s later Serial shows `GRID: Christmas tree` |
