@@ -13,7 +13,9 @@
   Put the cookie back -> alarm re-arms automatically.
 
   Self-calibrating: at power-up it measures the room light (place the cookie AFTER
-  the green LED starts blinking), so it works in any room.
+  the green LED starts blinking), so it works in any room. Works with a plain LDR + 10k
+  divider OR a 3/4-pin "LDR sensor module" (AO pin) - their readings go in opposite
+  directions, and the code accepts either.
 
   Board: Arduino Uno. No libraries needed.
 */
@@ -30,7 +32,7 @@ const uint8_t PIN_BUZZER    = 8;   // Passive buzzer via 100 ohm
 const unsigned long CALIBRATE_MS  = 2000;  // measure room light at start-up
 const unsigned long ALARM_MIN_MS  = 4000;  // alarm runs at least this long
 const unsigned long STABLE_MS     = 300;   // light level must persist this long (debounce)
-const int COVER_MARGIN            = 120;   // ADC counts darker than room = "cookie present"
+const int COVER_MARGIN_MAX        = 120;   // reading must differ from the room by this much = "cookie present"
 
 // ================= Christmas music player (non-blocking) =================
 // Note frequencies in Hz (only the ones these songs use).
@@ -110,7 +112,7 @@ enum State { CALIBRATING, WAIT_COOKIE, ARMED, ALARM, SANTA_OK };
 State state = CALIBRATING;
 unsigned long stateStart = 0, lastFlash = 0, levelSince = 0;
 long ambientSum = 0; int ambientSamples = 0;
-int roomLight = 0, threshold = 0;
+int roomLight = 0, coverMargin = COVER_MARGIN_MAX;
 bool lastCovered = false, flashPhase = false;
 unsigned int grinchCount = 0;
 
@@ -140,7 +142,9 @@ void enterState(State s) {
 // Debounced "is the cookie on the sensor?" (dark = covered). Uses hysteresis-free
 // time debounce: the level must stay the same for STABLE_MS before it counts.
 bool cookieCovered() {
-  bool raw = analogRead(PIN_LDR) < threshold;
+  // "Covered" = the reading has moved away from the room level in EITHER direction, so it works with
+  // a plain LDR + 10k (darker = lower) AND with LDR sensor modules (darker = higher on AO).
+  bool raw = abs(analogRead(PIN_LDR) - roomLight) > coverMargin;
   if (raw != lastCovered) {
     if (levelSince == 0) levelSince = millis();
     if (millis() - levelSince >= STABLE_MS) { lastCovered = raw; levelSince = 0; }
@@ -167,11 +171,13 @@ void loop() {
       digitalWrite(PIN_LED_ARMED, (now / 100) % 2);           // fast blink while calibrating
       if (now - stateStart >= CALIBRATE_MS) {
         roomLight = ambientSum / ambientSamples;
-        threshold = roomLight - COVER_MARGIN;
-        if (threshold < 50) threshold = roomLight / 2;          // very dark room fallback
-        lastCovered = analogRead(PIN_LDR) < threshold;
+        // Margin: 120 counts, or less if the room reading sits near either end of the 0-1023 range
+        // (very dark or very bright rooms), but never below 30.
+        coverMargin = min(roomLight, 1023 - roomLight) / 2;
+        coverMargin = constrain(coverMargin, 30, COVER_MARGIN_MAX);
+        lastCovered = false;
         Serial.print(F("Room light = ")); Serial.print(roomLight);
-        Serial.print(F(", covered below ")); Serial.println(threshold);
+        Serial.print(F(", cookie detected when reading moves more than ")); Serial.println(coverMargin);
         enterState(WAIT_COOKIE);
       }
       break;

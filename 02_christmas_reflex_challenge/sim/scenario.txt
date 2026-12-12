@@ -1,4 +1,4 @@
-# Reflex challenge test (timings match the arduino-cli build of the sketch):
+# Reflex challenge test (timings match the arduino-cli build of the current sketch):
 # success + new best, false start, wrong colour, timeout, slower success (not a best)
 log D9
 log D10
@@ -6,26 +6,26 @@ freq D8
 0 pin D2 1
 0 pin D3 1
 0 pin D4 1
-# Round 1: START at 1000 ms. GREEN LED (D10) lights at ~5643.5 ms -> press GREEN 290 ms later
+# Round 1: START at 1000 ms. RED LED (D9) lights at ~3844.4 ms -> press RED 290 ms later
 1000 pin D2 0
 1100 pin D2 1
-5933 pin D4 0
-6033 pin D4 1
+4134 pin D3 0
+4234 pin D3 1
 # Round 2: false start - press RED during the waiting period
 10000 pin D2 0
 10100 pin D2 1
 10400 pin D3 0
 10500 pin D3 1
-# Round 3: RED LED (D9) lights at ~18917.6 ms -> pressing GREEN is the WRONG button
+# Round 3: RED LED lights at ~17994 ms -> pressing GREEN is the WRONG button
 14000 pin D2 0
 14100 pin D2 1
-19200 pin D4 0
-19300 pin D4 1
+18300 pin D4 0
+18400 pin D4 1
 # Round 4: START and never press -> 2 s timeout
 24000 pin D2 0
 24100 pin D2 1
-# Round 5: GREEN LED lights at ~37452 ms -> press GREEN 450 ms later (good, but not a new best)
-33000 pin D2 0
-33100 pin D2 1
-37902 pin D4 0
-38002 pin D4 1
+# Round 5: GREEN LED lights at ~37918 ms -> press GREEN 450 ms later (good, but not a new best)
+35000 pin D2 0
+35100 pin D2 1
+38368 pin D4 0
+38468 pin D4 1

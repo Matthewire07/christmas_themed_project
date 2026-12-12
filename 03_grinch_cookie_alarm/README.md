@@ -58,8 +58,12 @@ About 60 mA, so USB is fine. Blue LEDs need about 3 V, and 220 Ω still gives th
    room's light. When the green LED blinks slowly, place the cookie. A steady green LED means armed.
 
 ## How it works
-* **Self-calibration:** averages the room light for 2 s. "Covered" means at least 120 ADC counts darker than the room,
-  so it adapts to bright stages and dim halls.
+* **Self-calibration:** averages the room light for 2 s. "Covered" means the reading has moved at least 120 ADC counts
+  (less in very dark or very bright rooms) away from the room level, **in either direction**. So it works with a
+  **plain LDR + 10 kΩ** (darker = lower reading) **and** with the common 3/4-pin **"LDR sensor module"** (darker = higher
+  reading on AO). Cirkit Designer's library only has the module, and the first version of this sketch worked
+  backwards with it. That was found in Cirkit and fixed.
+* **Using an LDR module instead:** VCC → 5V, GND → GND, AO → A0, and leave out the 10 kΩ.
 * **300 ms time-debounce** on the light level, so a passing hand shadow or a bumped plate doesn't trigger it.
   This was checked in simulation: a 150 ms flicker was ignored.
 * The alarm runs for **at least 4 s**, even if the thief panics and puts the cookie straight back. Pressing the Santa
@@ -67,8 +71,10 @@ About 60 mA, so USB is fine. Blue LEDs need about 3 V, and 220 Ω still gives th
 * Non-blocking siren (600 → 1500 → 600 Hz sweep every 0.8 s) and non-blocking jingle.
 
 ## Verification status
-* **Compiles:** yes, with arduino-cli 1.6.0, board "Arduino Uno": 6,180 B flash / 267 B RAM, no sketch warnings.
-* **Simulated:** yes, in simavr with analog voltages fed to A0 ([`sim/scenario.txt`](sim/scenario.txt), [`sim/sim_log.txt`](sim/sim_log.txt)):
+* **Compiles:** yes, with arduino-cli 1.6.0, board "Arduino Uno": 6,256 B flash / 267 B RAM, no sketch warnings.
+* **Simulated:** yes, in simavr with analog voltages fed to A0, for both a plain LDR ([`sim/scenario.txt`](sim/scenario.txt),
+  [`sim/sim_log.txt`](sim/sim_log.txt)) and an LDR module with inverted readings
+  ([`sim/scenario_ldr_module.txt`](sim/scenario_ldr_module.txt), [`sim/sim_log_ldr_module.txt`](sim/sim_log_ldr_module.txt)), with identical behaviour:
   calibration (room = 716), arm on cover, theft → alarm + police lights + siren sweep + counter, cookie returned at 2 s
   but the alarm held until 4 s then re-armed, 150 ms flicker ignored, Santa button + lift → We Wish You a Merry
   Christmas with no alarm, cookie returned during the song → re-armed straight after it. Every tune (chime, Carol

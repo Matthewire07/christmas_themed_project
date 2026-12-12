@@ -6,149 +6,149 @@ Loaded 50 .data
       0.4 ms  SERIAL  
      25.6 ms  SERIAL  Press START to play!
    1000.0 ms  INPUT   D2 <- 0
-   1025.6 ms  NOTE    D8 880 Hz
-   1060.0 ms  SERIAL  Get ready... watch the lights!
+   1011.3 ms  NOTE    D8 880 Hz
+   1045.6 ms  SERIAL  Get ready... watch the lights!
+   1089.7 ms  NOTE    D8 off
    1100.0 ms  INPUT   D2 <- 1
-   1104.0 ms  NOTE    D8 off
-   5643.5 ms  PIN     D10 = 1
-   5933.0 ms  INPUT   D4 <- 0
-   5957.8 ms  PIN     D10 = 0
-   5963.0 ms  NOTE    D8 661 Hz
-   5983.0 ms  SERIAL  Reaction time: 289 ms
-   6033.0 ms  INPUT   D4 <- 1
-   6033.3 ms  SERIAL  *** NEW BEST TIME! Santa is impressed! ***
-   6057.3 ms  SERIAL  Best so far: 289 ms
-   6134.9 ms  PIN     D10 = 1
-   6141.5 ms  NOTE    D8 off
-   6162.3 ms  NOTE    D8 662 Hz
-   6284.5 ms  PIN     D10 = 0
-   6340.7 ms  NOTE    D8 off
-   6362.0 ms  NOTE    D8 662 Hz
-   6435.0 ms  PIN     D10 = 1
-   6584.5 ms  PIN     D10 = 0
-   6718.8 ms  NOTE    D8 off
-   6735.0 ms  PIN     D10 = 1
-   6762.4 ms  NOTE    D8 662 Hz
-   6884.5 ms  PIN     D10 = 0
-   6940.8 ms  NOTE    D8 off
-   6962.1 ms  NOTE    D8 662 Hz
-   7035.1 ms  PIN     D10 = 1
-   7140.5 ms  NOTE    D8 off
-   7162.8 ms  NOTE    D8 662 Hz
-   7184.5 ms  PIN     D10 = 0
-   7519.6 ms  NOTE    D8 off
-   7562.1 ms  NOTE    D8 661 Hz
-   7740.6 ms  NOTE    D8 off
-   7762.6 ms  NOTE    D8 786 Hz
-   7940.6 ms  NOTE    D8 off
-   7962.9 ms  NOTE    D8 523 Hz
-   8230.6 ms  NOTE    D8 off
-   8262.7 ms  NOTE    D8 589 Hz
-   8350.9 ms  NOTE    D8 off
-   8362.9 ms  NOTE    D8 661 Hz
-   9078.1 ms  NOTE    D8 off
-   9160.9 ms  SERIAL  
-   9186.1 ms  SERIAL  Press START to play!
+   3844.4 ms  PIN     D9 = 1
+   4134.0 ms  INPUT   D3 <- 0
+   4143.3 ms  PIN     D9 = 0
+   4148.5 ms  NOTE    D8 661 Hz
+   4168.5 ms  SERIAL  Reaction time: 289 ms
+   4218.8 ms  SERIAL  *** NEW BEST TIME! Santa is impressed! ***
+   4234.0 ms  INPUT   D3 <- 1
+   4242.8 ms  SERIAL  Best so far: 289 ms
+   4319.4 ms  PIN     D10 = 1
+   4326.9 ms  NOTE    D8 off
+   4348.8 ms  NOTE    D8 662 Hz
+   4469.9 ms  PIN     D10 = 0
+   4527.2 ms  NOTE    D8 off
+   4548.5 ms  NOTE    D8 662 Hz
+   4619.4 ms  PIN     D10 = 1
+   4770.0 ms  PIN     D10 = 0
+   4905.3 ms  NOTE    D8 off
+   4919.5 ms  PIN     D10 = 1
+   4948.9 ms  NOTE    D8 662 Hz
+   5070.0 ms  PIN     D10 = 0
+   5127.3 ms  NOTE    D8 off
+   5148.6 ms  NOTE    D8 662 Hz
+   5219.5 ms  PIN     D10 = 1
+   5327.0 ms  NOTE    D8 off
+   5348.2 ms  NOTE    D8 662 Hz
+   5370.0 ms  PIN     D10 = 0
+   5705.1 ms  NOTE    D8 off
+   5748.6 ms  NOTE    D8 661 Hz
+   5927.0 ms  NOTE    D8 off
+   5948.0 ms  NOTE    D8 786 Hz
+   6126.1 ms  NOTE    D8 off
+   6148.4 ms  NOTE    D8 523 Hz
+   6416.1 ms  NOTE    D8 off
+   6448.2 ms  NOTE    D8 589 Hz
+   6536.4 ms  NOTE    D8 off
+   6548.4 ms  NOTE    D8 661 Hz
+   7263.5 ms  NOTE    D8 off
+   7346.4 ms  SERIAL  
+   7371.5 ms  SERIAL  Press START to play!
   10000.0 ms  INPUT   D2 <- 0
-  10026.6 ms  NOTE    D8 880 Hz
-  10060.9 ms  SERIAL  Get ready... watch the lights!
+  10011.3 ms  NOTE    D8 880 Hz
+  10045.6 ms  SERIAL  Get ready... watch the lights!
+  10089.6 ms  NOTE    D8 off
   10100.0 ms  INPUT   D2 <- 1
-  10105.0 ms  NOTE    D8 off
   10400.0 ms  INPUT   D3 <- 0
-  10431.5 ms  NOTE    D8 150 Hz
-  10471.7 ms  SERIAL  FAIL: FALSE START! Naughty list for you.
+  10417.1 ms  NOTE    D8 150 Hz
+  10457.4 ms  SERIAL  FAIL: FALSE START! Naughty list for you.
   10500.0 ms  INPUT   D3 <- 1
-  10575.0 ms  PIN     D9 = 1
-  10724.5 ms  PIN     D9 = 0
-  10875.0 ms  PIN     D9 = 1
-  11024.6 ms  PIN     D9 = 0
-  11123.7 ms  NOTE    D8 off
-  11175.1 ms  PIN     D9 = 1
-  11324.6 ms  PIN     D9 = 0
-  13424.8 ms  SERIAL  
-  13450.0 ms  SERIAL  Press START to play!
+  10559.7 ms  PIN     D9 = 1
+  10710.2 ms  PIN     D9 = 0
+  10860.7 ms  PIN     D9 = 1
+  11010.2 ms  PIN     D9 = 0
+  11109.3 ms  NOTE    D8 off
+  11160.7 ms  PIN     D9 = 1
+  11310.2 ms  PIN     D9 = 0
+  13409.4 ms  SERIAL  
+  13434.6 ms  SERIAL  Press START to play!
   14000.0 ms  INPUT   D2 <- 0
-  14026.4 ms  NOTE    D8 880 Hz
-  14060.7 ms  SERIAL  Get ready... watch the lights!
+  14011.0 ms  NOTE    D8 880 Hz
+  14045.3 ms  SERIAL  Get ready... watch the lights!
+  14089.4 ms  NOTE    D8 off
   14100.0 ms  INPUT   D2 <- 1
-  14104.7 ms  NOTE    D8 off
-  17543.4 ms  PIN     D9 = 1
-  19200.0 ms  INPUT   D4 <- 0
-  19223.7 ms  PIN     D9 = 0
-  19226.6 ms  NOTE    D8 393 Hz
-  19246.9 ms  SERIAL  FAIL: Wrong colour!
-  19300.0 ms  INPUT   D4 <- 1
-  19373.2 ms  PIN     D9 = 1
-  19470.8 ms  NOTE    D8 off
-  19523.7 ms  PIN     D9 = 0
-  19557.4 ms  NOTE    D8 372 Hz
-  19673.2 ms  PIN     D9 = 1
-  19799.4 ms  NOTE    D8 off
-  19823.8 ms  PIN     D9 = 0
-  19887.4 ms  NOTE    D8 349 Hz
-  19973.3 ms  PIN     D9 = 1
-  20123.8 ms  PIN     D9 = 0
-  20130.8 ms  NOTE    D8 off
-  20218.3 ms  NOTE    D8 331 Hz
-  20907.8 ms  NOTE    D8 off
-  22224.0 ms  SERIAL  
-  22249.2 ms  SERIAL  Press START to play!
+  17994.0 ms  PIN     D9 = 1
+  18300.0 ms  INPUT   D4 <- 0
+  18308.3 ms  PIN     D9 = 0
+  18311.1 ms  NOTE    D8 393 Hz
+  18331.5 ms  SERIAL  FAIL: Wrong colour!
+  18400.0 ms  INPUT   D4 <- 1
+  18458.8 ms  PIN     D9 = 1
+  18555.4 ms  NOTE    D8 off
+  18608.3 ms  PIN     D9 = 0
+  18642.0 ms  NOTE    D8 372 Hz
+  18758.8 ms  PIN     D9 = 1
+  18883.9 ms  NOTE    D8 off
+  18908.3 ms  PIN     D9 = 0
+  18971.9 ms  NOTE    D8 349 Hz
+  19058.8 ms  PIN     D9 = 1
+  19208.4 ms  PIN     D9 = 0
+  19215.4 ms  NOTE    D8 off
+  19301.8 ms  NOTE    D8 331 Hz
+  19991.3 ms  NOTE    D8 off
+  21308.6 ms  SERIAL  
+  21333.8 ms  SERIAL  Press START to play!
   24000.0 ms  INPUT   D2 <- 0
-  24025.7 ms  NOTE    D8 880 Hz
-  24060.1 ms  SERIAL  Get ready... watch the lights!
+  24011.4 ms  NOTE    D8 880 Hz
+  24045.7 ms  SERIAL  Get ready... watch the lights!
+  24089.8 ms  NOTE    D8 off
   24100.0 ms  INPUT   D2 <- 1
-  24104.1 ms  NOTE    D8 off
-  27168.0 ms  PIN     D9 = 1
-  29167.8 ms  PIN     D9 = 0
-  29170.7 ms  NOTE    D8 393 Hz
-  29217.3 ms  SERIAL  FAIL: Too slow - the reindeer fell asleep.
-  29317.3 ms  PIN     D9 = 1
-  29414.9 ms  NOTE    D8 off
-  29467.8 ms  PIN     D9 = 0
-  29500.5 ms  NOTE    D8 372 Hz
-  29617.3 ms  PIN     D9 = 1
-  29742.4 ms  NOTE    D8 off
-  29767.9 ms  PIN     D9 = 0
-  29830.4 ms  NOTE    D8 349 Hz
-  29917.3 ms  PIN     D9 = 1
-  30067.9 ms  PIN     D9 = 0
-  30073.9 ms  NOTE    D8 off
-  30161.3 ms  NOTE    D8 331 Hz
-  30850.8 ms  NOTE    D8 off
-  32168.1 ms  SERIAL  
-  32193.3 ms  SERIAL  Press START to play!
-  33000.0 ms  INPUT   D2 <- 0
-  33025.6 ms  NOTE    D8 880 Hz
-  33060.0 ms  SERIAL  Get ready... watch the lights!
-  33100.0 ms  INPUT   D2 <- 1
-  33104.0 ms  NOTE    D8 off
-  37452.1 ms  PIN     D10 = 1
-  37902.0 ms  INPUT   D4 <- 0
-  37927.1 ms  PIN     D10 = 0
-  37929.3 ms  NOTE    D8 589 Hz
-  37952.2 ms  SERIAL  Reaction time: 450 ms
-  37976.3 ms  SERIAL  Best so far: 289 ms
-  38002.0 ms  INPUT   D4 <- 1
-  38017.5 ms  NOTE    D8 off
-  38028.2 ms  NOTE    D8 662 Hz
-  38076.6 ms  PIN     D10 = 1
-  38115.9 ms  NOTE    D8 off
-  38128.5 ms  NOTE    D8 698 Hz
-  38217.2 ms  NOTE    D8 off
-  38227.4 ms  PIN     D10 = 0
-  38229.1 ms  NOTE    D8 590 Hz
-  38317.3 ms  NOTE    D8 off
-  38328.2 ms  NOTE    D8 662 Hz
-  38376.6 ms  PIN     D10 = 1
-  38527.1 ms  PIN     D10 = 0
-  38595.8 ms  NOTE    D8 off
-  38628.4 ms  NOTE    D8 589 Hz
-  38716.6 ms  NOTE    D8 off
-  38729.0 ms  NOTE    D8 523 Hz
-  38906.8 ms  NOTE    D8 off
-  38928.8 ms  NOTE    D8 494 Hz
-  39106.9 ms  NOTE    D8 off
-  39128.3 ms  NOTE    D8 523 Hz
-  39485.9 ms  NOTE    D8 off
-  40926.4 ms  SERIAL  
-  40951.6 ms  SERIAL  Press START to play!
+  28160.3 ms  PIN     D10 = 1
+  30161.1 ms  PIN     D10 = 0
+  30163.9 ms  NOTE    D8 393 Hz
+  30210.6 ms  SERIAL  FAIL: Too slow - the reindeer fell asleep.
+  30310.6 ms  PIN     D9 = 1
+  30408.2 ms  NOTE    D8 off
+  30461.1 ms  PIN     D9 = 0
+  30493.8 ms  NOTE    D8 372 Hz
+  30610.6 ms  PIN     D9 = 1
+  30735.7 ms  NOTE    D8 off
+  30761.1 ms  PIN     D9 = 0
+  30823.7 ms  NOTE    D8 349 Hz
+  30910.6 ms  PIN     D9 = 1
+  31061.1 ms  PIN     D9 = 0
+  31067.1 ms  NOTE    D8 off
+  31153.5 ms  NOTE    D8 331 Hz
+  31843.0 ms  NOTE    D8 off
+  33160.4 ms  SERIAL  
+  33185.6 ms  SERIAL  Press START to play!
+  35000.0 ms  INPUT   D2 <- 0
+  35011.2 ms  NOTE    D8 880 Hz
+  35045.5 ms  SERIAL  Get ready... watch the lights!
+  35089.5 ms  NOTE    D8 off
+  35100.0 ms  INPUT   D2 <- 1
+  37918.0 ms  PIN     D10 = 1
+  38368.0 ms  INPUT   D4 <- 0
+  38377.6 ms  PIN     D10 = 0
+  38379.9 ms  NOTE    D8 589 Hz
+  38402.8 ms  SERIAL  Reaction time: 450 ms
+  38426.8 ms  SERIAL  Best so far: 289 ms
+  38468.0 ms  INPUT   D4 <- 1
+  38468.1 ms  NOTE    D8 off
+  38479.8 ms  NOTE    D8 662 Hz
+  38528.2 ms  PIN     D10 = 1
+  38567.5 ms  NOTE    D8 off
+  38579.0 ms  NOTE    D8 701 Hz
+  38667.8 ms  NOTE    D8 off
+  38678.7 ms  PIN     D10 = 0
+  38679.6 ms  NOTE    D8 590 Hz
+  38767.8 ms  NOTE    D8 off
+  38779.8 ms  NOTE    D8 662 Hz
+  38828.2 ms  PIN     D10 = 1
+  38978.7 ms  PIN     D10 = 0
+  39047.4 ms  NOTE    D8 off
+  39080.0 ms  NOTE    D8 589 Hz
+  39168.2 ms  NOTE    D8 off
+  39179.5 ms  NOTE    D8 523 Hz
+  39357.4 ms  NOTE    D8 off
+  39380.4 ms  NOTE    D8 494 Hz
+  39558.5 ms  NOTE    D8 off
+  39579.9 ms  NOTE    D8 523 Hz
+  39937.5 ms  NOTE    D8 off
+  41378.0 ms  SERIAL  
+  41403.1 ms  SERIAL  Press START to play!

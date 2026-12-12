@@ -56,10 +56,10 @@ Total about 60 mA at most, so USB power is fine. No external supply is needed.
 5. Upload, open the Serial Monitor at 9600 baud, and press START.
 
 ## How it works
-* A small `Button` struct gives **25 ms debouncing** and fires a "pressed" event once per press. Holding a button can't
+* A small `Button` struct gives **10 ms debouncing** (short enough for quick clicks in Cirkit's simulator) and fires a "pressed" event once per press. Holding a button can't
   cheat the game.
 * The reaction time uses the moment the button contact **first closed**, not when the debounce confirmed it, so the
-  25 ms debounce isn't added to the player's time. (This was a real bug, found and fixed in simulation: before the fix,
+  debounce delay isn't added to the player's time. (This was a real bug, found and fixed in simulation: before the fix,
   a 289 ms press read as 314 ms.)
 * A press during the random wait is a false start. So is a press that began before the light came on but was confirmed
   just after it.

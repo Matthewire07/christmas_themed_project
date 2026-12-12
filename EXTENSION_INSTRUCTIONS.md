@@ -68,7 +68,7 @@ Simulation test: click START, wait for the red or green LED, then click the matc
 Code: https://github.com/Matthewire07/christmas_themed_project/blob/claude/busy-allen-tdl1n5/03_grinch_cookie_alarm/03_grinch_cookie_alarm.ino
 
 Parts: Arduino Uno · photoresistor (LDR) · 10 kΩ resistor · 1 push button · red, blue and green LEDs · 3× 220 Ω · 1× 100 Ω · passive buzzer.
-(If Cirkit only has an "LDR/photoresistor module" with an analog output pin: VCC → 5V, GND → GND, AO → A0, and skip the 10 kΩ.)
+(If Cirkit only has an "LDR/photoresistor module" with an analog output pin: VCC → 5V, GND → GND, AO → A0, and skip the 10 kΩ. The sketch works with either.)
 
 Wiring:
 | From | To |

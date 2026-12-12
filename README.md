@@ -15,11 +15,21 @@ domain) through its buzzer.
 | 3 | **Grinch Cookie-Jar Alarm** *(original)* | Lift Santa's cookie and police lights and a siren (with *Carol of the Bells*) go off, unless you know Santa's secret button (*We Wish You a Merry Christmas*) | [03_grinch_cookie_alarm](03_grinch_cookie_alarm/) |
 | 4 | **Jingle Spin Carousel** *(original)* | A stepper-driven spinning tree with orbiting LEDs and a 4-carol playlist; a crank sets speed, direction and music tempo | [04_jingle_spin_carousel](04_jingle_spin_carousel/) |
 
-## Important: what was and wasn't done in Cirkit Designer
-**Cirkit Designer could not be used from this session.** It ran in a cloud container whose network policy blocks
-`app.cirkitdesigner.com`, and no computer or browser of yours was attached. So there are **no Cirkit Designer
-project links**. Everything else was built and tested with real tools instead:
+## Cirkit Designer projects
+These were built in Cirkit Designer by the Claude browser extension from [EXTENSION_INSTRUCTIONS.md](EXTENSION_INSTRUCTIONS.md),
+and are being updated to the latest code with [UPDATE.md](UPDATE.md):
 
+| Project | Cirkit Designer link | Status in Cirkit (first build, older code) |
+|---|---|---|
+| 1 Naughty or Nice | https://app.cirkitdesigner.com/project/099cda6a-c5b0-4e34-85f0-ab566facfcf2 | Compiled + simulated OK |
+| 2 Reflex Challenge | https://app.cirkitdesigner.com/project/a1962cc8-251e-4338-a98c-a5268db63a3b | Compile error, **fixed in current code** |
+| 3 Grinch Cookie Alarm | https://app.cirkitdesigner.com/project/817e9486-5f85-4a8f-979e-f44aaf261098 | Simulated, light response reversed with Cirkit's LDR module, **fixed in current code** |
+| 4 Jingle Spin | https://app.cirkitdesigner.com/project/2b1cef55-9938-4fe7-9dac-a8ab21325f56 | Compiled + motor simulated OK (froze at max crank speed: a simulator limit) |
+
+Cirkit substitutions: "Piezo Speaker" for the buzzer, the "Photoresistor (LDR) Sensor" module for the plain LDR (no 10 kΩ),
+and a "Trimmer Potentiometer" for the pot.
+
+## How the code was verified (outside Cirkit)
 * **Compilation:** every sketch is compiled with **arduino-cli 1.6.0** (the build engine inside Arduino IDE 2,
   including its automatic prototype generation, using Arduino's own `ctags`) for the Arduino Uno, against the official
   [ArduinoCore-avr](https://github.com/arduino/ArduinoCore-avr) and Servo library. All four compile with **no errors
@@ -34,12 +44,6 @@ project links**. Everything else was built and tested with real tools instead:
   game failed to compile in the real Arduino IDE (`State` defined after the auto-inserted prototypes); the carousel's
   first show started on the wrong song; the cookie alarm briefly showed "place cookie" if Santa returned it mid-song.
   (A simavr pull-up quirk was also found, and fixed in the harness, not the firmware.)
-
-**To finish in Cirkit Designer (about 10 min per project):** open four tabs, add the parts listed in each README, wire
-them from its pin table, paste the `.ino` into the code editor, compile, and simulate. Then save and copy the share link.
-I have not checked which of these parts Cirkit's simulator supports. HC-SR04, servo, LEDs, buttons, buzzer, LDR and
-potentiometer are all standard Arduino parts. The 28BYJ-48 stepper is the one most likely to be "diagram only". The
-Project 4 README gives an LED stand-in for that case.
 
 ## Status summary
 | Project | Compiles (arduino-cli, Uno) | Flash / RAM | Simulated (simavr) | Difficulty | Assembly time |

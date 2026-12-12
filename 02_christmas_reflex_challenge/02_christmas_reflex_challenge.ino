@@ -29,7 +29,7 @@ const unsigned long WAIT_MIN_MS    = 1500;
 const unsigned long WAIT_MAX_MS    = 5000;
 const unsigned long TIMEOUT_MS     = 2000;   // too slow after this
 const unsigned long RESULT_MS      = 3000;   // how long the result is displayed
-const unsigned long DEBOUNCE_MS    = 25;
+const unsigned long DEBOUNCE_MS    = 10;   // short enough for quick clicks in simulators, still filters real switch bounce
 
 // ================= Christmas music player (non-blocking) =================
 // Note frequencies in Hz (only the ones these songs use).
@@ -235,7 +235,7 @@ void loop() {
       bool correct = (targetColour == 0) ? btnRed.pressedEvent : btnGreen.pressedEvent;
       bool wrong   = (targetColour == 0) ? btnGreen.pressedEvent : btnRed.pressedEvent;
       if (correct) {
-        // Use the moment the contact first closed (before the 25 ms debounce),
+        // Use the moment the contact first closed (before the debounce delay),
         // so the debounce delay is not added to the player's time.
         Button &b = (targetColour == 0) ? btnRed : btnGreen;
         if ((long)(b.changedAt - goTime) < 0) finishRound(0, F("FALSE START! (pressed before the light)"), true);

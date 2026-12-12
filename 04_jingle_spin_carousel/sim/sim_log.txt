@@ -6,26 +6,26 @@ Loaded 162 .data
      71.2 ms  SERIAL  Jingle Spin ready. Press the button for some Christmas magic!
     400.7 ms  PIN     D4 = 0
     400.7 ms  PIN     D5 = 1
-    801.1 ms  PIN     D5 = 0
-    801.1 ms  PIN     D6 = 1
+    801.0 ms  PIN     D5 = 0
+    801.0 ms  PIN     D6 = 1
    1000.0 ms  INPUT   D2 <- 0
-   1059.4 ms  SERIAL  Now playing: Jingle Bells
-   1097.1 ms  SERIAL  Show ON - turn the magic crank!
+   1040.0 ms  SERIAL  Now playing: Jingle Bells
+   1077.7 ms  SERIAL  Show ON - turn the magic crank!
    1100.0 ms  INPUT   D2 <- 1
    3000.0 ms  INPUT   A0 <- 3750 mV
-   3000.6 ms  PIN     D4 = 1
-   3000.6 ms  PIN     D6 = 0
-   3002.0 ms  NOTE    D3 661 Hz
+   3000.5 ms  PIN     D4 = 1
+   3000.5 ms  PIN     D6 = 0
+   3001.9 ms  NOTE    D3 661 Hz
    3207.6 ms  NOTE    D3 off
    3233.8 ms  NOTE    D3 661 Hz
-   3439.5 ms  NOTE    D3 off
-   3465.4 ms  NOTE    D3 661 Hz
+   3439.4 ms  NOTE    D3 off
+   3465.3 ms  NOTE    D3 661 Hz
    3500.0 ms  COUNT   D8 toggled 32 times in last 500 ms
    3500.0 ms  COUNT   D9 toggled 32 times in last 500 ms
    3500.0 ms  COUNT   D10 toggled 32 times in last 500 ms
    3500.0 ms  COUNT   D11 toggled 31 times in last 500 ms
-   3505.1 ms  PIN     D4 = 0
-   3505.1 ms  PIN     D5 = 1
+   3505.2 ms  PIN     D4 = 0
+   3505.2 ms  PIN     D5 = 1
    3879.6 ms  NOTE    D3 off
    3929.0 ms  NOTE    D3 661 Hz
    4000.0 ms  COUNT   D8 toggled 32 times in last 500 ms
@@ -69,21 +69,21 @@ Loaded 162 .data
    5500.0 ms  COUNT   D11 toggled 90 times in last 500 ms
    5500.8 ms  NOTE    D3 off
    5509.1 ms  NOTE    D3 661 Hz
-   5543.9 ms  PIN     D6 = 0
-   5543.9 ms  PIN     D7 = 1
-   5722.1 ms  PIN     D4 = 1
-   5722.1 ms  PIN     D7 = 0
-   5900.3 ms  PIN     D4 = 0
-   5900.3 ms  PIN     D5 = 1
+   5544.0 ms  PIN     D6 = 0
+   5544.0 ms  PIN     D7 = 1
+   5722.2 ms  PIN     D4 = 1
+   5722.2 ms  PIN     D7 = 0
+   5900.4 ms  PIN     D4 = 0
+   5900.4 ms  PIN     D5 = 1
    6000.0 ms  COUNT   D8 toggled 90 times in last 500 ms
    6000.0 ms  COUNT   D9 toggled 90 times in last 500 ms
    6000.0 ms  COUNT   D10 toggled 90 times in last 500 ms
    6000.0 ms  COUNT   D11 toggled 89 times in last 500 ms
    6009.6 ms  NOTE    D3 off
-   6069.2 ms  NOTE    D3 698 Hz
-   6078.0 ms  PIN     D5 = 0
-   6078.0 ms  PIN     D6 = 1
-   6193.8 ms  NOTE    D3 off
+   6069.3 ms  NOTE    D3 698 Hz
+   6078.1 ms  PIN     D5 = 0
+   6078.1 ms  PIN     D6 = 1
+   6193.9 ms  NOTE    D3 off
    6209.5 ms  NOTE    D3 698 Hz
    6256.2 ms  PIN     D6 = 0
    6256.2 ms  PIN     D7 = 1
@@ -106,7 +106,7 @@ Loaded 162 .data
    6791.0 ms  PIN     D5 = 0
    6791.0 ms  PIN     D6 = 1
    6893.7 ms  NOTE    D3 off
-   6910.1 ms  NOTE    D3 661 Hz
+   6909.9 ms  NOTE    D3 662 Hz
    6969.0 ms  PIN     D6 = 0
    6969.0 ms  PIN     D7 = 1
    7000.0 ms  COUNT   D8 toggled 90 times in last 500 ms
@@ -116,7 +116,7 @@ Loaded 162 .data
    7000.0 ms  INPUT   A0 <- 0 mV
    7031.7 ms  PIN     D6 = 1
    7031.7 ms  PIN     D7 = 0
-   7034.1 ms  NOTE    D3 off
+   7033.9 ms  NOTE    D3 off
    7049.2 ms  NOTE    D3 661 Hz
    7111.2 ms  NOTE    D3 off
    7119.9 ms  NOTE    D3 661 Hz
@@ -126,65 +126,65 @@ Loaded 162 .data
    7209.6 ms  PIN     D6 = 0
    7313.6 ms  NOTE    D3 off
    7330.2 ms  NOTE    D3 590 Hz
-   7387.8 ms  PIN     D4 = 1
-   7387.8 ms  PIN     D5 = 0
+   7387.7 ms  PIN     D4 = 1
+   7387.7 ms  PIN     D5 = 0
    7454.0 ms  NOTE    D3 off
    7469.3 ms  NOTE    D3 590 Hz
    7500.0 ms  COUNT   D8 toggled 89 times in last 500 ms
    7500.0 ms  COUNT   D9 toggled 90 times in last 500 ms
    7500.0 ms  COUNT   D10 toggled 90 times in last 500 ms
    7500.0 ms  COUNT   D11 toggled 90 times in last 500 ms
-   7565.9 ms  PIN     D4 = 0
-   7565.9 ms  PIN     D7 = 1
+   7565.8 ms  PIN     D4 = 0
+   7565.8 ms  PIN     D7 = 1
    7593.1 ms  NOTE    D3 off
-   7609.3 ms  NOTE    D3 661 Hz
-   7733.3 ms  NOTE    D3 off
-   7744.5 ms  PIN     D6 = 1
-   7744.5 ms  PIN     D7 = 0
-   7749.9 ms  NOTE    D3 590 Hz
-   7922.6 ms  PIN     D5 = 1
-   7922.6 ms  PIN     D6 = 0
+   7609.6 ms  NOTE    D3 662 Hz
+   7733.5 ms  NOTE    D3 off
+   7744.0 ms  PIN     D6 = 1
+   7744.0 ms  PIN     D7 = 0
+   7749.8 ms  NOTE    D3 590 Hz
+   7922.4 ms  PIN     D5 = 1
+   7922.4 ms  PIN     D6 = 0
    8000.0 ms  COUNT   D8 toggled 90 times in last 500 ms
    8000.0 ms  COUNT   D9 toggled 90 times in last 500 ms
    8000.0 ms  COUNT   D10 toggled 90 times in last 500 ms
    8000.0 ms  COUNT   D11 toggled 89 times in last 500 ms
-   7999.2 ms  NOTE    D3 off
+   7999.1 ms  NOTE    D3 off
    8028.9 ms  NOTE    D3 786 Hz
-   8100.7 ms  PIN     D4 = 1
-   8100.7 ms  PIN     D5 = 0
-   8279.4 ms  PIN     D4 = 0
-   8279.4 ms  PIN     D7 = 1
+   8100.5 ms  PIN     D4 = 1
+   8100.5 ms  PIN     D5 = 0
+   8279.2 ms  PIN     D4 = 0
+   8279.2 ms  PIN     D7 = 1
    8279.5 ms  NOTE    D3 off
    8309.8 ms  NOTE    D3 661 Hz
-   8433.8 ms  NOTE    D3 off
+   8433.7 ms  NOTE    D3 off
    8450.1 ms  NOTE    D3 662 Hz
-   8457.1 ms  PIN     D6 = 1
-   8457.1 ms  PIN     D7 = 0
+   8457.3 ms  PIN     D6 = 1
+   8457.3 ms  PIN     D7 = 0
    8500.0 ms  COUNT   D8 toggled 90 times in last 500 ms
    8500.0 ms  COUNT   D9 toggled 89 times in last 500 ms
    8500.0 ms  COUNT   D10 toggled 90 times in last 500 ms
    8500.0 ms  COUNT   D11 toggled 90 times in last 500 ms
    8574.1 ms  NOTE    D3 off
-   8590.3 ms  NOTE    D3 661 Hz
-   8635.3 ms  PIN     D5 = 1
-   8635.3 ms  PIN     D6 = 0
-   8813.8 ms  PIN     D4 = 1
-   8813.8 ms  PIN     D5 = 0
-   8839.8 ms  NOTE    D3 off
-   8870.9 ms  NOTE    D3 661 Hz
-   8992.2 ms  PIN     D4 = 0
-   8992.2 ms  PIN     D7 = 1
+   8590.5 ms  NOTE    D3 661 Hz
+   8635.5 ms  PIN     D5 = 1
+   8635.5 ms  PIN     D6 = 0
+   8813.9 ms  PIN     D4 = 1
+   8814.0 ms  PIN     D5 = 0
+   8839.9 ms  NOTE    D3 off
+   8871.0 ms  NOTE    D3 662 Hz
+   8992.3 ms  PIN     D4 = 0
+   8992.3 ms  PIN     D7 = 1
    9000.0 ms  COUNT   D8 toggled 89 times in last 500 ms
    9000.0 ms  COUNT   D9 toggled 90 times in last 500 ms
    9000.0 ms  COUNT   D10 toggled 90 times in last 500 ms
    9000.0 ms  COUNT   D11 toggled 90 times in last 500 ms
-   8994.9 ms  NOTE    D3 off
    9000.0 ms  INPUT   A0 <- 2500 mV
+   8995.0 ms  NOTE    D3 off
    9500.0 ms  COUNT   D9 toggled 1 times in last 500 ms
   10000.0 ms  INPUT   D2 <- 0
-  10029.3 ms  PIN     D7 = 0
-  10029.7 ms  PIN     D5 = 1
-  10090.0 ms  SERIAL  Show OFF. Press the button for more Christmas magic.
+  10009.8 ms  PIN     D7 = 0
+  10010.2 ms  PIN     D5 = 1
+  10070.5 ms  SERIAL  Show OFF. Press the button for more Christmas magic.
   10100.0 ms  INPUT   D2 <- 1
   10401.0 ms  PIN     D5 = 0
   10401.0 ms  PIN     D6 = 1

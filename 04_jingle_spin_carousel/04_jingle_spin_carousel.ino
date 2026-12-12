@@ -30,7 +30,7 @@ const unsigned long SLOWEST_STEP_US = 6000;   // half-step interval at the slow 
 const unsigned long FASTEST_STEP_US = 1200;   // ~12 rpm, safe max for a 28BYJ-48 in half-step
 const int DEAD_ZONE = 60;                     // pot counts around centre that mean "pause"
 const unsigned long SHOW_TIMEOUT_MS = 60000;
-const unsigned long DEBOUNCE_MS = 30;
+const unsigned long DEBOUNCE_MS = 10;   // short enough for quick clicks in simulators, still filters real switch bounce
 const int STEPS_PER_LED = 128;                // chase LED advances every 128 half-steps
 
 // Half-step sequence for 28BYJ-48 (IN1..IN4)
