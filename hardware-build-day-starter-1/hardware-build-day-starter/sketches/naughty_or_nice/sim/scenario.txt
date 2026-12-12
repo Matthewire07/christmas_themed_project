@@ -1,0 +1,22 @@
+# Build Day edition test (logic run on an emulated Uno with a logging stand-in for the LED matrix)
+# Visitor 1: Claude's line arrives from the bridge -> it is scrolled. Visitor 2: no bridge -> fallback text.
+sonar D10 D11
+servo D9
+log D3
+log D5
+log D6
+0 dist 999
+4000 dist 30
+# the bridge answers the verdict event ~2 s later, like a real Claude reply
+9500 serial SAY Coal for you, elf!
+# visitor stays close after the result: must NOT re-trigger
+16000 dist 200
+19000 dist 25
+34000 dist 200
+# more visitors (random verdicts) until NAUGHTY appears
+38000 dist 20
+50000 dist 300
+53000 dist 40
+65000 dist 300
+68000 dist 35
+80000 dist 300

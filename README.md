@@ -8,6 +8,17 @@ domain) through its buzzer.
 * **Building in Cirkit Designer with the Claude browser extension?** [EXTENSION_INSTRUCTIONS.md](EXTENSION_INSTRUCTIONS.md).
 * **Kit is missing a part?** Send Claude the list of components that *are* available, and the design can be adapted or replaced.
 
+## ⭐ Build Day (UNO R4 WiFi) — start here
+The actual event uses an **Arduino UNO R4 WiFi** and the workshop starter kit in
+[`hardware-build-day-starter-1/hardware-build-day-starter`](hardware-build-day-starter-1/hardware-build-day-starter/).
+The recommended build, **Santa's Naughty or Nice Detector: Build Day edition**, is in
+[`sketches/naughty_or_nice`](hardware-build-day-starter-1/hardware-build-day-starter/sketches/naughty_or_nice/) with a
+step-by-step [BUILD_GUIDE.md](hardware-build-day-starter-1/hardware-build-day-starter/sketches/naughty_or_nice/BUILD_GUIDE.md).
+It uses the built-in LED grid for faces and text, Claude as Santa through the kit's bridge
+(`bridge/santa_personality.txt`), the kit's standard pins, and R4-safe 1 kΩ LED resistors. The original four projects
+below were designed for an UNO R3 and also compile for the R4 unchanged; on an R4, use 1 kΩ LED resistors and a
+transistor-driven buzzer.
+
 | # | Project | One-liner | Folder |
 |---|---|---|---|
 | 1 | **Santa's Naughty or Nice Detector** | Walk up, get scanned, and a servo pointer delivers Santa's verdict. NICE = *Jingle Bells*, NAUGHTY = *God Rest Ye Merry Gentlemen* + sad trombone | [01_naughty_or_nice_detector](01_naughty_or_nice_detector/) |

@@ -1,0 +1,1650 @@
+Loaded 10740 .text at address 0x0
+Loaded 532 .data
+      0.0 ms  INPUT   distance <- 999 cm
+      3.9 ms  SERIAL  MATRIX scroll [   HO HO HO   ]
+     22.1 ms  SERVO   D9 pulse 1471 us (~89 deg)
+   1123.4 ms  SERIAL  MATRIX picture 52256
+   1127.0 ms  SERIAL  LOG ready - approach Santa's detector
+   1129.1 ms  SERIAL  MATRIX picture 26688
+   1625.0 ms  SERIAL  MATRIX picture 52256
+   2125.4 ms  SERIAL  MATRIX picture 26688
+   2625.1 ms  SERIAL  MATRIX picture 52256
+   3126.2 ms  SERIAL  MATRIX picture 26688
+   3626.6 ms  SERIAL  MATRIX picture 52256
+   4000.0 ms  INPUT   distance <- 30 cm
+   4126.3 ms  SERIAL  MATRIX picture 26688
+   4127.4 ms  PIN     D3 = 1
+   4130.0 ms  SERIAL  LOG visitor detected, scanning
+   4148.4 ms  SERVO   D9 pulse 3027625 us (~293574 deg)
+   4166.4 ms  SERIAL  MATRIX picture 46328
+   4168.4 ms  SERVO   D9 pulse 1367 us (~79 deg)
+   4188.3 ms  SERVO   D9 pulse 1306 us (~73 deg)
+   4206.3 ms  SERIAL  MATRIX picture 52232
+   4208.3 ms  SERVO   D9 pulse 1264 us (~69 deg)
+   4228.2 ms  SERVO   D9 pulse 1203 us (~63 deg)
+   4246.3 ms  SERIAL  MATRIX picture 37624
+   4248.2 ms  SERVO   D9 pulse 1161 us (~59 deg)
+   4268.1 ms  SERVO   D9 pulse 1099 us (~53 deg)
+   4286.2 ms  SERIAL  MATRIX picture 11784
+   4288.1 ms  SERVO   D9 pulse 1058 us (~49 deg)
+   4301.4 ms  PIN     D3 = 0
+   4301.4 ms  PIN     D5 = 1
+   4308.0 ms  SERVO   D9 pulse 996 us (~43 deg)
+   4328.0 ms  SERVO   D9 pulse 934 us (~37 deg)
+   4366.1 ms  SERIAL  MATRIX picture 61688
+   4367.9 ms  SERVO   D9 pulse 872 us (~31 deg)
+   4388.0 ms  SERVO   D9 pulse 914 us (~35 deg)
+   4405.9 ms  SERIAL  MATRIX picture 4104
+   4408.0 ms  SERVO   D9 pulse 977 us (~41 deg)
+   4445.9 ms  SERIAL  MATRIX picture 52984
+   4448.2 ms  SERVO   D9 pulse 1079 us (~51 deg)
+   4468.2 ms  SERVO   D9 pulse 1120 us (~55 deg)
+   4470.4 ms  PIN     D3 = 1
+   4470.4 ms  PIN     D5 = 0
+   4485.9 ms  SERIAL  MATRIX picture 29192
+   4488.3 ms  SERVO   D9 pulse 1182 us (~61 deg)
+   4508.3 ms  SERVO   D9 pulse 1223 us (~65 deg)
+   4528.4 ms  SERVO   D9 pulse 1285 us (~71 deg)
+   4548.4 ms  SERVO   D9 pulse 1326 us (~75 deg)
+   4566.8 ms  SERIAL  MATRIX picture 11512
+   4568.5 ms  SERVO   D9 pulse 1388 us (~81 deg)
+   4588.5 ms  SERVO   D9 pulse 1429 us (~85 deg)
+   4606.7 ms  SERIAL  MATRIX picture 21512
+   4608.6 ms  SERVO   D9 pulse 1471 us (~89 deg)
+   4628.6 ms  SERVO   D9 pulse 1532 us (~95 deg)
+   4633.2 ms  PIN     D3 = 0
+   4633.2 ms  PIN     D5 = 1
+   4646.6 ms  SERIAL  MATRIX picture 2808
+   4648.7 ms  SERVO   D9 pulse 1575 us (~99 deg)
+   4668.7 ms  SERVO   D9 pulse 1636 us (~105 deg)
+   4686.6 ms  SERIAL  MATRIX picture 46600
+   4688.8 ms  SERVO   D9 pulse 1678 us (~109 deg)
+   4708.9 ms  SERVO   D9 pulse 1739 us (~115 deg)
+   4728.9 ms  SERVO   D9 pulse 1780 us (~119 deg)
+   4749.0 ms  SERVO   D9 pulse 1842 us (~125 deg)
+   4766.4 ms  SERIAL  MATRIX picture 2808
+   4769.0 ms  SERVO   D9 pulse 1883 us (~129 deg)
+   4789.1 ms  SERVO   D9 pulse 1945 us (~135 deg)
+   4790.9 ms  PIN     D3 = 1
+   4790.9 ms  PIN     D5 = 0
+   4806.4 ms  SERIAL  MATRIX picture 21512
+   4809.1 ms  SERVO   D9 pulse 1986 us (~139 deg)
+   4829.2 ms  SERVO   D9 pulse 2048 us (~145 deg)
+   4846.3 ms  SERIAL  MATRIX picture 11512
+   4849.2 ms  SERVO   D9 pulse 2089 us (~149 deg)
+   4869.2 ms  SERVO   D9 pulse 2027 us (~143 deg)
+   4886.3 ms  SERIAL  MATRIX picture 29192
+   4889.1 ms  SERVO   D9 pulse 1986 us (~139 deg)
+   4909.1 ms  SERVO   D9 pulse 1924 us (~133 deg)
+   4929.0 ms  SERVO   D9 pulse 1862 us (~127 deg)
+   4943.5 ms  PIN     D3 = 0
+   4943.5 ms  PIN     D5 = 1
+   4966.1 ms  SERIAL  MATRIX picture 52984
+   4968.9 ms  SERVO   D9 pulse 1759 us (~117 deg)
+   5005.9 ms  SERIAL  MATRIX picture 4104
+   5008.8 ms  SERVO   D9 pulse 1656 us (~107 deg)
+   5028.8 ms  SERVO   D9 pulse 1615 us (~103 deg)
+   5046.0 ms  SERIAL  MATRIX picture 61688
+   5048.7 ms  SERVO   D9 pulse 1554 us (~97 deg)
+   5068.7 ms  SERVO   D9 pulse 1512 us (~93 deg)
+   5085.9 ms  SERIAL  MATRIX picture 11784
+   5088.6 ms  SERVO   D9 pulse 1450 us (~87 deg)
+   5089.9 ms  PIN     D3 = 1
+   5089.9 ms  PIN     D5 = 0
+   5128.5 ms  SERVO   D9 pulse 1347 us (~77 deg)
+   5148.5 ms  SERVO   D9 pulse 1306 us (~73 deg)
+   5165.8 ms  SERIAL  MATRIX picture 37624
+   5168.4 ms  SERVO   D9 pulse 1245 us (~67 deg)
+   5188.4 ms  SERVO   D9 pulse 1202 us (~63 deg)
+   5206.8 ms  SERIAL  MATRIX picture 52232
+   5208.4 ms  SERVO   D9 pulse 1141 us (~57 deg)
+   5228.3 ms  SERVO   D9 pulse 1099 us (~53 deg)
+   5233.2 ms  PIN     D3 = 0
+   5233.2 ms  PIN     D5 = 1
+   5246.7 ms  SERIAL  MATRIX picture 46328
+   5248.3 ms  SERVO   D9 pulse 1058 us (~49 deg)
+   5268.2 ms  SERVO   D9 pulse 996 us (~43 deg)
+   5286.7 ms  SERIAL  MATRIX picture 52232
+   5288.2 ms  SERVO   D9 pulse 955 us (~39 deg)
+   5308.1 ms  SERVO   D9 pulse 893 us (~33 deg)
+   5328.1 ms  SERVO   D9 pulse 852 us (~29 deg)
+   5348.1 ms  SERVO   D9 pulse 914 us (~35 deg)
+   5366.5 ms  SERIAL  MATRIX picture 37624
+   5368.2 ms  SERVO   D9 pulse 955 us (~39 deg)
+   5371.5 ms  PIN     D3 = 1
+   5371.5 ms  PIN     D5 = 0
+   5388.3 ms  SERVO   D9 pulse 1017 us (~45 deg)
+   5406.5 ms  SERIAL  MATRIX picture 11784
+   5408.3 ms  SERVO   D9 pulse 1059 us (~49 deg)
+   5428.4 ms  SERVO   D9 pulse 1120 us (~55 deg)
+   5446.4 ms  SERIAL  MATRIX picture 61688
+   5448.4 ms  SERVO   D9 pulse 1161 us (~59 deg)
+   5468.5 ms  SERVO   D9 pulse 1224 us (~65 deg)
+   5486.2 ms  SERIAL  MATRIX picture 4104
+   5488.5 ms  SERVO   D9 pulse 1285 us (~71 deg)
+   5504.6 ms  PIN     D3 = 0
+   5504.6 ms  PIN     D5 = 1
+   5508.6 ms  SERVO   D9 pulse 1326 us (~75 deg)
+   5528.7 ms  SERVO   D9 pulse 1389 us (~81 deg)
+   5566.2 ms  SERIAL  MATRIX picture 52984
+   5568.8 ms  SERVO   D9 pulse 1491 us (~91 deg)
+   5588.8 ms  SERVO   D9 pulse 1532 us (~95 deg)
+   5606.1 ms  SERIAL  MATRIX picture 29192
+   5608.9 ms  SERVO   D9 pulse 1594 us (~101 deg)
+   5628.9 ms  SERVO   D9 pulse 1635 us (~105 deg)
+   5633.6 ms  PIN     D3 = 1
+   5633.6 ms  PIN     D5 = 0
+   5646.1 ms  SERIAL  MATRIX picture 11512
+   5649.0 ms  SERVO   D9 pulse 1697 us (~111 deg)
+   5669.0 ms  SERVO   D9 pulse 1739 us (~115 deg)
+   5686.0 ms  SERIAL  MATRIX picture 21512
+   5689.1 ms  SERVO   D9 pulse 1800 us (~121 deg)
+   5709.1 ms  SERVO   D9 pulse 1843 us (~125 deg)
+   5729.2 ms  SERVO   D9 pulse 1904 us (~131 deg)
+   5749.3 ms  SERVO   D9 pulse 1945 us (~135 deg)
+   5759.6 ms  PIN     D3 = 0
+   5759.6 ms  PIN     D5 = 1
+   5765.8 ms  SERIAL  MATRIX picture 2808
+   5769.3 ms  SERVO   D9 pulse 2007 us (~141 deg)
+   5789.4 ms  SERVO   D9 pulse 2049 us (~145 deg)
+   5805.8 ms  SERIAL  MATRIX picture 46600
+   5846.7 ms  SERIAL  MATRIX picture 2808
+   5849.3 ms  SERVO   D9 pulse 1965 us (~137 deg)
+   5879.5 ms  PIN     D3 = 1
+   5879.5 ms  PIN     D5 = 0
+   5886.7 ms  SERIAL  MATRIX picture 21512
+   5889.2 ms  SERVO   D9 pulse 1883 us (~129 deg)
+   5909.2 ms  SERVO   D9 pulse 1821 us (~123 deg)
+   5929.1 ms  SERVO   D9 pulse 1780 us (~119 deg)
+   5949.1 ms  SERVO   D9 pulse 1718 us (~113 deg)
+   5966.6 ms  SERIAL  MATRIX picture 11512
+   5969.0 ms  SERVO   D9 pulse 1677 us (~109 deg)
+   5989.0 ms  SERVO   D9 pulse 1615 us (~103 deg)
+   5995.1 ms  PIN     D3 = 0
+   5995.1 ms  PIN     D5 = 1
+   6006.5 ms  SERIAL  MATRIX picture 29192
+   6008.9 ms  SERVO   D9 pulse 1574 us (~99 deg)
+   6028.9 ms  SERVO   D9 pulse 1513 us (~93 deg)
+   6046.4 ms  SERIAL  MATRIX picture 52984
+   6048.8 ms  SERVO   D9 pulse 1471 us (~89 deg)
+   6068.8 ms  SERVO   D9 pulse 1409 us (~83 deg)
+   6086.3 ms  SERIAL  MATRIX picture 4104
+   6088.7 ms  SERVO   D9 pulse 1347 us (~77 deg)
+   6107.8 ms  PIN     D3 = 1
+   6107.8 ms  PIN     D5 = 0
+   6108.7 ms  SERVO   D9 pulse 1306 us (~73 deg)
+   6128.6 ms  SERVO   D9 pulse 1244 us (~67 deg)
+   6148.6 ms  SERVO   D9 pulse 1203 us (~63 deg)
+   6166.2 ms  SERIAL  MATRIX picture 61688
+   6168.5 ms  SERVO   D9 pulse 1141 us (~57 deg)
+   6188.5 ms  SERVO   D9 pulse 1099 us (~53 deg)
+   6206.2 ms  SERIAL  MATRIX picture 11784
+   6208.4 ms  SERVO   D9 pulse 1037 us (~47 deg)
+   6217.3 ms  PIN     D3 = 0
+   6217.3 ms  PIN     D5 = 1
+   6228.4 ms  SERVO   D9 pulse 996 us (~43 deg)
+   6246.1 ms  SERIAL  MATRIX picture 37624
+   6248.3 ms  SERVO   D9 pulse 934 us (~37 deg)
+   6268.3 ms  SERVO   D9 pulse 893 us (~33 deg)
+   6286.1 ms  SERIAL  MATRIX picture 52232
+   6321.8 ms  PIN     D3 = 1
+   6321.8 ms  PIN     D5 = 0
+   6328.4 ms  SERVO   D9 pulse 976 us (~41 deg)
+   6348.4 ms  SERVO   D9 pulse 1017 us (~45 deg)
+   6366.0 ms  SERIAL  MATRIX picture 46328
+   6368.5 ms  SERVO   D9 pulse 1079 us (~51 deg)
+   6388.5 ms  SERVO   D9 pulse 1120 us (~55 deg)
+   6405.9 ms  SERIAL  MATRIX picture 52232
+   6408.6 ms  SERVO   D9 pulse 1182 us (~61 deg)
+   6424.1 ms  PIN     D3 = 0
+   6424.1 ms  PIN     D5 = 1
+   6428.7 ms  SERVO   D9 pulse 1223 us (~65 deg)
+   6445.8 ms  SERIAL  MATRIX picture 37624
+   6448.7 ms  SERVO   D9 pulse 1285 us (~71 deg)
+   6468.8 ms  SERVO   D9 pulse 1326 us (~75 deg)
+   6486.8 ms  SERIAL  MATRIX picture 11784
+   6488.8 ms  SERVO   D9 pulse 1388 us (~81 deg)
+   6508.9 ms  SERVO   D9 pulse 1430 us (~85 deg)
+   6522.5 ms  PIN     D3 = 1
+   6522.5 ms  PIN     D5 = 0
+   6528.9 ms  SERVO   D9 pulse 1472 us (~90 deg)
+   6549.0 ms  SERVO   D9 pulse 1533 us (~95 deg)
+   6566.7 ms  SERIAL  MATRIX picture 61688
+   6569.0 ms  SERVO   D9 pulse 1575 us (~99 deg)
+   6589.1 ms  SERVO   D9 pulse 1635 us (~105 deg)
+   6606.5 ms  SERIAL  MATRIX picture 4104
+   6609.2 ms  SERVO   D9 pulse 1697 us (~111 deg)
+   6616.7 ms  PIN     D3 = 0
+   6616.7 ms  PIN     D5 = 1
+   6629.2 ms  SERVO   D9 pulse 1739 us (~115 deg)
+   6646.5 ms  SERIAL  MATRIX picture 52984
+   6649.3 ms  SERVO   D9 pulse 1800 us (~121 deg)
+   6669.3 ms  SERVO   D9 pulse 1842 us (~125 deg)
+   6686.4 ms  SERIAL  MATRIX picture 29192
+   6689.4 ms  SERVO   D9 pulse 1904 us (~131 deg)
+   6708.9 ms  PIN     D3 = 1
+   6708.9 ms  PIN     D5 = 0
+   6709.4 ms  SERVO   D9 pulse 1945 us (~135 deg)
+   6729.5 ms  SERVO   D9 pulse 2008 us (~141 deg)
+   6766.3 ms  SERIAL  MATRIX picture 11512
+   6769.6 ms  SERVO   D9 pulse 2070 us (~147 deg)
+   6789.5 ms  SERVO   D9 pulse 2027 us (~143 deg)
+   6797.9 ms  PIN     D3 = 0
+   6797.9 ms  PIN     D5 = 1
+   6806.2 ms  SERIAL  MATRIX picture 21512
+   6809.5 ms  SERVO   D9 pulse 1965 us (~137 deg)
+   6829.4 ms  SERVO   D9 pulse 1924 us (~133 deg)
+   6846.1 ms  SERIAL  MATRIX picture 2808
+   6849.4 ms  SERVO   D9 pulse 1862 us (~127 deg)
+   6869.3 ms  SERVO   D9 pulse 1821 us (~123 deg)
+   6884.0 ms  PIN     D3 = 1
+   6884.0 ms  PIN     D5 = 0
+   6886.2 ms  SERIAL  MATRIX picture 46600
+   6889.3 ms  SERVO   D9 pulse 1759 us (~117 deg)
+   6909.2 ms  SERVO   D9 pulse 1718 us (~113 deg)
+   6929.2 ms  SERVO   D9 pulse 1657 us (~107 deg)
+   6949.1 ms  SERVO   D9 pulse 1615 us (~103 deg)
+   6965.9 ms  SERIAL  MATRIX picture 2808
+   6967.0 ms  PIN     D3 = 0
+   6967.0 ms  PIN     D5 = 1
+   6969.1 ms  SERVO   D9 pulse 1553 us (~97 deg)
+   6989.0 ms  SERVO   D9 pulse 1512 us (~93 deg)
+   7005.9 ms  SERIAL  MATRIX picture 21512
+   7009.0 ms  SERVO   D9 pulse 1450 us (~87 deg)
+   7028.9 ms  SERVO   D9 pulse 1409 us (~83 deg)
+   7045.9 ms  SERIAL  MATRIX picture 11512
+   7046.8 ms  PIN     D3 = 1
+   7046.8 ms  PIN     D5 = 0
+   7048.9 ms  SERVO   D9 pulse 1347 us (~77 deg)
+   7068.9 ms  SERVO   D9 pulse 1306 us (~73 deg)
+   7085.8 ms  SERIAL  MATRIX picture 29192
+   7088.8 ms  SERVO   D9 pulse 1244 us (~67 deg)
+   7108.8 ms  SERVO   D9 pulse 1202 us (~63 deg)
+   7125.6 ms  PIN     D3 = 0
+   7125.6 ms  PIN     D5 = 1
+   7128.7 ms  SERVO   D9 pulse 1141 us (~57 deg)
+   7148.7 ms  SERVO   D9 pulse 1099 us (~53 deg)
+   7166.7 ms  SERIAL  MATRIX picture 52984
+   7168.6 ms  SERVO   D9 pulse 1058 us (~49 deg)
+   7188.6 ms  SERVO   D9 pulse 996 us (~43 deg)
+   7200.3 ms  PIN     D3 = 1
+   7200.3 ms  PIN     D5 = 0
+   7206.6 ms  SERIAL  MATRIX picture 4104
+   7208.5 ms  SERVO   D9 pulse 934 us (~37 deg)
+   7246.6 ms  SERIAL  MATRIX picture 61688
+   7248.5 ms  SERVO   D9 pulse 872 us (~31 deg)
+   7268.5 ms  SERVO   D9 pulse 914 us (~35 deg)
+   7273.0 ms  PIN     D3 = 0
+   7273.1 ms  PIN     D5 = 1
+   7286.5 ms  SERIAL  MATRIX picture 11784
+   7288.6 ms  SERVO   D9 pulse 976 us (~41 deg)
+   7308.6 ms  SERVO   D9 pulse 1017 us (~45 deg)
+   7328.7 ms  SERVO   D9 pulse 1079 us (~51 deg)
+   7342.7 ms  PIN     D3 = 1
+   7342.7 ms  PIN     D5 = 0
+   7348.7 ms  SERVO   D9 pulse 1120 us (~55 deg)
+   7366.4 ms  SERIAL  MATRIX picture 37624
+   7368.8 ms  SERVO   D9 pulse 1182 us (~61 deg)
+   7388.8 ms  SERVO   D9 pulse 1223 us (~65 deg)
+   7406.3 ms  SERIAL  MATRIX picture 52232
+   7408.9 ms  SERVO   D9 pulse 1285 us (~71 deg)
+   7411.3 ms  PIN     D3 = 0
+   7411.3 ms  PIN     D5 = 1
+   7428.9 ms  SERVO   D9 pulse 1326 us (~75 deg)
+   7446.2 ms  SERIAL  MATRIX picture 46328
+   7449.0 ms  SERVO   D9 pulse 1388 us (~81 deg)
+   7469.0 ms  SERVO   D9 pulse 1429 us (~85 deg)
+   7476.8 ms  PIN     D3 = 1
+   7476.8 ms  PIN     D5 = 0
+   7486.2 ms  SERIAL  MATRIX picture 52232
+   7489.1 ms  SERVO   D9 pulse 1492 us (~91 deg)
+   7509.2 ms  SERVO   D9 pulse 1533 us (~95 deg)
+   7529.2 ms  SERVO   D9 pulse 1594 us (~101 deg)
+   7540.3 ms  PIN     D3 = 0
+   7540.3 ms  PIN     D5 = 1
+   7549.3 ms  SERVO   D9 pulse 1636 us (~105 deg)
+   7566.1 ms  SERIAL  MATRIX picture 37624
+   7569.3 ms  SERVO   D9 pulse 1698 us (~111 deg)
+   7589.4 ms  SERVO   D9 pulse 1739 us (~115 deg)
+   7600.7 ms  PIN     D3 = 1
+   7600.7 ms  PIN     D5 = 0
+   7606.0 ms  SERIAL  MATRIX picture 11784
+   7609.4 ms  SERVO   D9 pulse 1800 us (~121 deg)
+   7626.4 ms  PIN     D3 = 0
+   7626.4 ms  PIN     D5 = 1
+   7628.5 ms  SERIAL  MATRIX picture 45056
+   7629.5 ms  SERVO   D9 pulse 1843 us (~125 deg)
+   7631.0 ms  SERIAL  EVENT verdict result=nice
+   7649.6 ms  SERVO   D9 pulse 1904 us (~131 deg)
+   7669.6 ms  SERVO   D9 pulse 1945 us (~135 deg)
+   7689.7 ms  SERVO   D9 pulse 2008 us (~141 deg)
+   7709.7 ms  SERVO   D9 pulse 2049 us (~145 deg)
+   7729.8 ms  SERVO   D9 pulse 2090 us (~149 deg)
+   9500.0 ms  INPUT   serial <- SAY Coal for you, elf!
+  11630.1 ms  SERIAL  MATRIX scroll [   Coal for you, elf!   ]
+  13546.6 ms  PIN     D5 = 0
+  13548.7 ms  SERIAL  MATRIX picture 26688
+  13553.0 ms  SERIAL  LOG next visitor please - step back to reset
+  13568.6 ms  SERVO   D9 pulse 2028 us (~143 deg)
+  13588.6 ms  SERVO   D9 pulse 1986 us (~139 deg)
+  13608.5 ms  SERVO   D9 pulse 1925 us (~133 deg)
+  13628.5 ms  SERVO   D9 pulse 1884 us (~129 deg)
+  13648.4 ms  SERVO   D9 pulse 1821 us (~123 deg)
+  13668.4 ms  SERVO   D9 pulse 1780 us (~119 deg)
+  13688.4 ms  SERVO   D9 pulse 1720 us (~114 deg)
+  13708.3 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  13728.3 ms  SERVO   D9 pulse 1615 us (~103 deg)
+  13748.2 ms  SERVO   D9 pulse 1574 us (~99 deg)
+  13768.2 ms  SERVO   D9 pulse 1512 us (~93 deg)
+  13788.1 ms  SERVO   D9 pulse 1471 us (~89 deg)
+  16000.0 ms  INPUT   distance <- 200 cm
+  17524.8 ms  SERIAL  LOG ready - approach Santa's detector
+  17526.9 ms  SERIAL  MATRIX picture 52256
+  18023.0 ms  SERIAL  MATRIX picture 26688
+  18522.7 ms  SERIAL  MATRIX picture 52256
+  19000.0 ms  INPUT   distance <- 25 cm
+  19023.5 ms  SERIAL  MATRIX picture 26688
+  19131.3 ms  PIN     D5 = 1
+  19133.8 ms  SERIAL  LOG visitor detected, scanning
+  19135.9 ms  SERIAL  MATRIX picture 46328
+  19152.3 ms  SERVO   D9 pulse 1409 us (~83 deg)
+  19172.3 ms  SERVO   D9 pulse 1367 us (~79 deg)
+  19192.2 ms  SERVO   D9 pulse 1306 us (~73 deg)
+  19212.1 ms  SERVO   D9 pulse 1244 us (~67 deg)
+  19213.1 ms  SERIAL  MATRIX picture 52232
+  19232.1 ms  SERVO   D9 pulse 1203 us (~63 deg)
+  19252.1 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  19253.0 ms  SERIAL  MATRIX picture 37624
+  19272.0 ms  SERVO   D9 pulse 1099 us (~53 deg)
+  19292.0 ms  SERVO   D9 pulse 1058 us (~49 deg)
+  19292.9 ms  SERIAL  MATRIX picture 11784
+  19305.1 ms  PIN     D3 = 1
+  19305.1 ms  PIN     D5 = 0
+  19311.9 ms  SERVO   D9 pulse 997 us (~43 deg)
+  19331.9 ms  SERVO   D9 pulse 955 us (~39 deg)
+  19332.9 ms  SERIAL  MATRIX picture 61688
+  19351.8 ms  SERVO   D9 pulse 893 us (~33 deg)
+  19411.9 ms  SERVO   D9 pulse 955 us (~39 deg)
+  19414.8 ms  SERIAL  MATRIX picture 4104
+  19432.0 ms  SERVO   D9 pulse 1017 us (~45 deg)
+  19452.0 ms  SERVO   D9 pulse 1058 us (~49 deg)
+  19454.8 ms  SERIAL  MATRIX picture 52984
+  19472.1 ms  SERVO   D9 pulse 1120 us (~55 deg)
+  19474.0 ms  PIN     D3 = 0
+  19474.0 ms  PIN     D5 = 1
+  19492.1 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  19494.7 ms  SERIAL  MATRIX picture 29192
+  19512.2 ms  SERVO   D9 pulse 1223 us (~65 deg)
+  19532.2 ms  SERVO   D9 pulse 1264 us (~69 deg)
+  19534.6 ms  SERIAL  MATRIX picture 11512
+  19552.3 ms  SERVO   D9 pulse 1326 us (~75 deg)
+  19572.3 ms  SERVO   D9 pulse 1367 us (~79 deg)
+  19592.4 ms  SERVO   D9 pulse 1429 us (~85 deg)
+  19612.4 ms  SERVO   D9 pulse 1471 us (~89 deg)
+  19614.5 ms  SERIAL  MATRIX picture 21512
+  19632.5 ms  SERVO   D9 pulse 1532 us (~95 deg)
+  19636.9 ms  PIN     D3 = 1
+  19636.9 ms  PIN     D5 = 0
+  19652.5 ms  SERVO   D9 pulse 1575 us (~99 deg)
+  19654.4 ms  SERIAL  MATRIX picture 2808
+  19672.6 ms  SERVO   D9 pulse 1635 us (~105 deg)
+  19692.7 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  19694.4 ms  SERIAL  MATRIX picture 46600
+  19712.7 ms  SERVO   D9 pulse 1739 us (~115 deg)
+  19732.8 ms  SERVO   D9 pulse 1781 us (~119 deg)
+  19734.2 ms  SERIAL  MATRIX picture 2808
+  19752.8 ms  SERVO   D9 pulse 1843 us (~125 deg)
+  19792.9 ms  SERVO   D9 pulse 1945 us (~135 deg)
+  19795.5 ms  PIN     D3 = 0
+  19795.6 ms  PIN     D5 = 1
+  19813.0 ms  SERVO   D9 pulse 1987 us (~139 deg)
+  19814.2 ms  SERIAL  MATRIX picture 21512
+  19833.1 ms  SERVO   D9 pulse 2048 us (~145 deg)
+  19853.1 ms  SERVO   D9 pulse 2091 us (~150 deg)
+  19854.1 ms  SERIAL  MATRIX picture 11512
+  19873.0 ms  SERVO   D9 pulse 2027 us (~143 deg)
+  19894.0 ms  SERIAL  MATRIX picture 29192
+  19912.9 ms  SERVO   D9 pulse 1924 us (~133 deg)
+  19934.0 ms  SERIAL  MATRIX picture 52984
+  19947.1 ms  PIN     D3 = 1
+  19947.1 ms  PIN     D5 = 0
+  19952.8 ms  SERVO   D9 pulse 1822 us (~123 deg)
+  19972.8 ms  SERVO   D9 pulse 1781 us (~119 deg)
+  19992.8 ms  SERVO   D9 pulse 1718 us (~113 deg)
+  20013.8 ms  SERIAL  MATRIX picture 4104
+  20032.7 ms  SERVO   D9 pulse 1616 us (~103 deg)
+  20052.6 ms  SERVO   D9 pulse 1575 us (~99 deg)
+  20054.9 ms  SERIAL  MATRIX picture 61688
+  20072.6 ms  SERVO   D9 pulse 1512 us (~93 deg)
+  20092.5 ms  SERVO   D9 pulse 1471 us (~89 deg)
+  20094.6 ms  PIN     D3 = 0
+  20094.6 ms  PIN     D5 = 1
+  20094.8 ms  SERIAL  MATRIX picture 11784
+  20112.5 ms  SERVO   D9 pulse 1409 us (~83 deg)
+  20132.4 ms  SERVO   D9 pulse 1368 us (~79 deg)
+  20134.7 ms  SERIAL  MATRIX picture 37624
+  20152.4 ms  SERVO   D9 pulse 1306 us (~73 deg)
+  20172.3 ms  SERVO   D9 pulse 1264 us (~69 deg)
+  20192.3 ms  SERVO   D9 pulse 1203 us (~63 deg)
+  20212.2 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  20214.6 ms  SERIAL  MATRIX picture 52232
+  20232.2 ms  SERVO   D9 pulse 1099 us (~53 deg)
+  20236.9 ms  PIN     D3 = 1
+  20236.9 ms  PIN     D5 = 0
+  20254.5 ms  SERIAL  MATRIX picture 46328
+  20272.1 ms  SERVO   D9 pulse 996 us (~43 deg)
+  20292.0 ms  SERVO   D9 pulse 955 us (~39 deg)
+  20294.4 ms  SERIAL  MATRIX picture 52232
+  20312.0 ms  SERVO   D9 pulse 893 us (~33 deg)
+  20331.9 ms  SERVO   D9 pulse 852 us (~29 deg)
+  20334.3 ms  SERIAL  MATRIX picture 37624
+  20352.0 ms  SERVO   D9 pulse 914 us (~35 deg)
+  20372.1 ms  SERVO   D9 pulse 955 us (~39 deg)
+  20375.2 ms  PIN     D3 = 0
+  20375.2 ms  PIN     D5 = 1
+  20392.1 ms  SERVO   D9 pulse 1017 us (~45 deg)
+  20412.2 ms  SERVO   D9 pulse 1059 us (~49 deg)
+  20414.3 ms  SERIAL  MATRIX picture 11784
+  20432.2 ms  SERVO   D9 pulse 1121 us (~55 deg)
+  20454.2 ms  SERIAL  MATRIX picture 61688
+  20472.3 ms  SERVO   D9 pulse 1223 us (~65 deg)
+  20492.4 ms  SERVO   D9 pulse 1264 us (~69 deg)
+  20494.0 ms  SERIAL  MATRIX picture 4104
+  20508.3 ms  PIN     D3 = 1
+  20508.3 ms  PIN     D5 = 0
+  20512.5 ms  SERVO   D9 pulse 1326 us (~75 deg)
+  20532.5 ms  SERVO   D9 pulse 1370 us (~80 deg)
+  20534.1 ms  SERIAL  MATRIX picture 52984
+  20552.6 ms  SERVO   D9 pulse 1430 us (~85 deg)
+  20572.6 ms  SERVO   D9 pulse 1471 us (~89 deg)
+  20592.7 ms  SERVO   D9 pulse 1532 us (~95 deg)
+  20612.7 ms  SERVO   D9 pulse 1582 us (~100 deg)
+  20613.9 ms  SERIAL  MATRIX picture 29192
+  20632.8 ms  SERVO   D9 pulse 1635 us (~105 deg)
+  20637.3 ms  PIN     D3 = 0
+  20637.3 ms  PIN     D5 = 1
+  20652.8 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  20653.9 ms  SERIAL  MATRIX picture 11512
+  20672.9 ms  SERVO   D9 pulse 1739 us (~115 deg)
+  20692.9 ms  SERVO   D9 pulse 1781 us (~119 deg)
+  20694.8 ms  SERIAL  MATRIX picture 21512
+  20713.0 ms  SERVO   D9 pulse 1842 us (~125 deg)
+  20733.0 ms  SERVO   D9 pulse 1884 us (~129 deg)
+  20734.7 ms  SERIAL  MATRIX picture 2808
+  20753.1 ms  SERVO   D9 pulse 1945 us (~135 deg)
+  20762.2 ms  PIN     D3 = 1
+  20762.2 ms  PIN     D5 = 0
+  20773.2 ms  SERVO   D9 pulse 1986 us (~139 deg)
+  20793.2 ms  SERVO   D9 pulse 2048 us (~145 deg)
+  20813.3 ms  SERVO   D9 pulse 2095 us (~150 deg)
+  20814.7 ms  SERIAL  MATRIX picture 46600
+  20833.2 ms  SERVO   D9 pulse 2027 us (~143 deg)
+  20854.5 ms  SERIAL  MATRIX picture 2808
+  20873.1 ms  SERVO   D9 pulse 1924 us (~133 deg)
+  20882.0 ms  PIN     D3 = 0
+  20882.0 ms  PIN     D5 = 1
+  20894.5 ms  SERIAL  MATRIX picture 21512
+  20913.0 ms  SERVO   D9 pulse 1821 us (~123 deg)
+  20934.4 ms  SERIAL  MATRIX picture 11512
+  20952.9 ms  SERVO   D9 pulse 1718 us (~113 deg)
+  20992.8 ms  SERVO   D9 pulse 1615 us (~103 deg)
+  20997.8 ms  PIN     D3 = 1
+  20997.8 ms  PIN     D5 = 0
+  21012.8 ms  SERVO   D9 pulse 1574 us (~99 deg)
+  21014.3 ms  SERIAL  MATRIX picture 29192
+  21032.7 ms  SERVO   D9 pulse 1513 us (~93 deg)
+  21054.3 ms  SERIAL  MATRIX picture 52984
+  21072.6 ms  SERVO   D9 pulse 1409 us (~83 deg)
+  21092.6 ms  SERVO   D9 pulse 1367 us (~79 deg)
+  21094.1 ms  SERIAL  MATRIX picture 4104
+  21111.4 ms  PIN     D3 = 0
+  21111.4 ms  PIN     D5 = 1
+  21112.5 ms  SERVO   D9 pulse 1306 us (~73 deg)
+  21132.5 ms  SERVO   D9 pulse 1264 us (~69 deg)
+  21134.1 ms  SERIAL  MATRIX picture 61688
+  21152.4 ms  SERVO   D9 pulse 1202 us (~63 deg)
+  21172.4 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  21192.3 ms  SERVO   D9 pulse 1099 us (~53 deg)
+  21212.3 ms  SERVO   D9 pulse 1058 us (~49 deg)
+  21214.0 ms  SERIAL  MATRIX picture 11784
+  21220.0 ms  PIN     D3 = 1
+  21220.0 ms  PIN     D5 = 0
+  21232.2 ms  SERVO   D9 pulse 996 us (~43 deg)
+  21252.2 ms  SERVO   D9 pulse 955 us (~39 deg)
+  21253.9 ms  SERIAL  MATRIX picture 37624
+  21272.2 ms  SERVO   D9 pulse 894 us (~33 deg)
+  21292.1 ms  SERVO   D9 pulse 852 us (~29 deg)
+  21293.9 ms  SERIAL  MATRIX picture 52232
+  21312.2 ms  SERVO   D9 pulse 914 us (~35 deg)
+  21325.4 ms  PIN     D3 = 0
+  21325.4 ms  PIN     D5 = 1
+  21332.2 ms  SERVO   D9 pulse 955 us (~39 deg)
+  21334.8 ms  SERIAL  MATRIX picture 46328
+  21352.3 ms  SERVO   D9 pulse 1017 us (~45 deg)
+  21372.3 ms  SERVO   D9 pulse 1058 us (~49 deg)
+  21392.4 ms  SERVO   D9 pulse 1120 us (~55 deg)
+  21412.4 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  21414.7 ms  SERIAL  MATRIX picture 52232
+  21426.8 ms  PIN     D3 = 1
+  21426.8 ms  PIN     D5 = 0
+  21432.5 ms  SERVO   D9 pulse 1224 us (~65 deg)
+  21454.6 ms  SERIAL  MATRIX picture 37624
+  21472.6 ms  SERVO   D9 pulse 1326 us (~75 deg)
+  21492.7 ms  SERVO   D9 pulse 1367 us (~79 deg)
+  21494.6 ms  SERIAL  MATRIX picture 11784
+  21512.7 ms  SERVO   D9 pulse 1435 us (~86 deg)
+  21525.1 ms  PIN     D3 = 0
+  21525.1 ms  PIN     D5 = 1
+  21534.5 ms  SERIAL  MATRIX picture 61688
+  21552.8 ms  SERVO   D9 pulse 1533 us (~95 deg)
+  21572.9 ms  SERVO   D9 pulse 1574 us (~99 deg)
+  21592.9 ms  SERVO   D9 pulse 1635 us (~105 deg)
+  21613.0 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  21614.3 ms  SERIAL  MATRIX picture 4104
+  21620.4 ms  PIN     D3 = 1
+  21620.4 ms  PIN     D5 = 0
+  21633.1 ms  SERVO   D9 pulse 1739 us (~115 deg)
+  21653.1 ms  SERVO   D9 pulse 1780 us (~119 deg)
+  21654.3 ms  SERIAL  MATRIX picture 52984
+  21673.2 ms  SERVO   D9 pulse 1842 us (~125 deg)
+  21693.2 ms  SERVO   D9 pulse 1883 us (~129 deg)
+  21694.3 ms  SERIAL  MATRIX picture 29192
+  21712.5 ms  PIN     D3 = 0
+  21712.5 ms  PIN     D5 = 1
+  21713.3 ms  SERVO   D9 pulse 1945 us (~135 deg)
+  21733.3 ms  SERVO   D9 pulse 1986 us (~139 deg)
+  21734.2 ms  SERIAL  MATRIX picture 11512
+  21753.4 ms  SERVO   D9 pulse 2048 us (~145 deg)
+  21773.4 ms  SERVO   D9 pulse 2089 us (~149 deg)
+  21793.4 ms  SERVO   D9 pulse 2027 us (~143 deg)
+  21801.6 ms  PIN     D3 = 1
+  21801.6 ms  PIN     D5 = 0
+  21814.1 ms  SERIAL  MATRIX picture 21512
+  21833.3 ms  SERVO   D9 pulse 1924 us (~133 deg)
+  21853.9 ms  SERIAL  MATRIX picture 2808
+  21873.2 ms  SERVO   D9 pulse 1822 us (~123 deg)
+  21887.6 ms  PIN     D3 = 0
+  21887.6 ms  PIN     D5 = 1
+  21893.1 ms  SERVO   D9 pulse 1780 us (~119 deg)
+  21893.9 ms  SERIAL  MATRIX picture 46600
+  21913.1 ms  SERVO   D9 pulse 1719 us (~113 deg)
+  21933.1 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  21933.8 ms  SERIAL  MATRIX picture 2808
+  21953.0 ms  SERVO   D9 pulse 1615 us (~103 deg)
+  21970.5 ms  PIN     D3 = 1
+  21970.5 ms  PIN     D5 = 0
+  21973.0 ms  SERVO   D9 pulse 1574 us (~99 deg)
+  21992.9 ms  SERVO   D9 pulse 1512 us (~93 deg)
+  22012.9 ms  SERVO   D9 pulse 1471 us (~89 deg)
+  22014.7 ms  SERIAL  MATRIX picture 21512
+  22032.8 ms  SERVO   D9 pulse 1409 us (~83 deg)
+  22050.4 ms  PIN     D3 = 0
+  22050.4 ms  PIN     D5 = 1
+  22052.8 ms  SERVO   D9 pulse 1367 us (~79 deg)
+  22054.7 ms  SERIAL  MATRIX picture 11512
+  22072.7 ms  SERVO   D9 pulse 1306 us (~73 deg)
+  22092.7 ms  SERVO   D9 pulse 1265 us (~69 deg)
+  22094.6 ms  SERIAL  MATRIX picture 29192
+  22112.6 ms  SERVO   D9 pulse 1202 us (~63 deg)
+  22128.2 ms  PIN     D3 = 1
+  22128.2 ms  PIN     D5 = 0
+  22132.6 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  22134.6 ms  SERIAL  MATRIX picture 52984
+  22152.5 ms  SERVO   D9 pulse 1099 us (~53 deg)
+  22172.5 ms  SERVO   D9 pulse 1058 us (~49 deg)
+  22192.4 ms  SERVO   D9 pulse 996 us (~43 deg)
+  22203.0 ms  PIN     D3 = 0
+  22203.0 ms  PIN     D5 = 1
+  22212.4 ms  SERVO   D9 pulse 955 us (~39 deg)
+  22214.4 ms  SERIAL  MATRIX picture 4104
+  22232.3 ms  SERVO   D9 pulse 893 us (~33 deg)
+  22252.3 ms  SERVO   D9 pulse 852 us (~29 deg)
+  22254.4 ms  SERIAL  MATRIX picture 61688
+  22272.3 ms  SERVO   D9 pulse 914 us (~35 deg)
+  22275.8 ms  PIN     D3 = 1
+  22275.8 ms  PIN     D5 = 0
+  22292.4 ms  SERVO   D9 pulse 955 us (~39 deg)
+  22294.3 ms  SERIAL  MATRIX picture 11784
+  22312.5 ms  SERVO   D9 pulse 1017 us (~45 deg)
+  22332.5 ms  SERVO   D9 pulse 1059 us (~49 deg)
+  22334.2 ms  SERIAL  MATRIX picture 37624
+  22346.4 ms  PIN     D3 = 0
+  22346.4 ms  PIN     D5 = 1
+  22352.6 ms  SERVO   D9 pulse 1120 us (~55 deg)
+  22372.6 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  22392.7 ms  SERVO   D9 pulse 1223 us (~65 deg)
+  22412.7 ms  SERVO   D9 pulse 1265 us (~69 deg)
+  22413.9 ms  PIN     D3 = 1
+  22413.9 ms  PIN     D5 = 0
+  22414.1 ms  SERIAL  MATRIX picture 52232
+  22432.8 ms  SERVO   D9 pulse 1327 us (~75 deg)
+  22454.1 ms  SERIAL  MATRIX picture 46328
+  22472.9 ms  SERVO   D9 pulse 1429 us (~85 deg)
+  22480.5 ms  PIN     D3 = 0
+  22480.5 ms  PIN     D5 = 1
+  22492.9 ms  SERVO   D9 pulse 1471 us (~89 deg)
+  22494.0 ms  SERIAL  MATRIX picture 52232
+  22513.0 ms  SERVO   D9 pulse 1532 us (~95 deg)
+  22533.1 ms  SERVO   D9 pulse 1575 us (~99 deg)
+  22534.0 ms  SERIAL  MATRIX picture 37624
+  22543.0 ms  PIN     D3 = 1
+  22543.0 ms  PIN     D5 = 0
+  22553.1 ms  SERVO   D9 pulse 1636 us (~105 deg)
+  22573.2 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  22593.2 ms  SERVO   D9 pulse 1740 us (~115 deg)
+  22604.5 ms  PIN     D3 = 0
+  22604.5 ms  PIN     D5 = 1
+  22614.9 ms  SERIAL  MATRIX picture 11784
+  22632.2 ms  SERIAL  MATRIX picture 45056
+  22633.3 ms  SERVO   D9 pulse 1847 us (~126 deg)
+  22634.7 ms  SERIAL  EVENT verdict result=nice
+  22673.5 ms  SERVO   D9 pulse 1946 us (~135 deg)
+  22693.5 ms  SERVO   D9 pulse 1987 us (~139 deg)
+  22713.6 ms  SERVO   D9 pulse 2048 us (~145 deg)
+  22733.6 ms  SERVO   D9 pulse 2089 us (~149 deg)
+  28633.3 ms  SERIAL  MATRIX scroll [   NICE!   ]
+  29510.9 ms  PIN     D5 = 0
+  29513.1 ms  SERIAL  MATRIX picture 26688
+  29517.4 ms  SERIAL  LOG next visitor please - step back to reset
+  29533.0 ms  SERVO   D9 pulse 2028 us (~143 deg)
+  29552.9 ms  SERVO   D9 pulse 1987 us (~139 deg)
+  29572.9 ms  SERVO   D9 pulse 1925 us (~133 deg)
+  29592.9 ms  SERVO   D9 pulse 1883 us (~129 deg)
+  29612.8 ms  SERVO   D9 pulse 1821 us (~123 deg)
+  29632.8 ms  SERVO   D9 pulse 1780 us (~119 deg)
+  29652.7 ms  SERVO   D9 pulse 1718 us (~113 deg)
+  29672.7 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  29692.6 ms  SERVO   D9 pulse 1615 us (~103 deg)
+  29712.5 ms  SERVO   D9 pulse 1554 us (~97 deg)
+  29732.5 ms  SERVO   D9 pulse 1513 us (~93 deg)
+  29752.5 ms  SERVO   D9 pulse 1471 us (~89 deg)
+  34000.0 ms  INPUT   distance <- 200 cm
+  35528.8 ms  SERIAL  LOG ready - approach Santa's detector
+  35530.8 ms  SERIAL  MATRIX picture 52256
+  36027.0 ms  SERIAL  MATRIX picture 26688
+  36526.7 ms  SERIAL  MATRIX picture 52256
+  37027.4 ms  SERIAL  MATRIX picture 26688
+  37527.1 ms  SERIAL  MATRIX picture 52256
+  38000.0 ms  INPUT   distance <- 20 cm
+  38026.9 ms  SERIAL  MATRIX picture 26688
+  38154.9 ms  PIN     D3 = 1
+  38157.4 ms  SERIAL  LOG visitor detected, scanning
+  38159.5 ms  SERIAL  MATRIX picture 46328
+  38175.9 ms  SERVO   D9 pulse 1409 us (~83 deg)
+  38195.8 ms  SERVO   D9 pulse 1347 us (~77 deg)
+  38215.8 ms  SERVO   D9 pulse 1306 us (~73 deg)
+  38235.7 ms  SERVO   D9 pulse 1244 us (~67 deg)
+  38236.0 ms  SERIAL  MATRIX picture 52232
+  38255.7 ms  SERVO   D9 pulse 1202 us (~63 deg)
+  38275.6 ms  SERVO   D9 pulse 1141 us (~57 deg)
+  38275.9 ms  SERIAL  MATRIX picture 37624
+  38295.6 ms  SERVO   D9 pulse 1099 us (~53 deg)
+  38315.5 ms  SERVO   D9 pulse 1058 us (~49 deg)
+  38316.8 ms  SERIAL  MATRIX picture 11784
+  38329.0 ms  PIN     D3 = 0
+  38329.0 ms  PIN     D5 = 1
+  38335.5 ms  SERVO   D9 pulse 996 us (~43 deg)
+  38355.4 ms  SERVO   D9 pulse 955 us (~39 deg)
+  38356.8 ms  SERIAL  MATRIX picture 61688
+  38375.4 ms  SERVO   D9 pulse 894 us (~33 deg)
+  38435.5 ms  SERVO   D9 pulse 976 us (~41 deg)
+  38436.6 ms  SERIAL  MATRIX picture 4104
+  38455.5 ms  SERVO   D9 pulse 1017 us (~45 deg)
+  38475.6 ms  SERVO   D9 pulse 1079 us (~51 deg)
+  38476.6 ms  SERIAL  MATRIX picture 52984
+  38495.6 ms  SERVO   D9 pulse 1120 us (~55 deg)
+  38498.0 ms  PIN     D3 = 1
+  38498.0 ms  PIN     D5 = 0
+  38515.7 ms  SERVO   D9 pulse 1182 us (~61 deg)
+  38516.5 ms  SERIAL  MATRIX picture 29192
+  38535.7 ms  SERVO   D9 pulse 1223 us (~65 deg)
+  38555.8 ms  SERVO   D9 pulse 1285 us (~71 deg)
+  38556.5 ms  SERIAL  MATRIX picture 11512
+  38575.9 ms  SERVO   D9 pulse 1327 us (~75 deg)
+  38595.9 ms  SERVO   D9 pulse 1388 us (~81 deg)
+  38616.0 ms  SERVO   D9 pulse 1429 us (~85 deg)
+  38636.0 ms  SERVO   D9 pulse 1493 us (~92 deg)
+  38636.3 ms  SERIAL  MATRIX picture 21512
+  38660.7 ms  PIN     D3 = 0
+  38660.7 ms  PIN     D5 = 1
+  38676.1 ms  SERVO   D9 pulse 1594 us (~101 deg)
+  38676.2 ms  SERIAL  MATRIX picture 2808
+  38696.2 ms  SERVO   D9 pulse 1635 us (~105 deg)
+  38716.2 ms  SERIAL  MATRIX picture 46600
+  38716.3 ms  SERVO   D9 pulse 1697 us (~111 deg)
+  38736.3 ms  SERVO   D9 pulse 1739 us (~115 deg)
+  38756.0 ms  SERIAL  MATRIX picture 2808
+  38756.4 ms  SERVO   D9 pulse 1800 us (~121 deg)
+  38776.4 ms  SERVO   D9 pulse 1843 us (~125 deg)
+  38796.5 ms  SERVO   D9 pulse 1904 us (~131 deg)
+  38816.5 ms  SERVO   D9 pulse 1945 us (~135 deg)
+  38819.5 ms  PIN     D3 = 1
+  38819.5 ms  PIN     D5 = 0
+  38836.0 ms  SERIAL  MATRIX picture 21512
+  38836.6 ms  SERVO   D9 pulse 2008 us (~141 deg)
+  38876.0 ms  SERIAL  MATRIX picture 11512
+  38876.7 ms  SERVO   D9 pulse 2070 us (~147 deg)
+  38896.6 ms  SERVO   D9 pulse 2027 us (~143 deg)
+  38915.9 ms  SERIAL  MATRIX picture 29192
+  38916.6 ms  SERVO   D9 pulse 1966 us (~137 deg)
+  38936.5 ms  SERVO   D9 pulse 1924 us (~133 deg)
+  38956.5 ms  SERVO   D9 pulse 1883 us (~129 deg)
+  38956.8 ms  SERIAL  MATRIX picture 52984
+  38971.0 ms  PIN     D3 = 0
+  38971.0 ms  PIN     D5 = 1
+  38976.4 ms  SERVO   D9 pulse 1821 us (~123 deg)
+  38996.4 ms  SERVO   D9 pulse 1759 us (~117 deg)
+  39016.3 ms  SERVO   D9 pulse 1718 us (~113 deg)
+  39036.3 ms  SERVO   D9 pulse 1656 us (~107 deg)
+  39036.6 ms  SERIAL  MATRIX picture 4104
+  39056.2 ms  SERVO   D9 pulse 1615 us (~103 deg)
+  39076.2 ms  SERVO   D9 pulse 1559 us (~98 deg)
+  39076.6 ms  SERIAL  MATRIX picture 61688
+  39096.1 ms  SERVO   D9 pulse 1513 us (~93 deg)
+  39116.1 ms  SERVO   D9 pulse 1450 us (~87 deg)
+  39116.6 ms  SERIAL  MATRIX picture 11784
+  39118.4 ms  PIN     D3 = 1
+  39118.4 ms  PIN     D5 = 0
+  39136.0 ms  SERVO   D9 pulse 1409 us (~83 deg)
+  39156.0 ms  SERVO   D9 pulse 1347 us (~77 deg)
+  39156.5 ms  SERIAL  MATRIX picture 37624
+  39175.9 ms  SERVO   D9 pulse 1306 us (~73 deg)
+  39195.9 ms  SERVO   D9 pulse 1244 us (~67 deg)
+  39215.9 ms  SERVO   D9 pulse 1203 us (~63 deg)
+  39235.8 ms  SERVO   D9 pulse 1141 us (~57 deg)
+  39236.4 ms  SERIAL  MATRIX picture 52232
+  39255.8 ms  SERVO   D9 pulse 1099 us (~53 deg)
+  39260.8 ms  PIN     D3 = 0
+  39260.8 ms  PIN     D5 = 1
+  39275.7 ms  SERVO   D9 pulse 1038 us (~47 deg)
+  39276.3 ms  SERIAL  MATRIX picture 46328
+  39295.7 ms  SERVO   D9 pulse 996 us (~43 deg)
+  39315.6 ms  SERVO   D9 pulse 934 us (~37 deg)
+  39316.3 ms  SERIAL  MATRIX picture 52232
+  39335.6 ms  SERVO   D9 pulse 893 us (~33 deg)
+  39356.2 ms  SERIAL  MATRIX picture 37624
+  39395.7 ms  SERVO   D9 pulse 977 us (~41 deg)
+  39399.0 ms  PIN     D3 = 1
+  39399.0 ms  PIN     D5 = 0
+  39435.8 ms  SERVO   D9 pulse 1079 us (~51 deg)
+  39436.1 ms  SERIAL  MATRIX picture 11784
+  39455.8 ms  SERVO   D9 pulse 1120 us (~55 deg)
+  39475.9 ms  SERVO   D9 pulse 1182 us (~61 deg)
+  39476.0 ms  SERIAL  MATRIX picture 61688
+  39495.9 ms  SERVO   D9 pulse 1223 us (~65 deg)
+  39515.8 ms  SERIAL  MATRIX picture 4104
+  39516.0 ms  SERVO   D9 pulse 1285 us (~71 deg)
+  39532.2 ms  PIN     D3 = 0
+  39532.2 ms  PIN     D5 = 1
+  39536.0 ms  SERVO   D9 pulse 1326 us (~75 deg)
+  39555.9 ms  SERIAL  MATRIX picture 52984
+  39556.1 ms  SERVO   D9 pulse 1388 us (~81 deg)
+  39576.1 ms  SERVO   D9 pulse 1429 us (~85 deg)
+  39596.2 ms  SERVO   D9 pulse 1491 us (~91 deg)
+  39616.3 ms  SERVO   D9 pulse 1532 us (~95 deg)
+  39636.3 ms  SERVO   D9 pulse 1595 us (~101 deg)
+  39636.8 ms  SERIAL  MATRIX picture 29192
+  39661.2 ms  PIN     D3 = 1
+  39661.2 ms  PIN     D5 = 0
+  39676.4 ms  SERVO   D9 pulse 1697 us (~111 deg)
+  39676.7 ms  SERIAL  MATRIX picture 11512
+  39696.5 ms  SERVO   D9 pulse 1739 us (~115 deg)
+  39716.5 ms  SERVO   D9 pulse 1800 us (~121 deg)
+  39716.7 ms  SERIAL  MATRIX picture 21512
+  39736.6 ms  SERVO   D9 pulse 1843 us (~125 deg)
+  39756.5 ms  SERIAL  MATRIX picture 2808
+  39756.6 ms  SERVO   D9 pulse 1904 us (~131 deg)
+  39776.7 ms  SERVO   D9 pulse 1945 us (~135 deg)
+  39786.1 ms  PIN     D3 = 0
+  39786.1 ms  PIN     D5 = 1
+  39796.8 ms  SERVO   D9 pulse 2007 us (~141 deg)
+  39816.8 ms  SERVO   D9 pulse 2048 us (~145 deg)
+  39836.4 ms  SERIAL  MATRIX picture 46600
+  39876.3 ms  SERIAL  MATRIX picture 2808
+  39876.7 ms  SERVO   D9 pulse 1965 us (~137 deg)
+  39896.7 ms  SERVO   D9 pulse 1924 us (~133 deg)
+  39905.9 ms  PIN     D3 = 1
+  39905.9 ms  PIN     D5 = 0
+  39916.4 ms  SERIAL  MATRIX picture 21512
+  39916.6 ms  SERVO   D9 pulse 1863 us (~127 deg)
+  39936.6 ms  SERVO   D9 pulse 1822 us (~123 deg)
+  39956.3 ms  SERIAL  MATRIX picture 11512
+  39956.5 ms  SERVO   D9 pulse 1760 us (~117 deg)
+  39976.5 ms  SERVO   D9 pulse 1718 us (~113 deg)
+  39996.4 ms  SERVO   D9 pulse 1656 us (~107 deg)
+  40022.6 ms  PIN     D3 = 0
+  40022.6 ms  PIN     D5 = 1
+  40036.1 ms  SERIAL  MATRIX picture 29192
+  40036.4 ms  SERVO   D9 pulse 1553 us (~97 deg)
+  40076.1 ms  SERIAL  MATRIX picture 52984
+  40076.3 ms  SERVO   D9 pulse 1450 us (~87 deg)
+  40096.2 ms  SERVO   D9 pulse 1409 us (~83 deg)
+  40115.9 ms  SERIAL  MATRIX picture 4104
+  40116.2 ms  SERVO   D9 pulse 1347 us (~77 deg)
+  40136.1 ms  SERVO   D9 pulse 1306 us (~73 deg)
+  40136.3 ms  PIN     D3 = 1
+  40136.3 ms  PIN     D5 = 0
+  40155.9 ms  SERIAL  MATRIX picture 61688
+  40156.1 ms  SERVO   D9 pulse 1244 us (~67 deg)
+  40176.0 ms  SERVO   D9 pulse 1202 us (~63 deg)
+  40196.0 ms  SERVO   D9 pulse 1141 us (~57 deg)
+  40215.9 ms  SERVO   D9 pulse 1099 us (~53 deg)
+  40235.9 ms  SERVO   D9 pulse 1038 us (~47 deg)
+  40236.8 ms  SERIAL  MATRIX picture 11784
+  40244.8 ms  PIN     D3 = 0
+  40244.8 ms  PIN     D5 = 1
+  40255.8 ms  SERVO   D9 pulse 996 us (~43 deg)
+  40275.8 ms  SERVO   D9 pulse 934 us (~37 deg)
+  40276.8 ms  SERIAL  MATRIX picture 37624
+  40295.7 ms  SERVO   D9 pulse 893 us (~33 deg)
+  40316.7 ms  SERIAL  MATRIX picture 52232
+  40350.3 ms  PIN     D3 = 1
+  40350.3 ms  PIN     D5 = 0
+  40355.8 ms  SERVO   D9 pulse 976 us (~41 deg)
+  40356.6 ms  SERIAL  MATRIX picture 46328
+  40375.9 ms  SERVO   D9 pulse 1017 us (~45 deg)
+  40395.9 ms  SERVO   D9 pulse 1079 us (~51 deg)
+  40416.0 ms  SERVO   D9 pulse 1120 us (~55 deg)
+  40436.1 ms  SERVO   D9 pulse 1183 us (~61 deg)
+  40436.5 ms  SERIAL  MATRIX picture 52232
+  40451.7 ms  PIN     D3 = 0
+  40451.7 ms  PIN     D5 = 1
+  40476.2 ms  SERVO   D9 pulse 1285 us (~71 deg)
+  40476.5 ms  SERIAL  MATRIX picture 37624
+  40496.2 ms  SERVO   D9 pulse 1326 us (~75 deg)
+  40516.3 ms  SERVO   D9 pulse 1388 us (~81 deg)
+  40516.4 ms  SERIAL  MATRIX picture 11784
+  40536.3 ms  SERVO   D9 pulse 1429 us (~85 deg)
+  40550.0 ms  PIN     D3 = 1
+  40550.0 ms  PIN     D5 = 0
+  40556.3 ms  SERIAL  MATRIX picture 61688
+  40556.4 ms  SERVO   D9 pulse 1491 us (~91 deg)
+  40576.4 ms  SERVO   D9 pulse 1532 us (~95 deg)
+  40596.5 ms  SERVO   D9 pulse 1594 us (~101 deg)
+  40616.5 ms  SERVO   D9 pulse 1635 us (~105 deg)
+  40636.1 ms  SERIAL  MATRIX picture 4104
+  40636.6 ms  SERVO   D9 pulse 1698 us (~111 deg)
+  40645.2 ms  PIN     D3 = 0
+  40645.3 ms  PIN     D5 = 1
+  40656.7 ms  SERVO   D9 pulse 1739 us (~115 deg)
+  40676.1 ms  SERIAL  MATRIX picture 52984
+  40676.7 ms  SERVO   D9 pulse 1801 us (~121 deg)
+  40696.8 ms  SERVO   D9 pulse 1842 us (~125 deg)
+  40716.1 ms  SERIAL  MATRIX picture 29192
+  40716.8 ms  SERVO   D9 pulse 1904 us (~131 deg)
+  40736.9 ms  SERVO   D9 pulse 1945 us (~135 deg)
+  40737.4 ms  PIN     D3 = 1
+  40737.4 ms  PIN     D5 = 0
+  40756.0 ms  SERIAL  MATRIX picture 11512
+  40756.9 ms  SERVO   D9 pulse 2007 us (~141 deg)
+  40777.0 ms  SERVO   D9 pulse 2048 us (~145 deg)
+  40826.5 ms  PIN     D3 = 0
+  40826.6 ms  PIN     D5 = 1
+  40835.9 ms  SERIAL  MATRIX picture 21512
+  40836.9 ms  SERVO   D9 pulse 1965 us (~137 deg)
+  40856.9 ms  SERVO   D9 pulse 1924 us (~133 deg)
+  40876.8 ms  SERIAL  MATRIX picture 2808
+  40876.8 ms  SERVO   D9 pulse 1862 us (~127 deg)
+  40896.8 ms  SERVO   D9 pulse 1821 us (~123 deg)
+  40912.5 ms  PIN     D3 = 1
+  40912.5 ms  PIN     D5 = 0
+  40916.7 ms  SERVO   D9 pulse 1760 us (~117 deg)
+  40916.8 ms  SERIAL  MATRIX picture 46600
+  40936.7 ms  SERVO   D9 pulse 1719 us (~113 deg)
+  40956.6 ms  SERIAL  MATRIX picture 2808
+  40956.6 ms  SERVO   D9 pulse 1656 us (~107 deg)
+  40995.4 ms  PIN     D3 = 0
+  40995.4 ms  PIN     D5 = 1
+  40996.5 ms  SERVO   D9 pulse 1553 us (~97 deg)
+  41036.4 ms  SERVO   D9 pulse 1453 us (~88 deg)
+  41036.6 ms  SERIAL  MATRIX picture 21512
+  41056.4 ms  SERVO   D9 pulse 1409 us (~83 deg)
+  41075.3 ms  PIN     D3 = 1
+  41075.3 ms  PIN     D5 = 0
+  41076.3 ms  SERVO   D9 pulse 1348 us (~77 deg)
+  41076.5 ms  SERIAL  MATRIX picture 11512
+  41096.3 ms  SERVO   D9 pulse 1306 us (~73 deg)
+  41116.2 ms  SERVO   D9 pulse 1244 us (~67 deg)
+  41116.5 ms  SERIAL  MATRIX picture 29192
+  41136.2 ms  SERVO   D9 pulse 1203 us (~63 deg)
+  41153.1 ms  PIN     D3 = 0
+  41153.1 ms  PIN     D5 = 1
+  41156.1 ms  SERVO   D9 pulse 1141 us (~57 deg)
+  41156.4 ms  SERIAL  MATRIX picture 52984
+  41176.1 ms  SERVO   D9 pulse 1100 us (~53 deg)
+  41196.1 ms  SERVO   D9 pulse 1037 us (~47 deg)
+  41216.0 ms  SERVO   D9 pulse 996 us (~43 deg)
+  41227.9 ms  PIN     D3 = 1
+  41227.9 ms  PIN     D5 = 0
+  41236.0 ms  SERVO   D9 pulse 934 us (~37 deg)
+  41236.2 ms  SERIAL  MATRIX picture 4104
+  41255.9 ms  SERVO   D9 pulse 893 us (~33 deg)
+  41276.2 ms  SERIAL  MATRIX picture 61688
+  41301.6 ms  PIN     D3 = 0
+  41301.6 ms  PIN     D5 = 1
+  41316.0 ms  SERVO   D9 pulse 976 us (~41 deg)
+  41316.1 ms  SERIAL  MATRIX picture 11784
+  41336.1 ms  SERVO   D9 pulse 1017 us (~45 deg)
+  41356.1 ms  SERIAL  MATRIX picture 37624
+  41356.1 ms  SERVO   D9 pulse 1079 us (~51 deg)
+  41371.3 ms  PIN     D3 = 1
+  41371.3 ms  PIN     D5 = 0
+  41376.2 ms  SERVO   D9 pulse 1120 us (~55 deg)
+  41396.2 ms  SERVO   D9 pulse 1182 us (~61 deg)
+  41416.3 ms  SERVO   D9 pulse 1223 us (~65 deg)
+  41435.9 ms  SERIAL  MATRIX picture 52232
+  41436.3 ms  SERVO   D9 pulse 1285 us (~71 deg)
+  41438.8 ms  PIN     D3 = 0
+  41438.8 ms  PIN     D5 = 1
+  41456.4 ms  SERVO   D9 pulse 1326 us (~75 deg)
+  41475.9 ms  SERIAL  MATRIX picture 46328
+  41476.5 ms  SERVO   D9 pulse 1388 us (~81 deg)
+  41496.5 ms  SERVO   D9 pulse 1429 us (~85 deg)
+  41505.4 ms  PIN     D3 = 1
+  41505.4 ms  PIN     D5 = 0
+  41516.6 ms  SERVO   D9 pulse 1491 us (~91 deg)
+  41516.8 ms  SERIAL  MATRIX picture 52232
+  41536.6 ms  SERVO   D9 pulse 1533 us (~95 deg)
+  41556.7 ms  SERVO   D9 pulse 1594 us (~101 deg)
+  41556.8 ms  SERIAL  MATRIX picture 37624
+  41567.9 ms  PIN     D3 = 0
+  41567.9 ms  PIN     D5 = 1
+  41576.7 ms  SERVO   D9 pulse 1635 us (~105 deg)
+  41596.8 ms  SERVO   D9 pulse 1697 us (~111 deg)
+  41616.8 ms  SERVO   D9 pulse 1740 us (~115 deg)
+  41629.3 ms  PIN     D3 = 1
+  41629.3 ms  PIN     D5 = 0
+  41636.6 ms  SERIAL  MATRIX picture 11784
+  41636.9 ms  SERVO   D9 pulse 1800 us (~121 deg)
+  41654.0 ms  PIN     D3 = 0
+  41654.0 ms  PIN     D5 = 1
+  41656.1 ms  SERIAL  MATRIX picture 45056
+  41656.9 ms  SERVO   D9 pulse 1845 us (~126 deg)
+  41658.6 ms  SERIAL  EVENT verdict result=nice
+  41677.0 ms  SERVO   D9 pulse 1904 us (~131 deg)
+  41697.0 ms  SERVO   D9 pulse 1946 us (~135 deg)
+  41717.1 ms  SERVO   D9 pulse 2008 us (~141 deg)
+  41737.2 ms  SERVO   D9 pulse 2049 us (~145 deg)
+  41777.2 ms  SERVO   D9 pulse 2090 us (~149 deg)
+  47657.2 ms  SERIAL  MATRIX scroll [   NICE!   ]
+  48534.8 ms  PIN     D5 = 0
+  48536.9 ms  SERIAL  MATRIX picture 26688
+  48541.2 ms  SERIAL  LOG next visitor please - step back to reset
+  48556.9 ms  SERVO   D9 pulse 2027 us (~143 deg)
+  48596.8 ms  SERVO   D9 pulse 1924 us (~133 deg)
+  48616.7 ms  SERVO   D9 pulse 1883 us (~129 deg)
+  48636.7 ms  SERVO   D9 pulse 1821 us (~123 deg)
+  48656.6 ms  SERVO   D9 pulse 1780 us (~119 deg)
+  48676.6 ms  SERVO   D9 pulse 1719 us (~113 deg)
+  48696.5 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  48716.5 ms  SERVO   D9 pulse 1615 us (~103 deg)
+  48736.4 ms  SERVO   D9 pulse 1553 us (~97 deg)
+  48756.4 ms  SERVO   D9 pulse 1512 us (~93 deg)
+  48816.3 ms  SERVO   D9 pulse 1471 us (~89 deg)
+  50000.0 ms  INPUT   distance <- 300 cm
+  51559.2 ms  SERIAL  LOG ready - approach Santa's detector
+  51561.2 ms  SERIAL  MATRIX picture 52256
+  52057.7 ms  SERIAL  MATRIX picture 26688
+  52558.4 ms  SERIAL  MATRIX picture 52256
+  53000.0 ms  INPUT   distance <- 40 cm
+  53058.2 ms  SERIAL  MATRIX picture 26688
+  53160.7 ms  PIN     D5 = 1
+  53163.2 ms  SERIAL  LOG visitor detected, scanning
+  53165.3 ms  SERIAL  MATRIX picture 46328
+  53181.7 ms  SERVO   D9 pulse 1409 us (~83 deg)
+  53201.7 ms  SERVO   D9 pulse 1367 us (~79 deg)
+  53221.6 ms  SERVO   D9 pulse 1306 us (~73 deg)
+  53241.6 ms  SERVO   D9 pulse 1264 us (~69 deg)
+  53242.7 ms  SERIAL  MATRIX picture 52232
+  53261.5 ms  SERVO   D9 pulse 1202 us (~63 deg)
+  53282.6 ms  SERIAL  MATRIX picture 37624
+  53301.4 ms  SERVO   D9 pulse 1099 us (~53 deg)
+  53321.4 ms  SERVO   D9 pulse 1058 us (~49 deg)
+  53322.5 ms  SERIAL  MATRIX picture 11784
+  53334.6 ms  PIN     D3 = 1
+  53334.6 ms  PIN     D5 = 0
+  53341.3 ms  SERVO   D9 pulse 997 us (~43 deg)
+  53361.3 ms  SERVO   D9 pulse 955 us (~39 deg)
+  53362.5 ms  SERIAL  MATRIX picture 61688
+  53381.2 ms  SERVO   D9 pulse 893 us (~33 deg)
+  53401.2 ms  SERVO   D9 pulse 852 us (~29 deg)
+  53421.2 ms  SERVO   D9 pulse 914 us (~35 deg)
+  53441.3 ms  SERVO   D9 pulse 959 us (~40 deg)
+  53442.2 ms  SERIAL  MATRIX picture 4104
+  53461.4 ms  SERVO   D9 pulse 1017 us (~45 deg)
+  53481.4 ms  SERVO   D9 pulse 1058 us (~49 deg)
+  53482.2 ms  SERIAL  MATRIX picture 52984
+  53501.5 ms  SERVO   D9 pulse 1124 us (~56 deg)
+  53504.7 ms  PIN     D3 = 0
+  53504.7 ms  PIN     D5 = 1
+  53522.1 ms  SERIAL  MATRIX picture 29192
+  53541.6 ms  SERVO   D9 pulse 1223 us (~65 deg)
+  53561.6 ms  SERVO   D9 pulse 1265 us (~69 deg)
+  53562.1 ms  SERIAL  MATRIX picture 11512
+  53581.7 ms  SERVO   D9 pulse 1326 us (~75 deg)
+  53601.7 ms  SERVO   D9 pulse 1368 us (~79 deg)
+  53621.8 ms  SERVO   D9 pulse 1429 us (~85 deg)
+  53641.8 ms  SERVO   D9 pulse 1471 us (~89 deg)
+  53642.0 ms  SERIAL  MATRIX picture 21512
+  53661.9 ms  SERVO   D9 pulse 1533 us (~95 deg)
+  53668.5 ms  PIN     D3 = 1
+  53668.5 ms  PIN     D5 = 0
+  53681.8 ms  SERIAL  MATRIX picture 2808
+  53682.0 ms  SERVO   D9 pulse 1574 us (~99 deg)
+  53702.0 ms  SERVO   D9 pulse 1636 us (~105 deg)
+  53721.9 ms  SERIAL  MATRIX picture 46600
+  53722.1 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  53742.1 ms  SERVO   D9 pulse 1739 us (~115 deg)
+  53762.2 ms  SERVO   D9 pulse 1780 us (~119 deg)
+  53762.7 ms  SERIAL  MATRIX picture 2808
+  53782.2 ms  SERVO   D9 pulse 1842 us (~125 deg)
+  53802.3 ms  SERVO   D9 pulse 1884 us (~129 deg)
+  53822.3 ms  SERVO   D9 pulse 1946 us (~135 deg)
+  53826.2 ms  PIN     D3 = 0
+  53826.2 ms  PIN     D5 = 1
+  53843.8 ms  SERIAL  MATRIX picture 21512
+  53862.5 ms  SERVO   D9 pulse 2048 us (~145 deg)
+  53882.5 ms  SERVO   D9 pulse 2089 us (~149 deg)
+  53883.7 ms  SERIAL  MATRIX picture 11512
+  53902.4 ms  SERVO   D9 pulse 2027 us (~143 deg)
+  53923.6 ms  SERIAL  MATRIX picture 29192
+  53942.3 ms  SERVO   D9 pulse 1924 us (~133 deg)
+  53962.3 ms  SERVO   D9 pulse 1883 us (~129 deg)
+  53963.5 ms  SERIAL  MATRIX picture 52984
+  53977.7 ms  PIN     D3 = 1
+  53977.7 ms  PIN     D5 = 0
+  53982.3 ms  SERVO   D9 pulse 1821 us (~123 deg)
+  54022.2 ms  SERVO   D9 pulse 1718 us (~113 deg)
+  54042.1 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  54043.3 ms  SERIAL  MATRIX picture 4104
+  54062.1 ms  SERVO   D9 pulse 1616 us (~103 deg)
+  54082.0 ms  SERVO   D9 pulse 1574 us (~99 deg)
+  54083.4 ms  SERIAL  MATRIX picture 61688
+  54102.0 ms  SERVO   D9 pulse 1512 us (~93 deg)
+  54121.9 ms  SERVO   D9 pulse 1471 us (~89 deg)
+  54123.3 ms  SERIAL  MATRIX picture 11784
+  54125.2 ms  PIN     D3 = 0
+  54125.2 ms  PIN     D5 = 1
+  54141.9 ms  SERVO   D9 pulse 1409 us (~83 deg)
+  54163.2 ms  SERIAL  MATRIX picture 37624
+  54181.8 ms  SERVO   D9 pulse 1306 us (~73 deg)
+  54201.7 ms  SERVO   D9 pulse 1264 us (~69 deg)
+  54221.7 ms  SERVO   D9 pulse 1203 us (~63 deg)
+  54241.6 ms  SERVO   D9 pulse 1162 us (~59 deg)
+  54243.1 ms  SERIAL  MATRIX picture 52232
+  54261.6 ms  SERVO   D9 pulse 1099 us (~53 deg)
+  54268.5 ms  PIN     D3 = 1
+  54268.5 ms  PIN     D5 = 0
+  54283.1 ms  SERIAL  MATRIX picture 46328
+  54301.5 ms  SERVO   D9 pulse 997 us (~43 deg)
+  54321.4 ms  SERVO   D9 pulse 955 us (~39 deg)
+  54323.0 ms  SERIAL  MATRIX picture 52232
+  54341.4 ms  SERVO   D9 pulse 894 us (~33 deg)
+  54361.4 ms  SERVO   D9 pulse 852 us (~29 deg)
+  54362.9 ms  SERIAL  MATRIX picture 37624
+  54381.4 ms  SERVO   D9 pulse 914 us (~35 deg)
+  54401.5 ms  SERVO   D9 pulse 955 us (~39 deg)
+  54405.7 ms  PIN     D3 = 0
+  54405.7 ms  PIN     D5 = 1
+  54421.5 ms  SERVO   D9 pulse 1017 us (~45 deg)
+  54441.6 ms  SERVO   D9 pulse 1058 us (~49 deg)
+  54443.8 ms  SERIAL  MATRIX picture 11784
+  54461.6 ms  SERVO   D9 pulse 1120 us (~55 deg)
+  54481.7 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  54483.8 ms  SERIAL  MATRIX picture 61688
+  54501.7 ms  SERVO   D9 pulse 1223 us (~65 deg)
+  54521.8 ms  SERVO   D9 pulse 1264 us (~69 deg)
+  54523.6 ms  SERIAL  MATRIX picture 4104
+  54538.9 ms  PIN     D3 = 1
+  54538.9 ms  PIN     D5 = 0
+  54541.9 ms  SERVO   D9 pulse 1327 us (~75 deg)
+  54563.6 ms  SERIAL  MATRIX picture 52984
+  54582.0 ms  SERVO   D9 pulse 1429 us (~85 deg)
+  54602.0 ms  SERVO   D9 pulse 1472 us (~90 deg)
+  54622.1 ms  SERVO   D9 pulse 1532 us (~95 deg)
+  54642.1 ms  SERVO   D9 pulse 1581 us (~100 deg)
+  54643.5 ms  SERIAL  MATRIX picture 29192
+  54662.2 ms  SERVO   D9 pulse 1636 us (~105 deg)
+  54667.9 ms  PIN     D3 = 0
+  54667.9 ms  PIN     D5 = 1
+  54682.2 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  54683.5 ms  SERIAL  MATRIX picture 11512
+  54702.3 ms  SERVO   D9 pulse 1739 us (~115 deg)
+  54722.3 ms  SERVO   D9 pulse 1780 us (~119 deg)
+  54723.4 ms  SERIAL  MATRIX picture 21512
+  54742.4 ms  SERVO   D9 pulse 1843 us (~125 deg)
+  54762.5 ms  SERVO   D9 pulse 1889 us (~130 deg)
+  54763.2 ms  SERIAL  MATRIX picture 2808
+  54782.5 ms  SERVO   D9 pulse 1945 us (~135 deg)
+  54792.9 ms  PIN     D3 = 1
+  54792.9 ms  PIN     D5 = 0
+  54802.6 ms  SERVO   D9 pulse 1987 us (~139 deg)
+  54822.6 ms  SERVO   D9 pulse 2049 us (~145 deg)
+  54843.2 ms  SERIAL  MATRIX picture 46600
+  54882.6 ms  SERVO   D9 pulse 1987 us (~139 deg)
+  54883.0 ms  SERIAL  MATRIX picture 2808
+  54902.5 ms  SERVO   D9 pulse 1924 us (~133 deg)
+  54912.7 ms  PIN     D3 = 0
+  54912.7 ms  PIN     D5 = 1
+  54922.5 ms  SERVO   D9 pulse 1883 us (~129 deg)
+  54923.1 ms  SERIAL  MATRIX picture 21512
+  54942.4 ms  SERVO   D9 pulse 1821 us (~123 deg)
+  54962.4 ms  SERVO   D9 pulse 1780 us (~119 deg)
+  54963.0 ms  SERIAL  MATRIX picture 11512
+  54982.3 ms  SERVO   D9 pulse 1718 us (~113 deg)
+  55002.3 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  55022.2 ms  SERVO   D9 pulse 1615 us (~103 deg)
+  55029.3 ms  PIN     D3 = 1
+  55029.3 ms  PIN     D5 = 0
+  55042.2 ms  SERVO   D9 pulse 1553 us (~97 deg)
+  55042.8 ms  SERIAL  MATRIX picture 29192
+  55062.1 ms  SERVO   D9 pulse 1512 us (~93 deg)
+  55082.1 ms  SERVO   D9 pulse 1471 us (~89 deg)
+  55083.8 ms  SERIAL  MATRIX picture 52984
+  55102.0 ms  SERVO   D9 pulse 1409 us (~83 deg)
+  55122.0 ms  SERVO   D9 pulse 1367 us (~79 deg)
+  55123.7 ms  SERIAL  MATRIX picture 4104
+  55141.9 ms  SERVO   D9 pulse 1306 us (~73 deg)
+  55142.0 ms  PIN     D3 = 0
+  55142.0 ms  PIN     D5 = 1
+  55161.9 ms  SERVO   D9 pulse 1264 us (~69 deg)
+  55163.7 ms  SERIAL  MATRIX picture 61688
+  55181.8 ms  SERVO   D9 pulse 1203 us (~63 deg)
+  55201.8 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  55221.7 ms  SERVO   D9 pulse 1099 us (~53 deg)
+  55243.5 ms  SERIAL  MATRIX picture 11784
+  55251.6 ms  PIN     D3 = 1
+  55251.6 ms  PIN     D5 = 0
+  55261.7 ms  SERVO   D9 pulse 997 us (~43 deg)
+  55281.6 ms  SERVO   D9 pulse 955 us (~39 deg)
+  55283.5 ms  SERIAL  MATRIX picture 37624
+  55301.6 ms  SERVO   D9 pulse 894 us (~33 deg)
+  55321.5 ms  SERVO   D9 pulse 852 us (~29 deg)
+  55323.5 ms  SERIAL  MATRIX picture 52232
+  55341.6 ms  SERVO   D9 pulse 914 us (~35 deg)
+  55356.0 ms  PIN     D3 = 0
+  55356.0 ms  PIN     D5 = 1
+  55361.6 ms  SERVO   D9 pulse 955 us (~39 deg)
+  55363.3 ms  SERIAL  MATRIX picture 46328
+  55381.7 ms  SERVO   D9 pulse 1017 us (~45 deg)
+  55401.7 ms  SERVO   D9 pulse 1058 us (~49 deg)
+  55421.8 ms  SERVO   D9 pulse 1120 us (~55 deg)
+  55441.8 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  55443.2 ms  SERIAL  MATRIX picture 52232
+  55458.4 ms  PIN     D3 = 1
+  55458.4 ms  PIN     D5 = 0
+  55461.9 ms  SERVO   D9 pulse 1224 us (~65 deg)
+  55483.2 ms  SERIAL  MATRIX picture 37624
+  55502.0 ms  SERVO   D9 pulse 1327 us (~75 deg)
+  55523.1 ms  SERIAL  MATRIX picture 11784
+  55542.1 ms  SERVO   D9 pulse 1429 us (~85 deg)
+  55555.7 ms  PIN     D3 = 0
+  55555.7 ms  PIN     D5 = 1
+  55562.2 ms  SERVO   D9 pulse 1472 us (~90 deg)
+  55563.1 ms  SERIAL  MATRIX picture 61688
+  55582.2 ms  SERVO   D9 pulse 1532 us (~95 deg)
+  55602.3 ms  SERVO   D9 pulse 1574 us (~99 deg)
+  55622.4 ms  SERVO   D9 pulse 1636 us (~105 deg)
+  55642.4 ms  SERVO   D9 pulse 1697 us (~111 deg)
+  55642.8 ms  SERIAL  MATRIX picture 4104
+  55650.9 ms  PIN     D3 = 1
+  55650.9 ms  PIN     D5 = 0
+  55662.5 ms  SERVO   D9 pulse 1739 us (~115 deg)
+  55682.5 ms  SERVO   D9 pulse 1801 us (~121 deg)
+  55682.9 ms  SERIAL  MATRIX picture 52984
+  55702.6 ms  SERVO   D9 pulse 1843 us (~125 deg)
+  55723.8 ms  SERIAL  MATRIX picture 29192
+  55742.7 ms  SERVO   D9 pulse 1945 us (~135 deg)
+  55743.1 ms  PIN     D3 = 0
+  55743.1 ms  PIN     D5 = 1
+  55762.7 ms  SERVO   D9 pulse 1986 us (~139 deg)
+  55763.7 ms  SERIAL  MATRIX picture 11512
+  55782.8 ms  SERVO   D9 pulse 2048 us (~145 deg)
+  55802.8 ms  SERVO   D9 pulse 2089 us (~149 deg)
+  55822.8 ms  SERVO   D9 pulse 2027 us (~143 deg)
+  55832.2 ms  PIN     D3 = 1
+  55832.2 ms  PIN     D5 = 0
+  55842.7 ms  SERVO   D9 pulse 1986 us (~139 deg)
+  55843.7 ms  SERIAL  MATRIX picture 21512
+  55862.7 ms  SERVO   D9 pulse 1925 us (~133 deg)
+  55882.6 ms  SERVO   D9 pulse 1883 us (~129 deg)
+  55883.5 ms  SERIAL  MATRIX picture 2808
+  55902.6 ms  SERVO   D9 pulse 1821 us (~123 deg)
+  55918.2 ms  PIN     D3 = 0
+  55918.2 ms  PIN     D5 = 1
+  55923.5 ms  SERIAL  MATRIX picture 46600
+  55942.5 ms  SERVO   D9 pulse 1718 us (~113 deg)
+  55962.5 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  55963.3 ms  SERIAL  MATRIX picture 2808
+  55982.4 ms  SERVO   D9 pulse 1615 us (~103 deg)
+  56001.2 ms  PIN     D3 = 1
+  56001.2 ms  PIN     D5 = 0
+  56002.4 ms  SERVO   D9 pulse 1574 us (~99 deg)
+  56022.3 ms  SERVO   D9 pulse 1513 us (~93 deg)
+  56042.3 ms  SERVO   D9 pulse 1471 us (~89 deg)
+  56043.3 ms  SERIAL  MATRIX picture 21512
+  56062.2 ms  SERVO   D9 pulse 1409 us (~83 deg)
+  56081.1 ms  PIN     D3 = 0
+  56081.1 ms  PIN     D5 = 1
+  56082.2 ms  SERVO   D9 pulse 1367 us (~79 deg)
+  56083.2 ms  SERIAL  MATRIX picture 11512
+  56102.1 ms  SERVO   D9 pulse 1306 us (~73 deg)
+  56123.2 ms  SERIAL  MATRIX picture 29192
+  56142.0 ms  SERVO   D9 pulse 1202 us (~63 deg)
+  56158.8 ms  PIN     D3 = 1
+  56158.8 ms  PIN     D5 = 0
+  56162.0 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  56163.2 ms  SERIAL  MATRIX picture 52984
+  56181.9 ms  SERVO   D9 pulse 1099 us (~53 deg)
+  56201.9 ms  SERVO   D9 pulse 1037 us (~47 deg)
+  56221.8 ms  SERVO   D9 pulse 996 us (~43 deg)
+  56234.6 ms  PIN     D3 = 0
+  56234.6 ms  PIN     D5 = 1
+  56241.8 ms  SERVO   D9 pulse 935 us (~37 deg)
+  56242.9 ms  SERIAL  MATRIX picture 4104
+  56261.7 ms  SERVO   D9 pulse 894 us (~33 deg)
+  56282.9 ms  SERIAL  MATRIX picture 61688
+  56307.3 ms  PIN     D3 = 1
+  56307.3 ms  PIN     D5 = 0
+  56321.8 ms  SERVO   D9 pulse 976 us (~41 deg)
+  56322.9 ms  SERIAL  MATRIX picture 11784
+  56341.9 ms  SERVO   D9 pulse 1018 us (~45 deg)
+  56363.8 ms  SERIAL  MATRIX picture 37624
+  56377.0 ms  PIN     D3 = 0
+  56377.0 ms  PIN     D5 = 1
+  56382.0 ms  SERVO   D9 pulse 1120 us (~55 deg)
+  56402.0 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  56422.1 ms  SERVO   D9 pulse 1223 us (~65 deg)
+  56442.1 ms  SERVO   D9 pulse 1264 us (~69 deg)
+  56443.7 ms  SERIAL  MATRIX picture 52232
+  56445.6 ms  PIN     D3 = 1
+  56445.6 ms  PIN     D5 = 0
+  56462.2 ms  SERVO   D9 pulse 1326 us (~75 deg)
+  56482.2 ms  SERVO   D9 pulse 1368 us (~79 deg)
+  56483.6 ms  SERIAL  MATRIX picture 46328
+  56502.3 ms  SERVO   D9 pulse 1429 us (~85 deg)
+  56511.1 ms  PIN     D3 = 0
+  56511.1 ms  PIN     D5 = 1
+  56522.3 ms  SERVO   D9 pulse 1471 us (~89 deg)
+  56523.6 ms  SERIAL  MATRIX picture 52232
+  56542.4 ms  SERVO   D9 pulse 1532 us (~95 deg)
+  56562.5 ms  SERVO   D9 pulse 1574 us (~99 deg)
+  56563.5 ms  SERIAL  MATRIX picture 37624
+  56574.6 ms  PIN     D3 = 1
+  56574.6 ms  PIN     D5 = 0
+  56582.5 ms  SERVO   D9 pulse 1635 us (~105 deg)
+  56602.6 ms  SERVO   D9 pulse 1678 us (~109 deg)
+  56622.6 ms  SERVO   D9 pulse 1739 us (~115 deg)
+  56635.0 ms  PIN     D3 = 0
+  56635.0 ms  PIN     D5 = 1
+  56642.7 ms  SERVO   D9 pulse 1780 us (~119 deg)
+  56643.3 ms  SERIAL  MATRIX picture 11784
+  56661.7 ms  SERIAL  MATRIX picture 45056
+  56662.7 ms  SERVO   D9 pulse 1843 us (~125 deg)
+  56664.3 ms  SERIAL  EVENT verdict result=nice
+  56702.9 ms  SERVO   D9 pulse 1945 us (~135 deg)
+  56722.9 ms  SERVO   D9 pulse 1987 us (~139 deg)
+  56743.0 ms  SERVO   D9 pulse 2049 us (~145 deg)
+  56783.0 ms  SERVO   D9 pulse 2090 us (~149 deg)
+  62661.8 ms  SERIAL  MATRIX scroll [   NICE!   ]
+  63539.5 ms  PIN     D5 = 0
+  63541.6 ms  SERIAL  MATRIX picture 26688
+  63545.9 ms  SERIAL  LOG next visitor please - step back to reset
+  63561.5 ms  SERVO   D9 pulse 2027 us (~143 deg)
+  63581.5 ms  SERVO   D9 pulse 1986 us (~139 deg)
+  63601.4 ms  SERVO   D9 pulse 1924 us (~133 deg)
+  63621.4 ms  SERVO   D9 pulse 1883 us (~129 deg)
+  63641.3 ms  SERVO   D9 pulse 1822 us (~123 deg)
+  63661.3 ms  SERVO   D9 pulse 1780 us (~119 deg)
+  63681.2 ms  SERVO   D9 pulse 1719 us (~113 deg)
+  63701.2 ms  SERVO   D9 pulse 1678 us (~109 deg)
+  63721.1 ms  SERVO   D9 pulse 1615 us (~103 deg)
+  63741.1 ms  SERVO   D9 pulse 1574 us (~99 deg)
+  63761.1 ms  SERVO   D9 pulse 1512 us (~93 deg)
+  63781.0 ms  SERVO   D9 pulse 1471 us (~89 deg)
+  65000.0 ms  INPUT   distance <- 300 cm
+  66562.8 ms  SERIAL  LOG ready - approach Santa's detector
+  66564.9 ms  SERIAL  MATRIX picture 52256
+  67061.4 ms  SERIAL  MATRIX picture 26688
+  67561.1 ms  SERIAL  MATRIX picture 52256
+  68000.0 ms  INPUT   distance <- 35 cm
+  68060.8 ms  SERIAL  MATRIX picture 26688
+  68164.1 ms  PIN     D3 = 1
+  68166.6 ms  SERIAL  LOG visitor detected, scanning
+  68168.7 ms  SERIAL  MATRIX picture 46328
+  68185.1 ms  SERVO   D9 pulse 1409 us (~83 deg)
+  68205.0 ms  SERVO   D9 pulse 1348 us (~77 deg)
+  68225.0 ms  SERVO   D9 pulse 1306 us (~73 deg)
+  68244.9 ms  SERVO   D9 pulse 1251 us (~68 deg)
+  68245.3 ms  SERIAL  MATRIX picture 52232
+  68264.9 ms  SERVO   D9 pulse 1202 us (~63 deg)
+  68285.2 ms  SERIAL  MATRIX picture 37624
+  68304.8 ms  SERVO   D9 pulse 1099 us (~53 deg)
+  68324.7 ms  SERVO   D9 pulse 1058 us (~49 deg)
+  68325.1 ms  SERIAL  MATRIX picture 11784
+  68338.3 ms  PIN     D3 = 0
+  68338.3 ms  PIN     D5 = 1
+  68344.7 ms  SERVO   D9 pulse 996 us (~43 deg)
+  68364.6 ms  SERVO   D9 pulse 955 us (~39 deg)
+  68365.1 ms  SERIAL  MATRIX picture 61688
+  68384.6 ms  SERVO   D9 pulse 893 us (~33 deg)
+  68404.5 ms  SERVO   D9 pulse 852 us (~29 deg)
+  68424.6 ms  SERVO   D9 pulse 914 us (~35 deg)
+  68444.7 ms  SERVO   D9 pulse 955 us (~39 deg)
+  68444.8 ms  SERIAL  MATRIX picture 4104
+  68464.7 ms  SERVO   D9 pulse 1017 us (~45 deg)
+  68484.8 ms  SERVO   D9 pulse 1079 us (~51 deg)
+  68484.8 ms  SERIAL  MATRIX picture 52984
+  68504.8 ms  SERVO   D9 pulse 1120 us (~55 deg)
+  68507.2 ms  PIN     D3 = 1
+  68507.2 ms  PIN     D5 = 0
+  68524.9 ms  SERVO   D9 pulse 1182 us (~61 deg)
+  68525.9 ms  SERIAL  MATRIX picture 29192
+  68544.9 ms  SERVO   D9 pulse 1223 us (~65 deg)
+  68565.0 ms  SERVO   D9 pulse 1264 us (~69 deg)
+  68566.8 ms  SERIAL  MATRIX picture 11512
+  68585.1 ms  SERVO   D9 pulse 1326 us (~75 deg)
+  68605.1 ms  SERVO   D9 pulse 1368 us (~79 deg)
+  68625.2 ms  SERVO   D9 pulse 1429 us (~85 deg)
+  68645.2 ms  SERVO   D9 pulse 1475 us (~90 deg)
+  68646.7 ms  SERIAL  MATRIX picture 21512
+  68665.3 ms  SERVO   D9 pulse 1532 us (~95 deg)
+  68670.1 ms  PIN     D3 = 0
+  68670.1 ms  PIN     D5 = 1
+  68685.3 ms  SERVO   D9 pulse 1575 us (~99 deg)
+  68686.5 ms  SERIAL  MATRIX picture 2808
+  68705.4 ms  SERVO   D9 pulse 1635 us (~105 deg)
+  68725.4 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  68726.6 ms  SERIAL  MATRIX picture 46600
+  68745.5 ms  SERVO   D9 pulse 1739 us (~115 deg)
+  68765.5 ms  SERVO   D9 pulse 1780 us (~119 deg)
+  68766.4 ms  SERIAL  MATRIX picture 2808
+  68785.6 ms  SERVO   D9 pulse 1842 us (~125 deg)
+  68805.6 ms  SERVO   D9 pulse 1883 us (~129 deg)
+  68825.7 ms  SERVO   D9 pulse 1945 us (~135 deg)
+  68827.8 ms  PIN     D3 = 1
+  68827.8 ms  PIN     D5 = 0
+  68845.8 ms  SERVO   D9 pulse 1986 us (~139 deg)
+  68846.4 ms  SERIAL  MATRIX picture 21512
+  68865.8 ms  SERVO   D9 pulse 2048 us (~145 deg)
+  68885.9 ms  SERVO   D9 pulse 2089 us (~149 deg)
+  68886.3 ms  SERIAL  MATRIX picture 11512
+  68905.8 ms  SERVO   D9 pulse 2028 us (~143 deg)
+  68925.8 ms  SERVO   D9 pulse 1987 us (~139 deg)
+  68926.2 ms  SERIAL  MATRIX picture 29192
+  68945.7 ms  SERVO   D9 pulse 1924 us (~133 deg)
+  68965.7 ms  SERVO   D9 pulse 1883 us (~129 deg)
+  68966.2 ms  SERIAL  MATRIX picture 52984
+  68980.4 ms  PIN     D3 = 0
+  68980.4 ms  PIN     D5 = 1
+  68985.6 ms  SERVO   D9 pulse 1821 us (~123 deg)
+  69025.5 ms  SERVO   D9 pulse 1718 us (~113 deg)
+  69045.5 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  69046.0 ms  SERIAL  MATRIX picture 4104
+  69065.4 ms  SERVO   D9 pulse 1615 us (~103 deg)
+  69085.4 ms  SERVO   D9 pulse 1553 us (~97 deg)
+  69086.0 ms  SERIAL  MATRIX picture 61688
+  69125.3 ms  SERVO   D9 pulse 1450 us (~87 deg)
+  69126.0 ms  SERIAL  MATRIX picture 11784
+  69126.8 ms  PIN     D3 = 1
+  69126.8 ms  PIN     D5 = 0
+  69145.2 ms  SERVO   D9 pulse 1409 us (~83 deg)
+  69165.2 ms  SERVO   D9 pulse 1348 us (~77 deg)
+  69165.9 ms  SERIAL  MATRIX picture 37624
+  69185.1 ms  SERVO   D9 pulse 1306 us (~73 deg)
+  69205.1 ms  SERVO   D9 pulse 1264 us (~69 deg)
+  69225.0 ms  SERVO   D9 pulse 1202 us (~63 deg)
+  69245.0 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  69246.8 ms  SERIAL  MATRIX picture 52232
+  69264.9 ms  SERVO   D9 pulse 1099 us (~53 deg)
+  69270.1 ms  PIN     D3 = 0
+  69270.1 ms  PIN     D5 = 1
+  69286.7 ms  SERIAL  MATRIX picture 46328
+  69304.8 ms  SERVO   D9 pulse 996 us (~43 deg)
+  69324.8 ms  SERVO   D9 pulse 955 us (~39 deg)
+  69326.6 ms  SERIAL  MATRIX picture 52232
+  69344.8 ms  SERVO   D9 pulse 893 us (~33 deg)
+  69364.7 ms  SERVO   D9 pulse 852 us (~29 deg)
+  69366.6 ms  SERIAL  MATRIX picture 37624
+  69384.8 ms  SERVO   D9 pulse 914 us (~35 deg)
+  69404.8 ms  SERVO   D9 pulse 956 us (~39 deg)
+  69408.3 ms  PIN     D3 = 1
+  69408.3 ms  PIN     D5 = 0
+  69424.9 ms  SERVO   D9 pulse 1017 us (~45 deg)
+  69444.9 ms  SERVO   D9 pulse 1058 us (~49 deg)
+  69446.5 ms  SERIAL  MATRIX picture 11784
+  69465.0 ms  SERVO   D9 pulse 1120 us (~55 deg)
+  69485.0 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  69486.4 ms  SERIAL  MATRIX picture 61688
+  69505.1 ms  SERVO   D9 pulse 1224 us (~65 deg)
+  69526.2 ms  SERIAL  MATRIX picture 4104
+  69541.5 ms  PIN     D3 = 0
+  69541.5 ms  PIN     D5 = 1
+  69545.2 ms  SERVO   D9 pulse 1326 us (~75 deg)
+  69565.3 ms  SERVO   D9 pulse 1368 us (~79 deg)
+  69566.3 ms  SERIAL  MATRIX picture 52984
+  69585.3 ms  SERVO   D9 pulse 1430 us (~85 deg)
+  69605.4 ms  SERVO   D9 pulse 1471 us (~89 deg)
+  69625.4 ms  SERVO   D9 pulse 1532 us (~95 deg)
+  69645.5 ms  SERVO   D9 pulse 1594 us (~101 deg)
+  69646.1 ms  SERIAL  MATRIX picture 29192
+  69665.5 ms  SERVO   D9 pulse 1635 us (~105 deg)
+  69670.5 ms  PIN     D3 = 1
+  69670.5 ms  PIN     D5 = 0
+  69685.6 ms  SERVO   D9 pulse 1697 us (~111 deg)
+  69686.1 ms  SERIAL  MATRIX picture 11512
+  69705.7 ms  SERVO   D9 pulse 1740 us (~115 deg)
+  69725.7 ms  SERVO   D9 pulse 1805 us (~122 deg)
+  69726.0 ms  SERIAL  MATRIX picture 21512
+  69765.8 ms  SERVO   D9 pulse 1904 us (~131 deg)
+  69765.9 ms  SERIAL  MATRIX picture 2808
+  69785.9 ms  SERVO   D9 pulse 1945 us (~135 deg)
+  69795.5 ms  PIN     D3 = 0
+  69795.5 ms  PIN     D5 = 1
+  69805.9 ms  SERVO   D9 pulse 2007 us (~141 deg)
+  69826.0 ms  SERVO   D9 pulse 2048 us (~145 deg)
+  69846.0 ms  SERVO   D9 pulse 2089 us (~149 deg)
+  69846.8 ms  SERIAL  MATRIX picture 46600
+  69866.0 ms  SERVO   D9 pulse 2027 us (~143 deg)
+  69885.9 ms  SERVO   D9 pulse 1986 us (~139 deg)
+  69886.7 ms  SERIAL  MATRIX picture 2808
+  69905.9 ms  SERVO   D9 pulse 1924 us (~133 deg)
+  69915.2 ms  PIN     D3 = 1
+  69915.3 ms  PIN     D5 = 0
+  69925.8 ms  SERVO   D9 pulse 1883 us (~129 deg)
+  69926.7 ms  SERIAL  MATRIX picture 21512
+  69945.8 ms  SERVO   D9 pulse 1821 us (~123 deg)
+  69965.7 ms  SERVO   D9 pulse 1780 us (~119 deg)
+  69966.6 ms  SERIAL  MATRIX picture 11512
+  69985.7 ms  SERVO   D9 pulse 1718 us (~113 deg)
+  70005.7 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  70025.6 ms  SERVO   D9 pulse 1616 us (~103 deg)
+  70031.0 ms  PIN     D3 = 0
+  70031.0 ms  PIN     D5 = 1
+  70046.5 ms  SERIAL  MATRIX picture 29192
+  70065.5 ms  SERVO   D9 pulse 1512 us (~93 deg)
+  70086.4 ms  SERIAL  MATRIX picture 52984
+  70105.4 ms  SERVO   D9 pulse 1409 us (~83 deg)
+  70125.4 ms  SERVO   D9 pulse 1367 us (~79 deg)
+  70126.3 ms  SERIAL  MATRIX picture 4104
+  70144.6 ms  PIN     D3 = 1
+  70144.6 ms  PIN     D5 = 0
+  70145.3 ms  SERVO   D9 pulse 1307 us (~73 deg)
+  70165.3 ms  SERVO   D9 pulse 1264 us (~69 deg)
+  70166.3 ms  SERIAL  MATRIX picture 61688
+  70185.2 ms  SERVO   D9 pulse 1202 us (~63 deg)
+  70205.2 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  70225.1 ms  SERVO   D9 pulse 1099 us (~53 deg)
+  70245.1 ms  SERVO   D9 pulse 1037 us (~47 deg)
+  70246.2 ms  SERIAL  MATRIX picture 11784
+  70254.2 ms  PIN     D3 = 0
+  70254.2 ms  PIN     D5 = 1
+  70265.0 ms  SERVO   D9 pulse 996 us (~43 deg)
+  70285.0 ms  SERVO   D9 pulse 934 us (~37 deg)
+  70286.2 ms  SERIAL  MATRIX picture 37624
+  70304.9 ms  SERVO   D9 pulse 893 us (~33 deg)
+  70326.1 ms  SERIAL  MATRIX picture 52232
+  70358.7 ms  PIN     D3 = 1
+  70358.7 ms  PIN     D5 = 0
+  70365.0 ms  SERVO   D9 pulse 976 us (~41 deg)
+  70366.0 ms  SERIAL  MATRIX picture 46328
+  70385.1 ms  SERVO   D9 pulse 1018 us (~45 deg)
+  70405.1 ms  SERVO   D9 pulse 1079 us (~51 deg)
+  70425.2 ms  SERVO   D9 pulse 1120 us (~55 deg)
+  70445.2 ms  SERVO   D9 pulse 1182 us (~61 deg)
+  70445.9 ms  SERIAL  MATRIX picture 52232
+  70461.1 ms  PIN     D3 = 0
+  70461.1 ms  PIN     D5 = 1
+  70465.3 ms  SERVO   D9 pulse 1223 us (~65 deg)
+  70485.3 ms  SERVO   D9 pulse 1264 us (~69 deg)
+  70486.8 ms  SERIAL  MATRIX picture 37624
+  70505.4 ms  SERVO   D9 pulse 1327 us (~75 deg)
+  70526.7 ms  SERIAL  MATRIX picture 11784
+  70545.5 ms  SERVO   D9 pulse 1429 us (~85 deg)
+  70559.4 ms  PIN     D3 = 1
+  70559.4 ms  PIN     D5 = 0
+  70565.5 ms  SERVO   D9 pulse 1472 us (~90 deg)
+  70566.7 ms  SERIAL  MATRIX picture 61688
+  70585.6 ms  SERVO   D9 pulse 1533 us (~95 deg)
+  70605.7 ms  SERVO   D9 pulse 1574 us (~99 deg)
+  70625.7 ms  SERVO   D9 pulse 1635 us (~105 deg)
+  70645.8 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  70646.5 ms  SERIAL  MATRIX picture 4104
+  70654.5 ms  PIN     D3 = 0
+  70654.6 ms  PIN     D5 = 1
+  70665.8 ms  SERVO   D9 pulse 1740 us (~115 deg)
+  70686.5 ms  SERIAL  MATRIX picture 52984
+  70705.9 ms  SERVO   D9 pulse 1842 us (~125 deg)
+  70726.0 ms  SERVO   D9 pulse 1883 us (~129 deg)
+  70726.5 ms  SERIAL  MATRIX picture 29192
+  70745.7 ms  PIN     D3 = 1
+  70745.7 ms  PIN     D5 = 0
+  70746.1 ms  SERVO   D9 pulse 1946 us (~135 deg)
+  70766.1 ms  SERVO   D9 pulse 1987 us (~139 deg)
+  70766.4 ms  SERIAL  MATRIX picture 11512
+  70786.2 ms  SERVO   D9 pulse 2048 us (~145 deg)
+  70834.8 ms  PIN     D3 = 0
+  70834.8 ms  PIN     D5 = 1
+  70846.1 ms  SERVO   D9 pulse 1965 us (~137 deg)
+  70846.3 ms  SERIAL  MATRIX picture 21512
+  70866.1 ms  SERVO   D9 pulse 1924 us (~133 deg)
+  70886.0 ms  SERVO   D9 pulse 1862 us (~127 deg)
+  70886.1 ms  SERIAL  MATRIX picture 2808
+  70906.0 ms  SERVO   D9 pulse 1821 us (~123 deg)
+  70920.8 ms  PIN     D3 = 1
+  70920.8 ms  PIN     D5 = 0
+  70925.9 ms  SERVO   D9 pulse 1759 us (~117 deg)
+  70926.1 ms  SERIAL  MATRIX picture 46600
+  70945.9 ms  SERVO   D9 pulse 1718 us (~113 deg)
+  70965.8 ms  SERVO   D9 pulse 1656 us (~107 deg)
+  70965.9 ms  SERIAL  MATRIX picture 2808
+  70985.8 ms  SERVO   D9 pulse 1615 us (~103 deg)
+  71003.8 ms  PIN     D3 = 0
+  71003.8 ms  PIN     D5 = 1
+  71005.7 ms  SERVO   D9 pulse 1553 us (~97 deg)
+  71025.7 ms  SERVO   D9 pulse 1512 us (~93 deg)
+  71045.6 ms  SERVO   D9 pulse 1451 us (~87 deg)
+  71045.9 ms  SERIAL  MATRIX picture 21512
+  71065.6 ms  SERVO   D9 pulse 1410 us (~83 deg)
+  71083.7 ms  PIN     D3 = 1
+  71083.7 ms  PIN     D5 = 0
+  71085.5 ms  SERVO   D9 pulse 1347 us (~77 deg)
+  71085.9 ms  SERIAL  MATRIX picture 11512
+  71105.5 ms  SERVO   D9 pulse 1306 us (~73 deg)
+  71125.4 ms  SERVO   D9 pulse 1264 us (~69 deg)
+  71126.8 ms  SERIAL  MATRIX picture 29192
+  71145.4 ms  SERVO   D9 pulse 1202 us (~63 deg)
+  71162.5 ms  PIN     D3 = 0
+  71162.5 ms  PIN     D5 = 1
+  71165.3 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  71166.8 ms  SERIAL  MATRIX picture 52984
+  71185.3 ms  SERVO   D9 pulse 1099 us (~53 deg)
+  71225.2 ms  SERVO   D9 pulse 996 us (~43 deg)
+  71237.3 ms  PIN     D3 = 1
+  71237.3 ms  PIN     D5 = 0
+  71245.2 ms  SERVO   D9 pulse 955 us (~39 deg)
+  71246.6 ms  SERIAL  MATRIX picture 4104
+  71265.1 ms  SERVO   D9 pulse 893 us (~33 deg)
+  71285.1 ms  SERVO   D9 pulse 852 us (~29 deg)
+  71286.6 ms  SERIAL  MATRIX picture 61688
+  71305.1 ms  SERVO   D9 pulse 914 us (~35 deg)
+  71310.0 ms  PIN     D3 = 0
+  71310.0 ms  PIN     D5 = 1
+  71325.2 ms  SERVO   D9 pulse 956 us (~39 deg)
+  71326.5 ms  SERIAL  MATRIX picture 11784
+  71345.2 ms  SERVO   D9 pulse 1017 us (~45 deg)
+  71365.3 ms  SERVO   D9 pulse 1060 us (~50 deg)
+  71366.5 ms  SERIAL  MATRIX picture 37624
+  71380.6 ms  PIN     D3 = 1
+  71380.6 ms  PIN     D5 = 0
+  71385.3 ms  SERVO   D9 pulse 1120 us (~55 deg)
+  71405.4 ms  SERVO   D9 pulse 1182 us (~61 deg)
+  71425.4 ms  SERVO   D9 pulse 1223 us (~65 deg)
+  71445.5 ms  SERVO   D9 pulse 1285 us (~71 deg)
+  71446.3 ms  SERIAL  MATRIX picture 52232
+  71448.2 ms  PIN     D3 = 0
+  71448.2 ms  PIN     D5 = 1
+  71465.6 ms  SERVO   D9 pulse 1327 us (~75 deg)
+  71485.6 ms  SERVO   D9 pulse 1388 us (~81 deg)
+  71486.2 ms  SERIAL  MATRIX picture 46328
+  71505.7 ms  SERVO   D9 pulse 1429 us (~85 deg)
+  71513.7 ms  PIN     D3 = 1
+  71513.7 ms  PIN     D5 = 0
+  71525.7 ms  SERVO   D9 pulse 1491 us (~91 deg)
+  71526.2 ms  SERIAL  MATRIX picture 52232
+  71545.8 ms  SERVO   D9 pulse 1533 us (~95 deg)
+  71565.8 ms  SERVO   D9 pulse 1594 us (~101 deg)
+  71566.1 ms  SERIAL  MATRIX picture 37624
+  71577.2 ms  PIN     D3 = 0
+  71577.2 ms  PIN     D5 = 1
+  71585.9 ms  SERVO   D9 pulse 1635 us (~105 deg)
+  71606.0 ms  SERVO   D9 pulse 1697 us (~111 deg)
+  71626.0 ms  SERVO   D9 pulse 1740 us (~115 deg)
+  71638.6 ms  PIN     D3 = 1
+  71638.6 ms  PIN     D5 = 0
+  71646.0 ms  SERIAL  MATRIX picture 11784
+  71646.1 ms  SERVO   D9 pulse 1800 us (~121 deg)
+  71665.4 ms  SERIAL  MATRIX picture 45184
+  71666.1 ms  SERVO   D9 pulse 1843 us (~125 deg)
+  71668.2 ms  SERIAL  EVENT verdict result=naughty
+  71686.1 ms  SERVO   D9 pulse 1780 us (~119 deg)
+  71726.0 ms  SERVO   D9 pulse 1677 us (~109 deg)
+  71745.9 ms  SERVO   D9 pulse 1636 us (~105 deg)
+  71765.9 ms  SERVO   D9 pulse 1594 us (~101 deg)
+  71785.8 ms  SERVO   D9 pulse 1532 us (~95 deg)
+  71805.8 ms  SERVO   D9 pulse 1491 us (~91 deg)
+  71825.7 ms  SERVO   D9 pulse 1429 us (~85 deg)
+  71845.7 ms  SERVO   D9 pulse 1388 us (~81 deg)
+  71865.6 ms  SERVO   D9 pulse 1326 us (~75 deg)
+  71885.6 ms  SERVO   D9 pulse 1285 us (~71 deg)
+  71905.5 ms  SERVO   D9 pulse 1224 us (~65 deg)
+  71925.5 ms  SERVO   D9 pulse 1182 us (~61 deg)
+  71945.4 ms  SERVO   D9 pulse 1120 us (~55 deg)
+  71965.4 ms  SERVO   D9 pulse 1058 us (~49 deg)
+  71985.3 ms  SERVO   D9 pulse 1017 us (~45 deg)
+  72005.3 ms  SERVO   D9 pulse 956 us (~39 deg)
+  72025.2 ms  SERVO   D9 pulse 915 us (~35 deg)
+  72045.2 ms  SERVO   D9 pulse 852 us (~29 deg)
+  77665.8 ms  SERIAL  MATRIX scroll [   NAUGHTY!   ]
+  78783.1 ms  PIN     D3 = 0
+  78785.3 ms  SERIAL  MATRIX picture 26688
+  78789.6 ms  SERIAL  LOG next visitor please - step back to reset
+  78804.1 ms  SERVO   D9 pulse 914 us (~35 deg)
+  78824.1 ms  SERVO   D9 pulse 955 us (~39 deg)
+  78844.2 ms  SERVO   D9 pulse 1018 us (~45 deg)
+  78864.3 ms  SERVO   D9 pulse 1059 us (~49 deg)
+  78884.3 ms  SERVO   D9 pulse 1120 us (~55 deg)
+  78904.4 ms  SERVO   D9 pulse 1161 us (~59 deg)
+  78924.4 ms  SERVO   D9 pulse 1223 us (~65 deg)
+  78944.5 ms  SERVO   D9 pulse 1264 us (~69 deg)
+  78964.5 ms  SERVO   D9 pulse 1327 us (~75 deg)
+  78984.6 ms  SERVO   D9 pulse 1368 us (~79 deg)
+  79004.7 ms  SERVO   D9 pulse 1429 us (~85 deg)
+  79024.7 ms  SERVO   D9 pulse 1471 us (~89 deg)
+  80000.0 ms  INPUT   distance <- 300 cm
+  81566.5 ms  SERIAL  LOG ready - approach Santa's detector
+  81568.5 ms  SERIAL  MATRIX picture 52256
+  82065.0 ms  SERIAL  MATRIX picture 26688
+  82564.7 ms  SERIAL  MATRIX picture 52256
+  83065.5 ms  SERIAL  MATRIX picture 26688
+  83565.2 ms  SERIAL  MATRIX picture 52256

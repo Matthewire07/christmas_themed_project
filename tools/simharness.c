@@ -10,6 +10,7 @@
     <ms> pin D3 0|1                            -- drive an input pin (buttons; 1 = released)
     <ms> adc 0 <millivolts>                    -- set analog input voltage on A<n>
     <ms> dist <cm>                             -- sonar distance (999 = nothing)
+    <ms> serial <text>                         -- send a line to the board's Serial (like the laptop bridge)
 */
 #include <stdio.h>
 #include <stdlib.h>
@@ -31,7 +32,7 @@ typedef struct { char port; int bit; int mode; uint64_t riseAt; int lastPulse;
 static watch_t W[24]; static int nW = 0;
 static int injecting = 0;
 
-typedef struct { uint32_t ms; int kind; char port; int bit; int val; } ev_t;
+typedef struct { uint32_t ms; int kind; char port; int bit; int val; char text[64]; } ev_t;
 static ev_t E[512]; static int nE = 0;
 
 static char sonarTrigP = 0, sonarEchoP = 0; static int sonarTrigB, sonarEchoB, distCm = 999;
@@ -137,6 +138,8 @@ int main(int argc, char **argv) {
       if (!strcmp(b, "pin")) { e->kind = 0; parsePin(c, &e->port, &e->bit); sscanf(buf, "%*s %*s %*s %d", &e->val); }
       else if (!strcmp(b, "adc")) { e->kind = 1; e->bit = atoi(c); sscanf(buf, "%*s %*s %*s %d", &e->val); }
       else if (!strcmp(b, "dist")) { e->kind = 2; e->val = atoi(c); }
+      else if (!strcmp(b, "serial")) { e->kind = 3; char *t = strstr(buf, "serial") + 7;
+        t[strcspn(t, "\r\n")] = 0; snprintf(e->text, sizeof e->text, "%s", t); }
     }
   }
   avr_cycle_timer_register(avr, 16000 * 2, freq_tick, NULL);
@@ -157,7 +160,11 @@ int main(int argc, char **argv) {
                           printf("%9.1f ms  INPUT   %s <- %d\n", MS(avr->cycle), ard(e->port, e->bit), e->val); }
       else if (e->kind == 1) { avr_raise_irq(avr_io_getirq(avr, AVR_IOCTL_ADC_GETIRQ, ADC_IRQ_ADC0 + e->bit), e->val);
                                printf("%9.1f ms  INPUT   A%d <- %d mV\n", MS(avr->cycle), e->bit, e->val); }
-      else { distCm = e->val; printf("%9.1f ms  INPUT   distance <- %d cm\n", MS(avr->cycle), distCm); }
+      else if (e->kind == 2) { distCm = e->val; printf("%9.1f ms  INPUT   distance <- %d cm\n", MS(avr->cycle), distCm); }
+      else { avr_irq_t *rx = avr_io_getirq(avr, AVR_IOCTL_UART_GETIRQ('0'), UART_IRQ_INPUT);
+             for (char *t = e->text; *t; t++) avr_raise_irq(rx, (uint8_t)*t);
+             avr_raise_irq(rx, '\n');
+             printf("%9.1f ms  INPUT   serial <- %s\n", MS(avr->cycle), e->text); }
     }
     int st = avr_run(avr);
     if (st == cpu_Done || st == cpu_Crashed) { printf("CPU stopped (%d)\n", st); break; }
