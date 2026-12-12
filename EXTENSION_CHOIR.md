@@ -1,9 +1,14 @@
 # Instructions for Claude in Chrome: build the "Naughty or Nice Choir" stage in Cirkit Designer
 
 You are working in the user's Chrome, which is already logged in to Cirkit Designer (https://app.cirkitdesigner.com).
-Build **one new project**: the Arduino board for the team's final build-day project, Santa's Naughty or Nice Choir.
-(The webcam page, the choir and Claude run on the laptop and can't run in Cirkit. In the simulator **you** play the
-laptop by typing its commands into the Serial Monitor.)
+Build **one new project**: a test version of the Arduino board for the team's build-day project, Santa's Naughty
+or Nice Choir. (The webcam page, the choir and Claude run on the laptop and can't run in Cirkit. In the simulator
+**you** play the laptop by typing its commands into the Serial Monitor.)
+
+**Why the plain UNO:** the real build uses an UNO R4 WiFi, but Cirkit can't simulate the R4 (checked: only its
+drawing-only part exists). So this project uses the regular **Arduino UNO (R3)** and a test copy of the code,
+`choir_stage_uno_sim.ino`. It is identical to the real sketch except that the R4's built-in LED grid is
+replaced by lines printed in the Serial Monitor (for example `GRID: smiley face (NICE)`).
 
 ## Rules
 * Free plan only. Never start a trial, enter payment details or accept an upgrade.
@@ -14,54 +19,55 @@ laptop by typing its commands into the Serial Monitor.)
 * Work straight through without stopping to ask, then give the final report.
 
 ## 1. New project
-* Name it **"Naughty or Nice Choir - Stage"**.
-* Board: **Arduino UNO R4 WiFi**. Search the component library for "UNO R4". The code uses the R4's built-in
-  12×8 LED grid, so the R4 is needed.
-  **If Cirkit has no UNO R4 WiFi, stop here** and report which Arduino boards it does offer.
+* Name it **"Naughty or Nice Choir - Stage (UNO test)"**.
+* Board: **Arduino UNO** (the regular simulated UNO R3; not a "Diagramming Parts" board).
 
 ## 2. Parts
 * Micro servo (SG90 / "Servo")
-* RGB LED: an RGB LED module, or a common-cathode RGB LED
-* 3 × **1 kΩ** resistors (the R4's pins only supply 8 mA, so not 220 Ω)
-* 1 push button (optional; the code sends an event when it's pressed)
+* RGB LED: a common-cathode RGB LED, or an RGB LED module
+* 3 × **220 Ω** resistors (fine for the UNO R3 in this test; the real R4 build uses 1 kΩ)
+* 1 push button
 
 ## 3. Wiring
 | From | To |
 |---|---|
-| R4 5V | servo + (red) |
-| R4 GND | servo − (brown), RGB LED − (common cathode), button's other side |
-| R4 D9 | servo signal (orange) |
-| R4 D3 | 1 kΩ → RGB **red** pin |
-| R4 D5 | 1 kΩ → RGB **green** pin |
-| R4 D6 | 1 kΩ → RGB **blue** pin |
-| R4 D2 | push button (other side → GND) |
+| UNO 5V | servo + (red) |
+| UNO GND | servo − (brown), RGB LED − (common cathode), button's other side |
+| UNO D9 | servo signal (orange) |
+| UNO D3 | 220 Ω → RGB **red** pin |
+| UNO D5 | 220 Ω → RGB **green** pin |
+| UNO D6 | 220 Ω → RGB **blue** pin |
+| UNO D2 | push button (other side → GND) |
 
 ## 4. Code
-* Open: https://github.com/Matthewire07/christmas_themed_project/blob/claude/busy-allen-tdl1n5/hardware-build-day-starter-1/hardware-build-day-starter/sketches/choir_stage/choir_stage.ino
+* Open: https://github.com/Matthewire07/christmas_themed_project/blob/claude/busy-allen-tdl1n5/hardware-build-day-starter-1/hardware-build-day-starter/sketches/choir_stage_uno_sim/choir_stage_uno_sim.ino
 * Click **Raw** (or the copy-file button), copy **all** of it, and paste it into the code editor, replacing any default code.
-* It needs the **ArduinoGraphics** and **Servo** libraries. `Arduino_LED_Matrix` comes with the R4 board. If the
-  compile says a library is missing, add it through Cirkit's library manager and compile again.
-* **Compile.** Expected size: about 72 KB (≈27 % of the R4's flash). Report pass/fail.
+* It needs only the **Servo** library (no LED-grid libraries). If the compile says it's missing, add it through
+  Cirkit's library manager and compile again.
+* **Compile.** Expected size: about **7,926 bytes (24 %)** of program storage. Report pass/fail.
 
 ## 5. Simulate (you are the laptop)
-Start the simulation and open the **Serial Monitor at 115200 baud**. Expect "LOG choir stage ready" after a
-"HO HO HO" scroll on the LED grid. Then type each line below into the Serial Monitor's input and send it, one at a time:
+Start the simulation and open the **Serial Monitor at 115200 baud**. At start-up expect, within about 2 seconds:
+`GRID scrolls:    HO HO HO`, then `GRID: Christmas tree`, then `LOG choir stage ready (Cirkit UNO test copy)`.
+
+Type each line below into the Serial Monitor's input and send it, one at a time, waiting about 2–3 seconds between
+lines (if there's a line-ending setting, choose "Newline"; it also works with none):
 
 | Send | What should happen |
 |---|---|
-| `SCAN` | RGB LED flashes red/green; the servo swings gently to and fro (about 60°–120°); a bar sweeps across the LED grid |
-| `LED green` (a few seconds later) | Flashing stops, LED green, the LED grid shows a **smiley face** |
-| `SERVO 155` | Servo moves to about 155° (the NICE card) |
-| `SAY Jingle on, elf!` | After about a second the text scrolls across the LED grid, then the smiley returns, then a Christmas tree after about 4 s |
-| `SCAN` | Scanning again |
-| `LED red` | LED red, **angry face** on the grid |
-| `SERVO 25` | Servo moves to about 25° (the NAUGHTY card); after about 4 s the grid shows the tree again |
+| `SCAN` | Serial shows `GRID: scan bar sweeping`; the RGB LED flashes red/green; the servo swings gently to and fro between about 60° and 120° |
+| `LED green` | Flashing stops, LED **green**; Serial shows `GRID: Christmas tree` then `GRID: smiley face (NICE)` |
+| `SERVO 155` | Servo moves smoothly to about 155° (the NICE card) |
+| `SAY Jingle on, elf!` | About a second later Serial shows `GRID scrolls:    Jingle on, elf!` (the board is busy for ~7 s while the real grid would scroll), then `GRID: smiley face (NICE)` again, then `GRID: Christmas tree` about 4 s after that |
+| `SCAN` | Scanning again (scan bar line, flashing, swing) |
+| `LED red` | LED **red**; Serial shows `GRID: angry face (NAUGHTY)` |
+| `SERVO 25` | Servo moves to about 25° (the NAUGHTY card); about 4 s later Serial shows `GRID: Christmas tree` |
+| *(button)* press and hold about half a second | Serial shows `EVENT button` (at most once every 3 s) |
 
-If you can, press and hold the button for about half a second: the Serial Monitor should show `EVENT button`.
-If Cirkit doesn't simulate the LED grid, or the Serial Monitor has no input box, say so and report what you could check.
+If the Serial Monitor has no input box, say so and report what you could check (the start-up lines and the button).
 
 **Save** the project and copy its share link.
 
 ## Final report
-Project name · share link · board used · any part substitutions · compile result (pass/fail + exact error) ·
-what each Serial command did in the simulation (LED colour, servo angle, LED grid) · anything you couldn't do.
+Project name · share link · board used · any part substitutions · compile result (pass/fail + size or exact error) ·
+what each Serial command did in the simulation (Serial lines shown, LED colour, servo angle) · anything you couldn't do.

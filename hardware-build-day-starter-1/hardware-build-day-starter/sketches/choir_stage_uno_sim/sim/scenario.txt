@@ -1,0 +1,20 @@
+# Cirkit UNO test copy: the commands the Cirkit extension types (EXTENSION_CHOIR.md),
+# then the same verdict with commands sent WITHOUT a newline (some Serial Monitors do that),
+# then the button.
+servo D9
+log D3
+log D5
+log D6
+0 pin D2 1
+3000 serial SCAN
+5500 serial LED green
+5520 serial SERVO 155
+5540 serial SAY Jingle on, elf!
+16000 serial SCAN
+16300 serial LED red
+16320 serial SERVO 25
+24000 serialnonl SCAN
+26000 serialnonl LED green
+27000 serialnonl SERVO 150
+33000 pin D2 0
+33500 pin D2 1

@@ -11,6 +11,7 @@
     <ms> adc 0 <millivolts>                    -- set analog input voltage on A<n>
     <ms> dist <cm>                             -- sonar distance (999 = nothing)
     <ms> serial <text>                         -- send a line to the board's Serial (like the laptop bridge)
+    <ms> serialnonl <text>                     -- the same without the newline (like some Serial Monitors)
 */
 #include <stdio.h>
 #include <stdlib.h>
@@ -138,7 +139,8 @@ int main(int argc, char **argv) {
       if (!strcmp(b, "pin")) { e->kind = 0; parsePin(c, &e->port, &e->bit); sscanf(buf, "%*s %*s %*s %d", &e->val); }
       else if (!strcmp(b, "adc")) { e->kind = 1; e->bit = atoi(c); sscanf(buf, "%*s %*s %*s %d", &e->val); }
       else if (!strcmp(b, "dist")) { e->kind = 2; e->val = atoi(c); }
-      else if (!strcmp(b, "serial")) { e->kind = 3; char *t = strstr(buf, "serial") + 7;
+      else if (!strcmp(b, "serial") || !strcmp(b, "serialnonl")) { e->kind = strcmp(b, "serial") ? 4 : 3;
+        char *t = strstr(buf, b) + strlen(b) + 1;
         t[strcspn(t, "\r\n")] = 0; snprintf(e->text, sizeof e->text, "%s", t); }
     }
   }
@@ -163,8 +165,8 @@ int main(int argc, char **argv) {
       else if (e->kind == 2) { distCm = e->val; printf("%9.1f ms  INPUT   distance <- %d cm\n", MS(avr->cycle), distCm); }
       else { avr_irq_t *rx = avr_io_getirq(avr, AVR_IOCTL_UART_GETIRQ('0'), UART_IRQ_INPUT);
              for (char *t = e->text; *t; t++) avr_raise_irq(rx, (uint8_t)*t);
-             avr_raise_irq(rx, '\n');
-             printf("%9.1f ms  INPUT   serial <- %s\n", MS(avr->cycle), e->text); }
+             if (e->kind == 3) avr_raise_irq(rx, '\n');
+             printf("%9.1f ms  INPUT   serial <- %s%s\n", MS(avr->cycle), e->text, e->kind == 3 ? "" : "  (no newline)"); }
     }
     int st = avr_run(avr);
     if (st == cpu_Done || st == cpu_Crashed) { printf("CPU stopped (%d)\n", st); break; }

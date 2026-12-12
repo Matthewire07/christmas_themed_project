@@ -19,6 +19,9 @@ first.
 Cardboard: the arm rests at 90 (straight up). Put the **NICE** card at about 155 degrees (right) and the
 **NAUGHTY** card at about 25 degrees (left). While scanning, the arm swings between 60 and 120 degrees.
 
+Cirkit Designer test copy (`sketches/choir_stage_uno_sim`, plain UNO R3, simulator only): same pins,
+220 ohm resistors instead of 1k, and the LED grid's pictures appear as `GRID: ...` lines in the Serial Monitor.
+
 ## Alternative: the stand-alone Naughty or Nice Detector (`sketches/naughty_or_nice`)
 
 Same servo and RGB wiring as above, plus:
