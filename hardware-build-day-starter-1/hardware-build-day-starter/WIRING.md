@@ -26,6 +26,9 @@ the table below and the picture (or ask Claude to redraw it).
 
 Notes on the new parts:
 
+- **RGB LED never lights?** If the module's shared pin is marked `+` (or V/VCC) rather than `-`,
+  it is "common anode": put that pin on the **+ rail** and set `RGB_COMMON_ANODE = true` in the sketch.
+
 - **Two-colour LED:** the labels vary. The middle pin is usually one colour and `S` the other: if
   red and green come out the wrong way round, swap the D10 and D11 wires. Use the 1k resistors even
   if you're not sure whether the module has its own.

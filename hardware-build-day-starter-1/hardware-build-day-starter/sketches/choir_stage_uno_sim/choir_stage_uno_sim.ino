@@ -91,6 +91,11 @@ const unsigned long DUO_TWINKLE_MS = 600;    // two-colour LED twinkle speed whi
 // Turn on only for a buzzer module with a transistor driver.
 const bool BUZZER_CONNECTED = false;
 
+// RGB LED type. Most modules are "common cathode": their shared pin is marked - (or GND)
+// and goes to the - rail. If yours is marked + (or V/VCC), it is "common anode": put that
+// pin on the + rail instead and set this to true, or the RGB LED never lights.
+const bool RGB_COMMON_ANODE = false;
+
 const unsigned long EVENT_GAP_MS = 3000;    // at most one button event every 3 seconds
 const unsigned long FLASH_MS = 150;         // red/green swap speed while scanning
 const unsigned long SCAN_GIVE_UP_MS = 15000;  // stop flashing if no verdict ever comes
@@ -173,9 +178,9 @@ bool soundArmed = true;
 void sendEvent(const char *name);   // defined further down
 
 void setRGB(bool r, bool g, bool b) {
-  digitalWrite(RED_PIN,   r ? HIGH : LOW);
-  digitalWrite(GREEN_PIN, g ? HIGH : LOW);
-  digitalWrite(BLUE_PIN,  b ? HIGH : LOW);
+  digitalWrite(RED_PIN,   (r != RGB_COMMON_ANODE) ? HIGH : LOW);
+  digitalWrite(GREEN_PIN, (g != RGB_COMMON_ANODE) ? HIGH : LOW);
+  digitalWrite(BLUE_PIN,  (b != RGB_COMMON_ANODE) ? HIGH : LOW);
 }
 
 void setDuo(bool r, bool g) {
@@ -445,6 +450,7 @@ void setup() {
   pinMode(RED_PIN, OUTPUT);
   pinMode(GREEN_PIN, OUTPUT);
   pinMode(BLUE_PIN, OUTPUT);
+  setRGB(false, false, false);
   pinMode(BUZZER_PIN, OUTPUT);
   pinMode(DUO_RED_PIN, OUTPUT);
   pinMode(DUO_GREEN_PIN, OUTPUT);

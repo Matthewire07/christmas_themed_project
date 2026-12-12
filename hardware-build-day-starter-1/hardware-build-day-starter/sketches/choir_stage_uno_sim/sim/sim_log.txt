@@ -1,4 +1,4 @@
-Loaded 9584 .text at address 0x0
+Loaded 9594 .text at address 0x0
 Loaded 390 .data
       0.0 ms  INPUT   D2 <- 1
       0.0 ms  INPUT   A1 <- 1500 mV
@@ -7,8 +7,8 @@ Loaded 390 .data
    3000.0 ms  INPUT   serial <- SCAN
    4801.7 ms  PIN     D3 = 1
    4801.7 ms  PIN     D11 = 1
-   4803.0 ms  SERIAL  GRID: Christmas tree
-   4807.3 ms  SERIAL  LOG choir stage ready (Cirkit UNO test copy)
+   4803.1 ms  SERIAL  GRID: Christmas tree
+   4807.4 ms  SERIAL  LOG choir stage ready (Cirkit UNO test copy)
    4809.7 ms  SERIAL  GRID: scan bar sweeping
    4822.8 ms  SERVO   D9 pulse 1409 us (~83 deg)
    4842.8 ms  SERVO   D9 pulse 1367 us (~79 deg)
@@ -20,27 +20,27 @@ Loaded 390 .data
    4950.6 ms  PIN     D10 = 1
    4950.6 ms  PIN     D11 = 0
    5002.7 ms  SERVO   D9 pulse 1244 us (~67 deg)
-   5062.7 ms  SERVO   D9 pulse 1285 us (~71 deg)
+   5062.8 ms  SERVO   D9 pulse 1285 us (~71 deg)
    5101.1 ms  PIN     D3 = 1
    5101.1 ms  PIN     D5 = 0
    5101.1 ms  PIN     D10 = 0
    5101.1 ms  PIN     D11 = 1
-   5102.8 ms  SERVO   D9 pulse 1327 us (~75 deg)
-   5162.8 ms  SERVO   D9 pulse 1368 us (~79 deg)
+   5102.8 ms  SERVO   D9 pulse 1326 us (~75 deg)
+   5162.9 ms  SERVO   D9 pulse 1368 us (~79 deg)
    5202.9 ms  SERVO   D9 pulse 1409 us (~83 deg)
    5250.6 ms  PIN     D3 = 0
    5250.6 ms  PIN     D5 = 1
    5250.6 ms  PIN     D10 = 1
-   5250.6 ms  PIN     D11 = 0
-   5262.9 ms  SERVO   D9 pulse 1450 us (~87 deg)
+   5250.7 ms  PIN     D11 = 0
+   5263.0 ms  SERVO   D9 pulse 1450 us (~87 deg)
    5303.0 ms  SERVO   D9 pulse 1491 us (~91 deg)
-   5363.0 ms  SERVO   D9 pulse 1532 us (~95 deg)
+   5363.1 ms  SERVO   D9 pulse 1532 us (~95 deg)
    5401.1 ms  PIN     D3 = 1
    5401.1 ms  PIN     D5 = 0
    5401.1 ms  PIN     D10 = 0
    5401.1 ms  PIN     D11 = 1
    5403.1 ms  SERVO   D9 pulse 1575 us (~99 deg)
-   5483.2 ms  SERVO   D9 pulse 1636 us (~105 deg)
+   5483.2 ms  SERVO   D9 pulse 1635 us (~105 deg)
    5500.0 ms  INPUT   serial <- LED green
    5501.3 ms  PIN     D3 = 0
    5501.3 ms  PIN     D5 = 1
@@ -50,11 +50,12 @@ Loaded 390 .data
    5523.2 ms  SERVO   D9 pulse 1678 us (~109 deg)
    5540.0 ms  INPUT   serial <- SAY Jingle on, elf!
    5563.3 ms  SERVO   D9 pulse 1780 us (~119 deg)
-   5583.4 ms  SERVO   D9 pulse 1821 us (~123 deg)
-   5603.4 ms  SERVO   D9 pulse 1862 us (~127 deg)
-   5623.5 ms  SERVO   D9 pulse 1925 us (~133 deg)
-   5663.6 ms  SERVO   D9 pulse 2028 us (~143 deg)
-   5683.6 ms  SERVO   D9 pulse 2070 us (~147 deg)
+   5583.4 ms  SERVO   D9 pulse 1822 us (~123 deg)
+   5603.4 ms  SERVO   D9 pulse 1863 us (~127 deg)
+   5623.5 ms  SERVO   D9 pulse 1924 us (~133 deg)
+   5643.5 ms  SERVO   D9 pulse 1965 us (~137 deg)
+   5663.6 ms  SERVO   D9 pulse 2027 us (~143 deg)
+   5683.6 ms  SERVO   D9 pulse 2069 us (~147 deg)
    5703.7 ms  SERVO   D9 pulse 2131 us (~153 deg)
    6704.2 ms  SERIAL  GRID scrolls:    Jingle on, elf!   
   13603.5 ms  SERIAL  GRID: smiley face (NICE)
