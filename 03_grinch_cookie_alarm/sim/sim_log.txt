@@ -1,27 +1,27 @@
-Loaded 5850 .text at address 0x0
-Loaded 62 .data
+Loaded 6140 .text at address 0x0
+Loaded 40 .data
       0.0 ms  INPUT   D2 <- 1
       0.0 ms  INPUT   A0 <- 3500 mV
-     62.0 ms  SERIAL  Calibrating room light - keep the sensor uncovered...
+     61.9 ms  SERIAL  Calibrating room light - keep the sensor uncovered...
     100.8 ms  PIN     D7 = 1
     201.1 ms  PIN     D7 = 0
-    300.4 ms  PIN     D7 = 1
+    300.5 ms  PIN     D7 = 1
     400.8 ms  PIN     D7 = 0
-    501.2 ms  PIN     D7 = 1
+    501.1 ms  PIN     D7 = 1
     600.4 ms  PIN     D7 = 0
     700.8 ms  PIN     D7 = 1
     801.1 ms  PIN     D7 = 0
     900.4 ms  PIN     D7 = 1
    1000.9 ms  PIN     D7 = 0
    1101.2 ms  PIN     D7 = 1
-   1200.5 ms  PIN     D7 = 0
+   1200.6 ms  PIN     D7 = 0
    1300.8 ms  PIN     D7 = 1
    1401.2 ms  PIN     D7 = 0
-   1500.5 ms  PIN     D7 = 1
-   1600.9 ms  PIN     D7 = 0
-   1701.2 ms  PIN     D7 = 1
-   1800.5 ms  PIN     D7 = 0
-   1901.0 ms  PIN     D7 = 1
+   1500.4 ms  PIN     D7 = 1
+   1600.8 ms  PIN     D7 = 0
+   1701.3 ms  PIN     D7 = 1
+   1800.6 ms  PIN     D7 = 0
+   1900.8 ms  PIN     D7 = 1
    2001.3 ms  PIN     D7 = 0
    2042.6 ms  SERIAL  Room light = 716, covered below 596
    2084.9 ms  SERIAL  Place Santa's cookie on the sensor.
@@ -29,201 +29,398 @@ Loaded 62 .data
    3000.0 ms  INPUT   A0 <- 800 mV
    3000.6 ms  PIN     D7 = 0
    3299.5 ms  PIN     D7 = 1
-   3331.6 ms  SERIAL  ARMED. Cookie is protected.
+   3300.7 ms  NOTE    D8 1051 Hz
+   3331.8 ms  SERIAL  ARMED. Cookie is protected.
+   3345.5 ms  NOTE    D8 1323 Hz
+   3384.8 ms  NOTE    D8 off
+   3390.5 ms  NOTE    D8 1572 Hz
+   3429.9 ms  NOTE    D8 off
+   3480.9 ms  NOTE    D8 1050 Hz
+   3525.8 ms  NOTE    D8 1323 Hz
+   3570.7 ms  NOTE    D8 1572 Hz
+   3650.9 ms  NOTE    D8 off
    6000.0 ms  INPUT   A0 <- 3500 mV
    6300.2 ms  PIN     D5 = 1
    6300.2 ms  PIN     D7 = 0
-   6320.0 ms  BUZZER  D8 ~600 Hz
-   6340.0 ms  BUZZER  D8 ~675 Hz
+   6302.2 ms  NOTE    D8 604 Hz
+   6311.1 ms  NOTE    D8 625 Hz
+   6319.0 ms  NOTE    D8 644 Hz
+   6328.1 ms  NOTE    D8 665 Hz
+   6338.5 ms  NOTE    D8 687 Hz
+   6346.4 ms  NOTE    D8 711 Hz
    6349.1 ms  SERIAL  HO HO NO! COOKIE THIEF! Grinches caught: 1
-   6380.0 ms  BUZZER  D8 ~775 Hz
-   6419.8 ms  PIN     D5 = 0
-   6419.8 ms  PIN     D6 = 1
-   6420.0 ms  BUZZER  D8 ~850 Hz
-   6460.0 ms  BUZZER  D8 ~925 Hz
-   6500.0 ms  BUZZER  D8 ~1025 Hz
+   6358.2 ms  NOTE    D8 734 Hz
+   6368.9 ms  NOTE    D8 758 Hz
+   6379.4 ms  NOTE    D8 781 Hz
+   6390.7 ms  NOTE    D8 807 Hz
+   6401.7 ms  NOTE    D8 833 Hz
+   6415.3 ms  NOTE    D8 862 Hz
+   6419.7 ms  PIN     D5 = 0
+   6419.7 ms  PIN     D6 = 1
+   6428.4 ms  NOTE    D8 893 Hz
+   6443.9 ms  NOTE    D8 926 Hz
+   6455.0 ms  NOTE    D8 954 Hz
+   6466.6 ms  NOTE    D8 743 Hz
+   6467.1 ms  NOTE    D8 977 Hz
+   6480.7 ms  NOTE    D8 1008 Hz
+   6494.9 ms  NOTE    D8 1042 Hz
+   6511.4 ms  NOTE    D8 1078 Hz
+   6526.5 ms  NOTE    D8 1111 Hz
    6539.6 ms  PIN     D5 = 1
    6539.6 ms  PIN     D6 = 0
-   6540.0 ms  BUZZER  D8 ~1125 Hz
-   6580.0 ms  BUZZER  D8 ~1225 Hz
-   6620.0 ms  BUZZER  D8 ~1300 Hz
-   6659.3 ms  PIN     D5 = 0
-   6659.3 ms  PIN     D6 = 1
-   6660.0 ms  BUZZER  D8 ~1375 Hz
-   6680.0 ms  BUZZER  D8 ~1450 Hz
-   6760.0 ms  BUZZER  D8 ~1375 Hz
-   6780.3 ms  PIN     D5 = 1
-   6780.3 ms  PIN     D6 = 0
-   6800.0 ms  BUZZER  D8 ~1300 Hz
-   6840.0 ms  BUZZER  D8 ~1200 Hz
-   6880.0 ms  BUZZER  D8 ~1125 Hz
-   6900.1 ms  PIN     D5 = 0
-   6900.1 ms  PIN     D6 = 1
-   6920.0 ms  BUZZER  D8 ~1025 Hz
-   6960.0 ms  BUZZER  D8 ~950 Hz
-   7000.0 ms  BUZZER  D8 ~850 Hz
-   7019.9 ms  PIN     D5 = 1
-   7019.9 ms  PIN     D6 = 0
-   7040.0 ms  BUZZER  D8 ~750 Hz
-   7080.0 ms  BUZZER  D8 ~675 Hz
+   6541.1 ms  NOTE    D8 1147 Hz
+   6558.3 ms  NOTE    D8 1185 Hz
+   6575.8 ms  NOTE    D8 1225 Hz
+   6592.3 ms  NOTE    D8 1263 Hz
+   6610.6 ms  NOTE    D8 1302 Hz
+   6628.0 ms  NOTE    D8 1344 Hz
+   6648.6 ms  NOTE    D8 1389 Hz
+   6659.2 ms  PIN     D5 = 0
+   6659.2 ms  PIN     D6 = 1
+   6667.7 ms  NOTE    D8 1434 Hz
+   6688.4 ms  NOTE    D8 1479 Hz
+   6732.5 ms  NOTE    D8 1429 Hz
+   6746.2 ms  NOTE    D8 1385 Hz
+   6772.9 ms  NOTE    D8 1340 Hz
+   6780.2 ms  PIN     D5 = 1
+   6780.2 ms  PIN     D6 = 0
+   6791.8 ms  NOTE    D8 1295 Hz
+   6806.7 ms  NOTE    D8 1246 Hz
+   6830.5 ms  NOTE    D8 1208 Hz
+   6848.1 ms  NOTE    D8 1168 Hz
+   6864.6 ms  NOTE    D8 1131 Hz
+   6879.9 ms  NOTE    D8 1096 Hz
+   6896.5 ms  NOTE    D8 1059 Hz
+   6900.0 ms  PIN     D5 = 0
+   6900.0 ms  PIN     D6 = 1
+   6912.8 ms  NOTE    D8 1025 Hz
+   6925.7 ms  NOTE    D8 992 Hz
+   6935.6 ms  NOTE    D8 708 Hz
+   6936.1 ms  NOTE    D8 977 Hz
+   6947.5 ms  NOTE    D8 947 Hz
+   6962.0 ms  NOTE    D8 912 Hz
+   6976.0 ms  NOTE    D8 880 Hz
+   6989.8 ms  NOTE    D8 850 Hz
+   7001.7 ms  NOTE    D8 822 Hz
+   7013.4 ms  NOTE    D8 796 Hz
+   7019.7 ms  PIN     D5 = 1
+   7019.7 ms  PIN     D6 = 0
+   7024.2 ms  NOTE    D8 772 Hz
+   7035.4 ms  NOTE    D8 748 Hz
+   7045.6 ms  NOTE    D8 723 Hz
+   7057.5 ms  NOTE    D8 698 Hz
+   7067.7 ms  NOTE    D8 676 Hz
+   7076.8 ms  NOTE    D8 654 Hz
+   7085.3 ms  NOTE    D8 634 Hz
+   7094.9 ms  NOTE    D8 613 Hz
+   7115.2 ms  NOTE    D8 634 Hz
+   7124.5 ms  NOTE    D8 655 Hz
+   7132.8 ms  NOTE    D8 676 Hz
    7139.5 ms  PIN     D5 = 0
    7139.5 ms  PIN     D6 = 1
-   7180.0 ms  BUZZER  D8 ~750 Hz
-   7220.0 ms  BUZZER  D8 ~850 Hz
-   7259.6 ms  PIN     D5 = 1
-   7259.6 ms  PIN     D6 = 0
-   7260.0 ms  BUZZER  D8 ~950 Hz
-   7300.0 ms  BUZZER  D8 ~1025 Hz
-   7340.0 ms  BUZZER  D8 ~1125 Hz
-   7380.0 ms  BUZZER  D8 ~1225 Hz
+   7143.0 ms  NOTE    D8 698 Hz
+   7153.5 ms  NOTE    D8 723 Hz
+   7165.8 ms  NOTE    D8 749 Hz
+   7175.0 ms  NOTE    D8 772 Hz
+   7186.5 ms  NOTE    D8 796 Hz
+   7197.6 ms  NOTE    D8 822 Hz
+   7209.6 ms  NOTE    D8 850 Hz
+   7222.9 ms  NOTE    D8 880 Hz
+   7236.3 ms  NOTE    D8 912 Hz
+   7248.8 ms  NOTE    D8 940 Hz
+   7259.4 ms  PIN     D5 = 1
+   7259.4 ms  PIN     D6 = 0
+   7260.9 ms  NOTE    D8 969 Hz
+   7266.3 ms  NOTE    D8 611 Hz
+   7266.8 ms  NOTE    D8 976 Hz
+   7280.4 ms  NOTE    D8 1008 Hz
+   7295.6 ms  NOTE    D8 1050 Hz
+   7313.0 ms  NOTE    D8 1082 Hz
+   7328.5 ms  NOTE    D8 1116 Hz
+   7343.9 ms  NOTE    D8 1151 Hz
+   7360.2 ms  NOTE    D8 1191 Hz
+   7379.6 ms  NOTE    D8 1232 Hz
    7380.3 ms  PIN     D5 = 0
    7380.3 ms  PIN     D6 = 1
-   7420.0 ms  BUZZER  D8 ~1300 Hz
-   7460.0 ms  BUZZER  D8 ~1375 Hz
-   7480.0 ms  BUZZER  D8 ~1450 Hz
-   7500.2 ms  PIN     D5 = 1
-   7500.2 ms  PIN     D6 = 0
-   7560.0 ms  BUZZER  D8 ~1375 Hz
-   7600.0 ms  BUZZER  D8 ~1300 Hz
-   7620.0 ms  PIN     D5 = 0
-   7620.0 ms  PIN     D6 = 1
-   7640.0 ms  BUZZER  D8 ~1200 Hz
-   7680.0 ms  BUZZER  D8 ~1125 Hz
-   7720.0 ms  BUZZER  D8 ~1025 Hz
+   7394.8 ms  NOTE    D8 1269 Hz
+   7413.5 ms  NOTE    D8 1309 Hz
+   7431.9 ms  NOTE    D8 1351 Hz
+   7451.3 ms  NOTE    D8 1397 Hz
+   7471.7 ms  NOTE    D8 1445 Hz
+   7495.6 ms  NOTE    D8 1489 Hz
+   7500.1 ms  PIN     D5 = 1
+   7500.1 ms  PIN     D6 = 0
+   7529.2 ms  NOTE    D8 1437 Hz
+   7550.3 ms  NOTE    D8 1389 Hz
+   7570.1 ms  NOTE    D8 1344 Hz
+   7588.5 ms  NOTE    D8 1302 Hz
+   7608.4 ms  NOTE    D8 1262 Hz
+   7619.9 ms  PIN     D5 = 0
+   7619.9 ms  PIN     D6 = 1
+   7625.3 ms  NOTE    D8 1220 Hz
+   7642.8 ms  NOTE    D8 1179 Hz
+   7660.0 ms  NOTE    D8 1142 Hz
+   7676.5 ms  NOTE    D8 1106 Hz
+   7692.1 ms  NOTE    D8 1068 Hz
+   7708.2 ms  NOTE    D8 1033 Hz
+   7723.5 ms  NOTE    D8 996 Hz
+   7735.4 ms  NOTE    D8 666 Hz
+   7735.9 ms  NOTE    D8 976 Hz
    7739.6 ms  PIN     D5 = 1
    7739.6 ms  PIN     D6 = 0
-   7740.0 ms  BUZZER  D8 ~950 Hz
-   7800.0 ms  BUZZER  D8 ~850 Hz
-   7840.0 ms  BUZZER  D8 ~775 Hz
+   7750.5 ms  NOTE    D8 940 Hz
+   7765.6 ms  NOTE    D8 906 Hz
+   7779.1 ms  NOTE    D8 874 Hz
+   7792.5 ms  NOTE    D8 845 Hz
+   7804.5 ms  NOTE    D8 817 Hz
+   7815.7 ms  NOTE    D8 791 Hz
+   7827.2 ms  NOTE    D8 767 Hz
+   7839.8 ms  NOTE    D8 740 Hz
+   7850.8 ms  NOTE    D8 714 Hz
    7859.5 ms  PIN     D5 = 0
    7859.5 ms  PIN     D6 = 1
-   7860.0 ms  BUZZER  D8 ~700 Hz
-   7900.0 ms  BUZZER  D8 ~625 Hz
-   7960.0 ms  BUZZER  D8 ~700 Hz
+   7860.1 ms  NOTE    D8 691 Hz
+   7870.4 ms  NOTE    D8 668 Hz
+   7881.8 ms  NOTE    D8 644 Hz
+   7892.1 ms  NOTE    D8 622 Hz
+   7900.0 ms  NOTE    D8 933 Hz
    7979.3 ms  PIN     D5 = 1
    7979.3 ms  PIN     D6 = 0
-   7980.0 ms  BUZZER  D8 ~775 Hz
    8000.0 ms  INPUT   A0 <- 800 mV
-   8020.0 ms  BUZZER  D8 ~850 Hz
-   8060.0 ms  BUZZER  D8 ~925 Hz
-   8100.0 ms  BUZZER  D8 ~1025 Hz
-   8100.0 ms  PIN     D5 = 0
-   8100.0 ms  PIN     D6 = 1
-   8140.0 ms  BUZZER  D8 ~1125 Hz
-   8180.0 ms  BUZZER  D8 ~1225 Hz
+   8074.2 ms  NOTE    D8 off
+   8100.1 ms  PIN     D5 = 0
+   8100.1 ms  PIN     D6 = 1
+   8101.5 ms  NOTE    D8 880 Hz
+   8175.0 ms  NOTE    D8 1941 Hz
+   8175.0 ms  NOTE    D8 off
+   8200.7 ms  NOTE    D8 933 Hz
    8220.0 ms  PIN     D5 = 1
    8220.0 ms  PIN     D6 = 0
-   8220.0 ms  BUZZER  D8 ~1300 Hz
-   8260.0 ms  BUZZER  D8 ~1375 Hz
-   8280.0 ms  BUZZER  D8 ~1450 Hz
+   8275.3 ms  NOTE    D8 3269 Hz
+   8275.3 ms  NOTE    D8 off
+   8301.2 ms  NOTE    D8 786 Hz
    8339.6 ms  PIN     D5 = 0
    8339.6 ms  PIN     D6 = 1
-   8380.0 ms  BUZZER  D8 ~1325 Hz
-   8440.0 ms  BUZZER  D8 ~1200 Hz
-   8459.5 ms  PIN     D5 = 1
-   8459.5 ms  PIN     D6 = 0
-   8480.0 ms  BUZZER  D8 ~1125 Hz
-   8520.0 ms  BUZZER  D8 ~1025 Hz
-   8560.0 ms  BUZZER  D8 ~950 Hz
+   8459.6 ms  PIN     D5 = 1
+   8459.6 ms  PIN     D6 = 0
+   8474.8 ms  NOTE    D8 19277 Hz
+   8474.8 ms  NOTE    D8 off
+   8500.7 ms  NOTE    D8 933 Hz
    8579.3 ms  PIN     D5 = 0
    8579.3 ms  PIN     D6 = 1
-   8600.0 ms  BUZZER  D8 ~850 Hz
-   8640.0 ms  BUZZER  D8 ~750 Hz
-   8680.0 ms  BUZZER  D8 ~675 Hz
-   8700.1 ms  PIN     D5 = 1
-   8700.1 ms  PIN     D6 = 0
-   8780.0 ms  BUZZER  D8 ~750 Hz
-   8800.0 ms  BUZZER  D8 ~825 Hz
-   8820.2 ms  PIN     D5 = 0
-   8820.2 ms  PIN     D6 = 1
-   8860.0 ms  BUZZER  D8 ~950 Hz
-   8900.0 ms  BUZZER  D8 ~1050 Hz
-   8939.7 ms  PIN     D5 = 1
-   8939.7 ms  PIN     D6 = 0
-   8960.0 ms  BUZZER  D8 ~1175 Hz
-   9000.0 ms  BUZZER  D8 ~1250 Hz
-   9040.0 ms  BUZZER  D8 ~1350 Hz
-   9059.8 ms  PIN     D5 = 0
-   9059.8 ms  PIN     D6 = 1
-   9080.0 ms  BUZZER  D8 ~1425 Hz
-   9120.0 ms  BUZZER  D8 ~1500 Hz
-   9140.0 ms  BUZZER  D8 ~1425 Hz
+   8674.4 ms  NOTE    D8 off
+   8700.2 ms  PIN     D5 = 1
+   8700.2 ms  PIN     D6 = 0
+   8701.6 ms  NOTE    D8 880 Hz
+   8775.0 ms  NOTE    D8 4834 Hz
+   8775.0 ms  NOTE    D8 off
+   8800.8 ms  NOTE    D8 933 Hz
+   8819.9 ms  PIN     D5 = 0
+   8819.9 ms  PIN     D6 = 1
+   8875.3 ms  NOTE    D8 43956 Hz
+   8875.3 ms  NOTE    D8 off
+   8901.3 ms  NOTE    D8 786 Hz
+   8939.8 ms  PIN     D5 = 1
+   8939.8 ms  PIN     D6 = 0
+   9059.6 ms  PIN     D5 = 0
+   9059.6 ms  PIN     D6 = 1
+   9074.3 ms  NOTE    D8 off
+   9101.4 ms  NOTE    D8 604 Hz
+   9110.4 ms  NOTE    D8 625 Hz
+   9119.8 ms  NOTE    D8 644 Hz
+   9129.0 ms  NOTE    D8 664 Hz
+   9137.9 ms  NOTE    D8 687 Hz
+   9148.6 ms  NOTE    D8 710 Hz
+   9159.7 ms  NOTE    D8 735 Hz
+   9169.7 ms  NOTE    D8 758 Hz
+   9178.8 ms  NOTE    D8 781 Hz
    9179.3 ms  PIN     D5 = 1
    9179.3 ms  PIN     D6 = 0
-   9180.0 ms  BUZZER  D8 ~1350 Hz
-   9220.0 ms  BUZZER  D8 ~1250 Hz
-   9260.0 ms  BUZZER  D8 ~1150 Hz
-   9300.0 ms  BUZZER  D8 ~1075 Hz
-   9300.3 ms  PIN     D5 = 0
-   9300.3 ms  PIN     D6 = 1
-   9340.0 ms  BUZZER  D8 ~975 Hz
-   9380.0 ms  BUZZER  D8 ~900 Hz
-   9420.0 ms  BUZZER  D8 ~800 Hz
-   9420.1 ms  PIN     D5 = 1
-   9420.1 ms  PIN     D6 = 0
-   9460.0 ms  BUZZER  D8 ~700 Hz
-   9500.0 ms  BUZZER  D8 ~625 Hz
-   9539.8 ms  PIN     D5 = 0
-   9539.8 ms  PIN     D6 = 1
-   9560.0 ms  BUZZER  D8 ~700 Hz
-   9580.0 ms  BUZZER  D8 ~775 Hz
-   9620.0 ms  BUZZER  D8 ~850 Hz
-   9659.8 ms  PIN     D5 = 1
-   9659.8 ms  PIN     D6 = 0
-   9660.0 ms  BUZZER  D8 ~925 Hz
-   9700.0 ms  BUZZER  D8 ~1050 Hz
-   9760.0 ms  BUZZER  D8 ~1175 Hz
-   9779.6 ms  PIN     D5 = 0
-   9779.6 ms  PIN     D6 = 1
-   9800.0 ms  BUZZER  D8 ~1250 Hz
-   9840.0 ms  BUZZER  D8 ~1350 Hz
-   9880.0 ms  BUZZER  D8 ~1425 Hz
-   9899.4 ms  PIN     D5 = 1
-   9899.4 ms  PIN     D6 = 0
-   9920.0 ms  BUZZER  D8 ~1500 Hz
-   9940.0 ms  BUZZER  D8 ~1425 Hz
-   9980.0 ms  BUZZER  D8 ~1350 Hz
-  10020.0 ms  BUZZER  D8 ~1250 Hz
+   9190.2 ms  NOTE    D8 807 Hz
+   9202.4 ms  NOTE    D8 833 Hz
+   9209.5 ms  NOTE    D8 858 Hz
+   9225.1 ms  NOTE    D8 886 Hz
+   9239.6 ms  NOTE    D8 913 Hz
+   9252.5 ms  NOTE    D8 947 Hz
+   9263.9 ms  NOTE    D8 977 Hz
+   9266.1 ms  NOTE    D8 835 Hz
+   9266.6 ms  NOTE    D8 977 Hz
+   9280.2 ms  NOTE    D8 1008 Hz
+   9295.8 ms  NOTE    D8 1042 Hz
+   9300.2 ms  PIN     D5 = 0
+   9300.2 ms  PIN     D6 = 1
+   9310.9 ms  NOTE    D8 1078 Hz
+   9326.0 ms  NOTE    D8 1111 Hz
+   9341.6 ms  NOTE    D8 1147 Hz
+   9357.9 ms  NOTE    D8 1185 Hz
+   9376.6 ms  NOTE    D8 1225 Hz
+   9391.9 ms  NOTE    D8 1263 Hz
+   9410.2 ms  NOTE    D8 1302 Hz
+   9420.0 ms  PIN     D5 = 1
+   9420.0 ms  PIN     D6 = 0
+   9428.8 ms  NOTE    D8 1344 Hz
+   9447.9 ms  NOTE    D8 1389 Hz
+   9469.5 ms  NOTE    D8 1437 Hz
+   9492.1 ms  NOTE    D8 1488 Hz
+   9529.0 ms  NOTE    D8 1437 Hz
+   9539.9 ms  PIN     D5 = 0
+   9539.9 ms  PIN     D6 = 1
+   9550.5 ms  NOTE    D8 1389 Hz
+   9569.9 ms  NOTE    D8 1344 Hz
+   9586.8 ms  NOTE    D8 1301 Hz
+   9609.0 ms  NOTE    D8 1256 Hz
+   9628.4 ms  NOTE    D8 1214 Hz
+   9646.0 ms  NOTE    D8 1174 Hz
+   9659.6 ms  PIN     D5 = 1
+   9659.6 ms  PIN     D6 = 0
+   9662.0 ms  NOTE    D8 1137 Hz
+   9678.5 ms  NOTE    D8 1101 Hz
+   9695.1 ms  NOTE    D8 1064 Hz
+   9710.4 ms  NOTE    D8 1029 Hz
+   9724.7 ms  NOTE    D8 996 Hz
+   9735.1 ms  NOTE    D8 665 Hz
+   9735.6 ms  NOTE    D8 977 Hz
+   9747.0 ms  NOTE    D8 947 Hz
+   9762.6 ms  NOTE    D8 912 Hz
+   9776.0 ms  NOTE    D8 880 Hz
+   9779.5 ms  PIN     D5 = 0
+   9779.5 ms  PIN     D6 = 1
+   9789.2 ms  NOTE    D8 850 Hz
+   9802.3 ms  NOTE    D8 822 Hz
+   9814.0 ms  NOTE    D8 796 Hz
+   9824.2 ms  NOTE    D8 772 Hz
+   9836.1 ms  NOTE    D8 744 Hz
+   9849.1 ms  NOTE    D8 718 Hz
+   9859.0 ms  NOTE    D8 694 Hz
+   9867.8 ms  NOTE    D8 672 Hz
+   9878.3 ms  NOTE    D8 651 Hz
+   9887.7 ms  NOTE    D8 631 Hz
+   9896.6 ms  NOTE    D8 610 Hz
+   9899.3 ms  PIN     D5 = 1
+   9899.3 ms  PIN     D6 = 0
+   9913.6 ms  NOTE    D8 631 Hz
+   9922.2 ms  NOTE    D8 651 Hz
+   9931.3 ms  NOTE    D8 672 Hz
+   9940.8 ms  NOTE    D8 695 Hz
+   9952.1 ms  NOTE    D8 718 Hz
+   9961.0 ms  NOTE    D8 740 Hz
+   9973.7 ms  NOTE    D8 767 Hz
+   9984.6 ms  NOTE    D8 791 Hz
+   9995.2 ms  NOTE    D8 817 Hz
+  10007.2 ms  NOTE    D8 845 Hz
   10020.0 ms  PIN     D5 = 0
-  10020.0 ms  PIN     D6 = 1
-  10060.0 ms  BUZZER  D8 ~1150 Hz
-  10100.0 ms  BUZZER  D8 ~1075 Hz
-  10139.8 ms  PIN     D5 = 1
-  10139.8 ms  PIN     D6 = 0
-  10140.0 ms  BUZZER  D8 ~975 Hz
-  10180.0 ms  BUZZER  D8 ~900 Hz
-  10220.0 ms  BUZZER  D8 ~800 Hz
-  10259.9 ms  PIN     D5 = 0
-  10259.9 ms  PIN     D6 = 1
-  10260.0 ms  BUZZER  D8 ~725 Hz
-  10300.0 ms  BUZZER  D8 ~625 Hz
-  10300.1 ms  PIN     D6 = 0
-  10300.1 ms  PIN     D7 = 1
-  10320.0 ms  BUZZER  D8 ~25 Hz
-  10332.1 ms  SERIAL  ARMED. Cookie is protected.
-  10340.0 ms  BUZZER  D8 ~0 Hz
+  10020.1 ms  PIN     D6 = 1
+  10020.6 ms  NOTE    D8 875 Hz
+  10034.1 ms  NOTE    D8 905 Hz
+  10045.0 ms  NOTE    D8 933 Hz
+  10058.3 ms  NOTE    D8 962 Hz
+  10066.9 ms  NOTE    D8 569 Hz
+  10067.4 ms  NOTE    D8 977 Hz
+  10080.0 ms  NOTE    D8 1008 Hz
+  10095.1 ms  NOTE    D8 1042 Hz
+  10111.7 ms  NOTE    D8 1078 Hz
+  10125.8 ms  NOTE    D8 1111 Hz
+  10139.9 ms  PIN     D5 = 1
+  10139.9 ms  PIN     D6 = 0
+  10141.4 ms  NOTE    D8 1147 Hz
+  10157.7 ms  NOTE    D8 1185 Hz
+  10176.0 ms  NOTE    D8 1225 Hz
+  10192.5 ms  NOTE    D8 1263 Hz
+  10210.1 ms  NOTE    D8 1302 Hz
+  10228.3 ms  NOTE    D8 1344 Hz
+  10247.7 ms  NOTE    D8 1389 Hz
+  10259.6 ms  PIN     D5 = 0
+  10259.6 ms  PIN     D6 = 1
+  10262.0 ms  NOTE    D8 1439 Hz
+  10291.6 ms  NOTE    D8 1488 Hz
+  10299.9 ms  PIN     D6 = 0
+  10299.9 ms  PIN     D7 = 1
+  10300.6 ms  NOTE    D8 513 Hz
+  10301.1 ms  NOTE    D8 1050 Hz
+  10332.2 ms  SERIAL  ARMED. Cookie is protected.
+  10345.6 ms  NOTE    D8 1323 Hz
+  10384.9 ms  NOTE    D8 off
+  10390.6 ms  NOTE    D8 1572 Hz
+  10430.0 ms  NOTE    D8 off
+  10480.9 ms  NOTE    D8 1050 Hz
+  10525.9 ms  NOTE    D8 1323 Hz
+  10570.8 ms  NOTE    D8 1572 Hz
+  10650.9 ms  NOTE    D8 off
   12000.0 ms  INPUT   A0 <- 3500 mV
   12150.0 ms  INPUT   A0 <- 800 mV
   14000.0 ms  INPUT   D2 <- 0
   14500.0 ms  INPUT   A0 <- 3500 mV
-  14800.1 ms  PIN     D7 = 0
-  14820.0 ms  BUZZER  D8 ~775 Hz
-  14839.1 ms  SERIAL  Welcome Santa! Enjoy your cookie.
-  14940.0 ms  BUZZER  D8 ~650 Hz
+  14800.0 ms  PIN     D7 = 0
+  14802.0 ms  NOTE    D8 590 Hz
+  14839.2 ms  SERIAL  Welcome Santa! Enjoy your cookie.
   15000.0 ms  INPUT   D2 <- 1
-  15100.0 ms  BUZZER  D8 ~575 Hz
-  15220.0 ms  BUZZER  D8 ~500 Hz
-  15480.0 ms  BUZZER  D8 ~0 Hz
-  15540.0 ms  BUZZER  D8 ~500 Hz
-  15660.0 ms  BUZZER  D8 ~600 Hz
-  15800.0 ms  BUZZER  D8 ~675 Hz
-  15900.0 ms  BUZZER  D8 ~775 Hz
-  16300.0 ms  BUZZER  D8 ~0 Hz
-  17800.8 ms  PIN     D7 = 1
-  17841.8 ms  SERIAL  Place Santa's cookie on the sensor.
-  18001.2 ms  PIN     D7 = 0
-  18500.9 ms  PIN     D7 = 1
+  14997.0 ms  NOTE    D8 off
+  15020.7 ms  NOTE    D8 786 Hz
+  15216.6 ms  NOTE    D8 off
+  15240.9 ms  NOTE    D8 786 Hz
+  15338.8 ms  NOTE    D8 off
+  15351.3 ms  NOTE    D8 880 Hz
+  15449.0 ms  NOTE    D8 off
+  15461.1 ms  NOTE    D8 786 Hz
+  15559.1 ms  NOTE    D8 off
+  15571.8 ms  NOTE    D8 744 Hz
+  15668.5 ms  NOTE    D8 off
+  15681.5 ms  NOTE    D8 661 Hz
+  15876.6 ms  NOTE    D8 off
+  15901.7 ms  NOTE    D8 661 Hz
+  16096.7 ms  NOTE    D8 off
+  16121.8 ms  NOTE    D8 661 Hz
+  16316.9 ms  NOTE    D8 off
+  16341.6 ms  NOTE    D8 880 Hz
+  16538.1 ms  NOTE    D8 off
+  16560.7 ms  NOTE    D8 880 Hz
+  16658.4 ms  NOTE    D8 off
+  16671.1 ms  NOTE    D8 988 Hz
+  16769.2 ms  NOTE    D8 off
+  16780.8 ms  NOTE    D8 880 Hz
+  16878.5 ms  NOTE    D8 off
+  16891.6 ms  NOTE    D8 786 Hz
+  16989.6 ms  NOTE    D8 off
+  17001.2 ms  NOTE    D8 744 Hz
+  17197.4 ms  NOTE    D8 off
+  17221.8 ms  NOTE    D8 590 Hz
+  17416.8 ms  NOTE    D8 off
+  17441.8 ms  NOTE    D8 590 Hz
+  17636.9 ms  NOTE    D8 off
+  17661.3 ms  NOTE    D8 988 Hz
+  17858.6 ms  NOTE    D8 off
+  17880.5 ms  NOTE    D8 988 Hz
+  17978.7 ms  NOTE    D8 off
+  17991.1 ms  NOTE    D8 1050 Hz
+  18089.1 ms  NOTE    D8 off
+  18100.6 ms  NOTE    D8 988 Hz
+  18198.7 ms  NOTE    D8 off
+  18211.4 ms  NOTE    D8 880 Hz
+  18309.1 ms  NOTE    D8 off
+  18321.1 ms  NOTE    D8 786 Hz
+  18517.0 ms  NOTE    D8 off
+  18541.4 ms  NOTE    D8 661 Hz
+  18736.5 ms  NOTE    D8 off
+  18761.8 ms  NOTE    D8 590 Hz
+  18858.4 ms  NOTE    D8 off
+  18871.4 ms  NOTE    D8 590 Hz
+  18968.1 ms  NOTE    D8 off
+  18981.8 ms  NOTE    D8 661 Hz
   19000.0 ms  INPUT   A0 <- 800 mV
-  19000.6 ms  PIN     D7 = 0
-  19299.6 ms  PIN     D7 = 1
-  19331.6 ms  SERIAL  ARMED. Cookie is protected.
+  19176.8 ms  NOTE    D8 off
+  19201.6 ms  NOTE    D8 880 Hz
+  19398.1 ms  NOTE    D8 off
+  19422.0 ms  NOTE    D8 744 Hz
+  19618.2 ms  NOTE    D8 off
+  19642.0 ms  NOTE    D8 786 Hz
+  20233.5 ms  NOTE    D8 off
+  20301.2 ms  PIN     D7 = 1
+  20302.4 ms  NOTE    D8 1051 Hz
+  20333.4 ms  SERIAL  ARMED. Cookie is protected.
+  20347.0 ms  NOTE    D8 1323 Hz
+  20392.0 ms  NOTE    D8 1572 Hz
+  20431.4 ms  NOTE    D8 off
+  20481.3 ms  NOTE    D8 1050 Hz
+  20526.3 ms  NOTE    D8 1323 Hz
+  20571.2 ms  NOTE    D8 1572 Hz
+  20651.3 ms  NOTE    D8 off

@@ -2,10 +2,20 @@
 
 A small Christmas tree (card cone, 3D print, or a mini tree with ornaments) sits on a stepper motor in the middle of a
 ring of 4 coloured LEDs. Press the big button and the show starts: the tree turns, the lights chase around the base in
-step with it, and **Jingle Bells** plays. Visitors work the **"magic crank"** (a potentiometer knob):
+step with it, and a **Christmas playlist** plays. Visitors work the **"magic crank"** (a potentiometer knob):
 centre = pause, right = clockwise, left = anticlockwise, and the further you turn, the faster it goes. **The music tempo
 follows the speed**, so cranking it hard gives chipmunk-speed Jingle Bells, which is very memorable. When idle, the
 LEDs run a slow "attract mode" chase to draw people over.
+
+## Christmas music
+A playlist of traditional carols plays during the show, moving on to the next one after each song:
+1. **Jingle Bells** (full chorus)
+2. **We Wish You a Merry Christmas**
+3. **Deck the Halls**
+4. **O Christmas Tree**
+
+The tempo follows the crank: a quarter note lasts 300 ms when slow and 140 ms at full speed. The music pauses when the
+tree pauses. Each new show carries on with the next song, so repeat visitors hear something different.
 
 Sketch: [`04_jingle_spin_carousel.ino`](04_jingle_spin_carousel.ino) (no libraries; drives the stepper directly).
 
@@ -67,16 +77,17 @@ Sketch: [`04_jingle_spin_carousel.ino`](04_jingle_spin_carousel.ino) (no librari
   (which blocks). The step interval runs from 6 ms (slow) to 1.2 ms (≈12 rpm, a safe maximum for the 28BYJ-48).
 * The pot has a **dead zone** around the centre, so "pause" is easy to find.
 * The LED chase position comes from the motor step count. It moves in the same direction and at the same speed as the tree.
-* The music is a non-blocking note sequencer. Beat length goes from 600 ms (slow) to 220 ms (fast), linked to motor speed.
-  It pauses when the tree pauses.
+* The music is a non-blocking note sequencer (the `TunePlayer` class, with songs stored in flash memory). Its tempo is
+  linked to motor speed, and it pauses when the tree pauses.
 * The show auto-stops after 60 s, ready for the next visitor.
 
 ## Verification status
-* **Compiles:** yes (Uno target, 6,004 B flash / 531 B RAM).
+* **Compiles:** yes, with arduino-cli 1.6.0, board "Arduino Uno": 6,160 B flash / 385 B RAM, no sketch warnings.
 * **Simulated:** yes, in simavr, with the coil outputs measured ([`sim/scenario.txt`](sim/scenario.txt), [`sim/sim_log.txt`](sim/sim_log.txt)):
   attract chase while idle; button starts the show; half crank ≈ 3.9 ms per step (calculated 3.93 ms); full crank
   ≈ 1.28 ms per step; anticlockwise reverses the coil sequence and the LED chase (D7→D6→D5→D4); centre stops stepping
-  and releases the coils; music tempo nearly doubles at full speed; button stops the show.
+  and releases the coils; the show starts with Jingle Bells (checked note by note) and moves on to the next carol when
+  a song ends; button stops the show.
 * **Not simulated:** the physical motor's torque and its mechanical load. Simulators generally don't model the
   28BYJ-48 + ULN2003 mechanically. If Cirkit Designer can't simulate this motor, put 4 LEDs (with 220 Ω) on D8–D11 to
   stand in for the coils (the real ULN2003 board has those LEDs built in) and you'll see the step pattern.

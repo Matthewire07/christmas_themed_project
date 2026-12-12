@@ -3,10 +3,19 @@
 A visitor walks up and the machine "scans" them: red and green LEDs flash faster and faster,
 beeps rise in pitch, and a servo pointer sweeps across a printed dial. Then it gives its
 verdict. The pointer slams to **NAUGHTY** or **NICE**, the matching LED lights up, and a
-tune plays (Jingle Bells for nice, a sad "wah-wah-waaah" for naughty). It only re-arms once
+Christmas song plays (see below). It only re-arms once
 the visitor has stepped away, so one person can't keep re-triggering it by standing in front.
 
 Sketch: [`01_naughty_or_nice_detector.ino`](01_naughty_or_nice_detector.ino) (needs only the built-in `Servo` library).
+
+## Christmas music
+| Moment | Song |
+|---|---|
+| Scanning | Rising "scanner" blips, 600 Hz → 2 kHz |
+| **NICE** | **Jingle Bells**: "Jingle bells, jingle bells, jingle all the way… oh what fun it is to ride in a one-horse open sleigh!" (~8 s) |
+| **NAUGHTY** | **God Rest Ye Merry Gentlemen** (minor key, ominous), then a sad-trombone "wah-wah-wah-waaah" (~9 s) |
+
+The verdict stays on screen until its song finishes. All the songs are traditional carols in the public domain.
 
 ## Component inventory
 | Qty | Part | Notes |
@@ -67,12 +76,13 @@ Sketch: [`01_naughty_or_nice_detector.ino`](01_naughty_or_nice_detector.ino) (ne
 * Nothing uses `delay()`. The only blocking call is `pulseIn()`, which has a 25 ms timeout.
 
 ## Verification status
-* **Compiles:** yes. avr-gcc 7.3 + official ArduinoCore-avr + Servo library, Uno target: 7,298 B flash (22 %), 362 B RAM.
+* **Compiles:** yes, with **arduino-cli 1.6.0** (the engine behind Arduino IDE 2), board "Arduino Uno", including the
+  IDE's automatic prototype step: 7,118 B flash (22 %), 286 B RAM, no warnings in the sketch.
   This was not compiled inside Cirkit Designer, because Cirkit was unreachable from this session.
 * **Simulated:** yes, in **simavr** (an ATmega328P emulator) running the compiled firmware, with an emulated HC-SR04.
   Scenario and full log: [`sim/scenario.txt`](sim/scenario.txt), [`sim/sim_log.txt`](sim/sim_log.txt).
   Verified: blip ignored; real visitor triggers scan; servo sweep; rising beeps; NAUGHTY (servo ≈24°) and NICE verdicts;
-  no re-trigger while the visitor stays close; re-arm after stepping back.
+  both songs checked **note by note** against the score; no re-trigger while the visitor stays close; re-arm after stepping back.
 * **Not simulated:** acoustic behaviour of the real HC-SR04 (soft clothing absorbs ultrasound) and servo current draw.
 
 ## Recreating it in Cirkit Designer

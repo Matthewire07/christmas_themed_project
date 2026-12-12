@@ -5,12 +5,13 @@
   stepper motor. Visitors press the big button to start the show:
      - the tree spins,
      - 4 coloured LEDs chase around the base in step with the rotation,
-     - Jingle Bells plays on the buzzer.
+     - a Christmas playlist plays on the buzzer: Jingle Bells, We Wish You a
+       Merry Christmas, Deck the Halls, O Christmas Tree (then repeats).
   The "magic crank" (potentiometer) controls the show live:
      - centre      = tree pauses (music pauses too)
      - turn right  = spin clockwise, faster the further you turn
      - turn left   = spin anticlockwise
-     - the music TEMPO follows the spin speed - crank it for chipmunk Jingle Bells!
+     - the music TEMPO follows the spin speed - crank it for chipmunk carols!
   Press the button again to stop. The show also auto-stops after 60 s.
 
   Board: Arduino Uno. Motor: 28BYJ-48 5 V stepper + ULN2003 driver board.
@@ -37,18 +38,107 @@ const uint8_t HALF_STEP[8][4] = {
   {1,0,0,0},{1,1,0,0},{0,1,0,0},{0,1,1,0},{0,0,1,0},{0,0,1,1},{0,0,0,1},{1,0,0,1}
 };
 
-// Jingle Bells chorus: {frequency Hz, beats*4} (4 = one beat). 0 Hz = rest.
-const int SONG[][2] = {
-  {659,2},{659,2},{659,4},{659,2},{659,2},{659,4},
-  {659,2},{784,2},{523,3},{587,1},{659,8},
-  {698,2},{698,2},{698,3},{698,1},{698,2},{659,2},{659,2},{659,1},{659,1},
-  {659,2},{587,2},{587,2},{659,2},{587,4},{784,4},
-  {659,2},{659,2},{659,4},{659,2},{659,2},{659,4},
-  {659,2},{784,2},{523,3},{587,1},{659,8},
-  {698,2},{698,2},{698,3},{698,1},{698,2},{659,2},{659,2},{659,1},{659,1},
-  {784,2},{784,2},{698,2},{587,2},{523,8},{0,4}
+// ================= Christmas music player (non-blocking) =================
+// Note frequencies in Hz (only the ones these songs use).
+#define NOTE_E4  330
+#define NOTE_F4  349
+#define NOTE_FS4 370
+#define NOTE_G4  392
+#define NOTE_B4  494
+#define NOTE_C5  523
+#define NOTE_D5  587
+#define NOTE_E5  659
+#define NOTE_F5  698
+#define NOTE_FS5 740
+#define NOTE_G5  784
+#define NOTE_A5  880
+#define NOTE_AS5 932
+#define NOTE_B5  988
+#define NOTE_C6  1047
+#define NOTE_E6  1319
+#define NOTE_G6  1568
+#define REST     0
+
+// One note = frequency + length in 16th-note units (4 = quarter note, 8 = half note).
+struct Note { uint16_t freq; uint8_t len; };
+
+// Plays a melody stored in flash (PROGMEM) without blocking loop().
+// Call update() every loop. Each note sounds for 90 % of its length so
+// repeated notes (like "jin-gle bells") are heard separately.
+class TunePlayer {
+ public:
+  explicit TunePlayer(uint8_t pin) : pin_(pin) {}
+  void play(const Note *song, uint8_t count, uint16_t sixteenthMs) {
+    song_ = song; count_ = count; unitMs_ = sixteenthMs; idx_ = 0; paused_ = false; startNote();
+  }
+  void stop()               { song_ = nullptr; noTone(pin_); }
+  bool playing() const      { return song_ != nullptr; }
+  void setTempo(uint16_t sixteenthMs) { unitMs_ = sixteenthMs; }
+  void pause()  { if (song_ && !paused_) { paused_ = true; noTone(pin_); } }
+  void resume() { if (song_ && paused_)  { paused_ = false; startNote(); } }
+  void update() {
+    if (!song_ || paused_) return;
+    if (millis() - noteStart_ >= noteMs_) {
+      if (++idx_ >= count_) { stop(); return; }
+      startNote();
+    }
+  }
+ private:
+  void startNote() {
+    Note n; memcpy_P(&n, &song_[idx_], sizeof n);
+    noteMs_ = (unsigned long)n.len * unitMs_;
+    noteStart_ = millis();
+    if (n.freq) tone(pin_, n.freq, noteMs_ * 9 / 10); else noTone(pin_);
+  }
+  uint8_t pin_; const Note *song_ = nullptr; uint8_t count_ = 0, idx_ = 0;
+  uint16_t unitMs_ = 60; unsigned long noteStart_ = 0, noteMs_ = 0; bool paused_ = false;
 };
-const uint8_t SONG_LEN = sizeof(SONG) / sizeof(SONG[0]);
+#define SONG_LEN(s) (sizeof(s) / sizeof((s)[0]))
+
+// ---------------- Christmas playlist ----------------
+// Jingle Bells - full chorus (J. Pierpont, 1857, public domain)
+const Note JINGLE_BELLS[] PROGMEM = {
+  {NOTE_E5,4},{NOTE_E5,4},{NOTE_E5,8},  {NOTE_E5,4},{NOTE_E5,4},{NOTE_E5,8},
+  {NOTE_E5,4},{NOTE_G5,4},{NOTE_C5,6},{NOTE_D5,2},  {NOTE_E5,16},
+  {NOTE_F5,4},{NOTE_F5,4},{NOTE_F5,6},{NOTE_F5,2},  {NOTE_F5,4},{NOTE_E5,4},{NOTE_E5,4},{NOTE_E5,2},{NOTE_E5,2},
+  {NOTE_E5,4},{NOTE_D5,4},{NOTE_D5,4},{NOTE_E5,4},  {NOTE_D5,8},{NOTE_G5,8},
+  {NOTE_E5,4},{NOTE_E5,4},{NOTE_E5,8},  {NOTE_E5,4},{NOTE_E5,4},{NOTE_E5,8},
+  {NOTE_E5,4},{NOTE_G5,4},{NOTE_C5,6},{NOTE_D5,2},  {NOTE_E5,16},
+  {NOTE_F5,4},{NOTE_F5,4},{NOTE_F5,6},{NOTE_F5,2},  {NOTE_F5,4},{NOTE_E5,4},{NOTE_E5,4},{NOTE_E5,2},{NOTE_E5,2},
+  {NOTE_G5,4},{NOTE_G5,4},{NOTE_F5,4},{NOTE_D5,4},  {NOTE_C5,16}
+};
+// We Wish You a Merry Christmas (traditional English carol)
+const Note WE_WISH[] PROGMEM = {
+  {NOTE_D5,4},
+  {NOTE_G5,4},{NOTE_G5,2},{NOTE_A5,2},{NOTE_G5,2},{NOTE_FS5,2},  {NOTE_E5,4},{NOTE_E5,4},{NOTE_E5,4},
+  {NOTE_A5,4},{NOTE_A5,2},{NOTE_B5,2},{NOTE_A5,2},{NOTE_G5,2},   {NOTE_FS5,4},{NOTE_D5,4},{NOTE_D5,4},
+  {NOTE_B5,4},{NOTE_B5,2},{NOTE_C6,2},{NOTE_B5,2},{NOTE_A5,2},   {NOTE_G5,4},{NOTE_E5,4},{NOTE_D5,2},{NOTE_D5,2},
+  {NOTE_E5,4},{NOTE_A5,4},{NOTE_FS5,4},  {NOTE_G5,12}
+};
+// Deck the Halls - two lines (traditional Welsh carol)
+const Note DECK_HALLS[] PROGMEM = {
+  {NOTE_G5,6},{NOTE_F5,2},{NOTE_E5,4},{NOTE_D5,4},  {NOTE_C5,4},{NOTE_D5,4},{NOTE_E5,4},{NOTE_C5,4},
+  {NOTE_D5,2},{NOTE_E5,2},{NOTE_F5,2},{NOTE_D5,2},{NOTE_E5,6},{NOTE_D5,2},  {NOTE_C5,4},{NOTE_B4,4},{NOTE_C5,8},
+  {NOTE_G5,6},{NOTE_F5,2},{NOTE_E5,4},{NOTE_D5,4},  {NOTE_C5,4},{NOTE_D5,4},{NOTE_E5,4},{NOTE_C5,4},
+  {NOTE_D5,2},{NOTE_E5,2},{NOTE_F5,2},{NOTE_D5,2},{NOTE_E5,6},{NOTE_D5,2},  {NOTE_C5,4},{NOTE_B4,4},{NOTE_C5,8}
+};
+// O Christmas Tree (O Tannenbaum, traditional German)
+const Note O_CHRISTMAS_TREE[] PROGMEM = {
+  {NOTE_D5,4},
+  {NOTE_G5,3},{NOTE_G5,1},{NOTE_G5,6},{NOTE_A5,2},  {NOTE_B5,3},{NOTE_B5,1},{NOTE_B5,6},{NOTE_B5,2},
+  {NOTE_A5,2},{NOTE_B5,2},{NOTE_C6,4},{NOTE_FS5,4},  {NOTE_A5,4},{NOTE_G5,4},{NOTE_D5,4},
+  {NOTE_G5,3},{NOTE_G5,1},{NOTE_G5,6},{NOTE_A5,2},  {NOTE_B5,3},{NOTE_B5,1},{NOTE_B5,6},{NOTE_B5,2},
+  {NOTE_A5,2},{NOTE_B5,2},{NOTE_C6,4},{NOTE_FS5,4},  {NOTE_A5,4},{NOTE_G5,8}
+};
+
+struct Track { const Note *notes; uint8_t count; const char *name; };
+const Track PLAYLIST[] = {
+  {JINGLE_BELLS,     SONG_LEN(JINGLE_BELLS),     "Jingle Bells"},
+  {WE_WISH,          SONG_LEN(WE_WISH),          "We Wish You a Merry Christmas"},
+  {DECK_HALLS,       SONG_LEN(DECK_HALLS),       "Deck the Halls"},
+  {O_CHRISTMAS_TREE, SONG_LEN(O_CHRISTMAS_TREE), "O Christmas Tree"},
+};
+const uint8_t PLAYLIST_LEN = sizeof(PLAYLIST) / sizeof(PLAYLIST[0]);
 
 // ---------------- State ----------------
 bool showOn = false;
@@ -59,7 +149,8 @@ unsigned long lastStepUs = 0;
 int direction = 0;              // -1, 0, +1
 unsigned long stepIntervalUs = SLOWEST_STEP_US;
 
-uint8_t noteIdx = 0; unsigned long noteStart = 0; unsigned long noteLenMs = 0; bool notePlaying = false;
+TunePlayer music(PIN_BUZZER);
+uint8_t track = 0;              // current song in PLAYLIST
 
 bool btnStable = false, btnLastRaw = false; unsigned long btnChanged = 0;
 
@@ -93,35 +184,36 @@ void readCrank() {
   stepIntervalUs = map(amount, 0, 511 - DEAD_ZONE, SLOWEST_STEP_US, FASTEST_STEP_US);
 }
 
-// Music tempo scales with motor speed: 1 beat = 600 ms at slowest, 220 ms at fastest.
-unsigned long beatMs() {
-  return map(stepIntervalUs, SLOWEST_STEP_US, FASTEST_STEP_US, 600, 220);
+// Music tempo scales with motor speed: a quarter note lasts 300 ms at the slowest
+// crank setting and 140 ms at full speed (returned here per 16th note: 75 -> 35 ms).
+uint16_t sixteenthMs() {
+  return map(stepIntervalUs, SLOWEST_STEP_US, FASTEST_STEP_US, 75, 35);
+}
+
+void playTrack(uint8_t t) {
+  track = t % PLAYLIST_LEN;
+  music.play(PLAYLIST[track].notes, PLAYLIST[track].count, sixteenthMs());
+  Serial.print(F("Now playing: ")); Serial.println(PLAYLIST[track].name);
 }
 
 void startShow() {
-  showOn = true; showStart = millis(); noteIdx = 0; notePlaying = false;
-  tone(PIN_BUZZER, 1047, 100);
+  showOn = true; showStart = millis();
+  playTrack(track);                          // continues the playlist where the last show stopped
+  music.pause();                             // waits until the crank is turned
   Serial.println(F("Show ON - turn the magic crank!"));
 }
 void stopShow() {
-  showOn = false; noTone(PIN_BUZZER); releaseCoils(); setChaseLed(-1);
+  showOn = false; music.stop(); releaseCoils(); setChaseLed(-1);
+  track = (track + 1) % PLAYLIST_LEN;        // next show starts with the next carol
   Serial.println(F("Show OFF. Press the button for more Christmas magic."));
 }
 
 void updateMusic() {
-  if (direction == 0) {                      // paused crank -> music pauses on current note
-    if (notePlaying) { noTone(PIN_BUZZER); notePlaying = false; }
-    return;
-  }
-  unsigned long now = millis();
-  if (!notePlaying || now - noteStart >= noteLenMs) {
-    if (notePlaying) noteIdx = (noteIdx + 1) % SONG_LEN;
-    noteStart = now;
-    noteLenMs = beatMs() * SONG[noteIdx][1] / 4;
-    // Play 90 % of the note length so repeated notes are distinct.
-    if (SONG[noteIdx][0]) tone(PIN_BUZZER, SONG[noteIdx][0], noteLenMs * 9 / 10);
-    notePlaying = true;
-  }
+  if (direction == 0) { music.pause(); return; }   // crank centred -> music pauses mid-note
+  music.setTempo(sixteenthMs());                   // tempo follows the spin speed
+  music.resume();
+  music.update();
+  if (!music.playing()) playTrack(track + 1);      // song finished -> next carol
 }
 
 void setup() {
@@ -129,7 +221,8 @@ void setup() {
   pinMode(PIN_BUTTON, INPUT_PULLUP);
   pinMode(PIN_BUZZER, OUTPUT);
   for (uint8_t i = 0; i < 4; i++) { pinMode(LED_PINS[i], OUTPUT); pinMode(COIL_PINS[i], OUTPUT); }
-  stopShow();
+  releaseCoils();
+  Serial.println(F("Jingle Spin ready. Press the button for some Christmas magic!"));
 }
 
 void loop() {

@@ -6,6 +6,15 @@ LED lights up, and the player must hit the **matching** button as fast as possib
 LEDs: 5 green flashes means under 250 ms, down to 1 flash for slower than 600 ms. Pressing early is a **false start**
 (low buzz). The wrong colour, or no press within 2 s, is a **fail**. Then it resets for the next player.
 
+## Christmas music
+| Moment | Sound |
+|---|---|
+| START pressed | "Get ready" beep |
+| Good reaction | **Deck the Halls**: "fa-la-la-la-la, la-la-la-la" |
+| **New best time** | **Jingle Bells**: "jingle bells, jingle bells, jingle all the way!" |
+| Wrong colour / too slow | Sad "wah-wah-wah-waaah" |
+| False start | Harsh 150 Hz penalty buzz |
+
 Sketch: [`02_christmas_reflex_challenge.ino`](02_christmas_reflex_challenge.ino) (no libraries).
 
 ## Component inventory
@@ -57,12 +66,16 @@ Total about 60 mA at most, so USB power is fine. No external supply is needed.
 * The random sequence is re-seeded from `micros()` when START is pressed (human timing), so wait times and colours
   can't be predicted.
 * Everything is a `millis()` state machine. There is no `delay()`.
+* The `State` type is defined at the very top of the sketch. The Arduino IDE inserts auto-generated function prototypes
+  above the first function, and with `State` defined lower down, the real Arduino build failed with "'State' was not
+  declared". That bug was found by compiling with arduino-cli and is now fixed.
 
 ## Verification status
-* **Compiles:** yes (Uno target, 6,012 B flash / 299 B RAM).
-* **Simulated:** yes, in simavr ([`sim/scenario.txt`](sim/scenario.txt), [`sim/sim_log.txt`](sim/sim_log.txt)). Four rounds:
-  correct press 289 ms after the red LED → "Reaction time: 289 ms" + new best; press during the wait → FALSE START;
-  red lit + green pressed → "Wrong colour"; no press → "Too slow" after 2 s. It returned to "Press START" after each round.
+* **Compiles:** yes, with arduino-cli 1.6.0, board "Arduino Uno": 6,512 B flash / 274 B RAM, no sketch warnings.
+* **Simulated:** yes, in simavr ([`sim/scenario.txt`](sim/scenario.txt), [`sim/sim_log.txt`](sim/sim_log.txt)). Five rounds:
+  correct press 289 ms after the green LED → "Reaction time: 289 ms" + new best + Jingle Bells; press during the wait →
+  FALSE START + buzz; red lit + green pressed → "Wrong colour" + sad wah; no press → "Too slow" after 2 s; a 450 ms
+  press → not a best, plays fa-la-la. Every tune was checked note by note. It returned to "Press START" after each round.
 
 ## Recreating it in Cirkit Designer
 Add an Uno, 3 push buttons, 3 LEDs, 3 × 220 Ω, 1 × 100 Ω and a buzzer. Wire them per the table, paste the code,

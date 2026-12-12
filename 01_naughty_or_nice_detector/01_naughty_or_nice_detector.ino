@@ -4,7 +4,8 @@
   A visitor walks up -> HC-SR04 detects them -> dramatic "scan" (flashing LEDs,
   sweeping servo pointer, rising beeps) -> random verdict: NAUGHTY or NICE.
   The servo pointer points at a printed NAUGHTY/NICE dial, the matching LED lights,
-  and a matching tune plays. The machine re-arms only after the visitor
+  and a Christmas song plays: JINGLE BELLS for nice, a gloomy minor-key
+  GOD REST YE MERRY GENTLEMEN + sad trombone for naughty. The machine re-arms only after the visitor
   walks away, so one person can't keep triggering it by standing there.
 
   Board: Arduino Uno. Libraries: Servo (ships with the Arduino IDE). No external libraries.
@@ -35,13 +36,77 @@ const uint8_t SERVO_CENTER = 90;
 const uint8_t SERVO_NAUGHTY = 25;    // pointer angle for NAUGHTY side of the dial
 const uint8_t SERVO_NICE    = 155;   // pointer angle for NICE side of the dial
 
-// ---------------- Melodies (frequency Hz, duration ms; 0 Hz = rest) ----------------
-const int NICE_TUNE[][2] = {          // "Jingle bells, jingle bells, jingle all the way"
-  {659,150},{659,150},{659,300},{0,50},{659,150},{659,150},{659,300},{0,50},
-  {659,150},{784,150},{523,200},{587,100},{659,500}
+// ================= Christmas music player (non-blocking) =================
+// Note frequencies in Hz (only the ones these songs use).
+#define NOTE_E4  330
+#define NOTE_F4  349
+#define NOTE_FS4 370
+#define NOTE_G4  392
+#define NOTE_B4  494
+#define NOTE_C5  523
+#define NOTE_D5  587
+#define NOTE_E5  659
+#define NOTE_F5  698
+#define NOTE_FS5 740
+#define NOTE_G5  784
+#define NOTE_A5  880
+#define NOTE_AS5 932
+#define NOTE_B5  988
+#define NOTE_C6  1047
+#define NOTE_E6  1319
+#define NOTE_G6  1568
+#define REST     0
+
+// One note = frequency + length in 16th-note units (4 = quarter note, 8 = half note).
+struct Note { uint16_t freq; uint8_t len; };
+
+// Plays a melody stored in flash (PROGMEM) without blocking loop().
+// Call update() every loop. Each note sounds for 90 % of its length so
+// repeated notes (like "jin-gle bells") are heard separately.
+class TunePlayer {
+ public:
+  explicit TunePlayer(uint8_t pin) : pin_(pin) {}
+  void play(const Note *song, uint8_t count, uint16_t sixteenthMs) {
+    song_ = song; count_ = count; unitMs_ = sixteenthMs; idx_ = 0; paused_ = false; startNote();
+  }
+  void stop()               { song_ = nullptr; noTone(pin_); }
+  bool playing() const      { return song_ != nullptr; }
+  void setTempo(uint16_t sixteenthMs) { unitMs_ = sixteenthMs; }
+  void pause()  { if (song_ && !paused_) { paused_ = true; noTone(pin_); } }
+  void resume() { if (song_ && paused_)  { paused_ = false; startNote(); } }
+  void update() {
+    if (!song_ || paused_) return;
+    if (millis() - noteStart_ >= noteMs_) {
+      if (++idx_ >= count_) { stop(); return; }
+      startNote();
+    }
+  }
+ private:
+  void startNote() {
+    Note n; memcpy_P(&n, &song_[idx_], sizeof n);
+    noteMs_ = (unsigned long)n.len * unitMs_;
+    noteStart_ = millis();
+    if (n.freq) tone(pin_, n.freq, noteMs_ * 9 / 10); else noTone(pin_);
+  }
+  uint8_t pin_; const Note *song_ = nullptr; uint8_t count_ = 0, idx_ = 0;
+  uint16_t unitMs_ = 60; unsigned long noteStart_ = 0, noteMs_ = 0; bool paused_ = false;
 };
-const int NAUGHTY_TUNE[][2] = {       // sad descending "wah wah wah waaah"
-  {392,350},{0,60},{370,350},{0,60},{349,350},{0,60},{330,900}
+#define SONG_LEN(s) (sizeof(s) / sizeof((s)[0]))
+
+// ---------------- Songs ----------------
+// Jingle Bells (J. Pierpont, 1857, public domain):
+// "Jingle bells, jingle bells, jingle all the way - oh what fun it is to ride in a one-horse open sleigh!"
+const Note JINGLE_NICE[] PROGMEM = {
+  {NOTE_E5,4},{NOTE_E5,4},{NOTE_E5,8},  {NOTE_E5,4},{NOTE_E5,4},{NOTE_E5,8},
+  {NOTE_E5,4},{NOTE_G5,4},{NOTE_C5,6},{NOTE_D5,2},  {NOTE_E5,16},
+  {NOTE_F5,4},{NOTE_F5,4},{NOTE_F5,6},{NOTE_F5,2},  {NOTE_F5,4},{NOTE_E5,4},{NOTE_E5,4},{NOTE_E5,2},{NOTE_E5,2},
+  {NOTE_G5,4},{NOTE_G5,4},{NOTE_F5,4},{NOTE_D5,4},  {NOTE_C5,16}
+};
+// God Rest Ye Merry Gentlemen opening (minor key, very "naughty") + sad trombone
+const Note NAUGHTY_SONG[] PROGMEM = {
+  {NOTE_E5,4},{NOTE_E5,4},{NOTE_B5,4},{NOTE_B5,4},  {NOTE_A5,4},{NOTE_G5,4},{NOTE_FS5,4},{NOTE_E5,4},
+  {NOTE_D5,4},{NOTE_E5,4},{NOTE_FS5,4},{NOTE_G5,4},  {NOTE_A5,4},{NOTE_B5,12},
+  {REST,4},{NOTE_G4,5},{REST,1},{NOTE_FS4,5},{REST,1},{NOTE_F4,5},{REST,1},{NOTE_E4,16}
 };
 
 // ---------------- State ----------------
@@ -54,10 +119,7 @@ uint8_t closeHits = 0;
 bool verdictNice = false;
 bool flashToggle = false;
 
-// Non-blocking melody player
-const int (*tune)[2] = nullptr;
-uint8_t tuneLen = 0, tuneIdx = 0;
-unsigned long noteStart = 0;
+TunePlayer music(PIN_BUZZER);
 
 // ---------------- Helpers ----------------
 // Returns distance in cm, or 999 if nothing in range / no echo.
@@ -75,26 +137,11 @@ void setLeds(bool red, bool green) {
   digitalWrite(PIN_LED_G, green ? HIGH : LOW);
 }
 
-void startTune(const int (*t)[2], uint8_t len) {
-  tune = t; tuneLen = len; tuneIdx = 0; noteStart = millis();
-  if (tune[0][0]) tone(PIN_BUZZER, tune[0][0]); else noTone(PIN_BUZZER);
-}
-
-void updateTune() {
-  if (!tune) return;
-  if (millis() - noteStart >= (unsigned long)tune[tuneIdx][1]) {
-    tuneIdx++;
-    if (tuneIdx >= tuneLen) { noTone(PIN_BUZZER); tune = nullptr; return; }
-    noteStart = millis();
-    if (tune[tuneIdx][0]) tone(PIN_BUZZER, tune[tuneIdx][0]); else noTone(PIN_BUZZER);
-  }
-}
-
 void enterState(State s) {
   state = s; stateStart = millis();
   switch (s) {
     case IDLE:
-      setLeds(false, false); noTone(PIN_BUZZER); tune = nullptr;
+      setLeds(false, false); music.stop();
       pointer.write(SERVO_CENTER); closeHits = 0;
       Serial.println(F("Ready. Approach the detector..."));
       break;
@@ -108,16 +155,16 @@ void enterState(State s) {
       verdictNice = random(0, 2) == 1;
       if (verdictNice) {
         setLeds(false, true); pointer.write(SERVO_NICE);
-        startTune(NICE_TUNE, sizeof(NICE_TUNE) / sizeof(NICE_TUNE[0]));
+        music.play(JINGLE_NICE, SONG_LEN(JINGLE_NICE), 60);   // Jingle Bells!
         Serial.println(F("VERDICT: NICE! Ho ho ho!"));
       } else {
         setLeds(true, false); pointer.write(SERVO_NAUGHTY);
-        startTune(NAUGHTY_TUNE, sizeof(NAUGHTY_TUNE) / sizeof(NAUGHTY_TUNE[0]));
+        music.play(NAUGHTY_SONG, SONG_LEN(NAUGHTY_SONG), 85);   // gloomy God Rest Ye + sad trombone
         Serial.println(F("VERDICT: NAUGHTY! Coal for you!"));
       }
       break;
     case WAIT_CLEAR:
-      setLeds(false, false); noTone(PIN_BUZZER); tune = nullptr;
+      setLeds(false, false); music.stop();
       pointer.write(SERVO_CENTER); clearSince = 0;
       Serial.println(F("Next visitor please - step back to reset."));
       break;
@@ -139,7 +186,7 @@ void setup() {
 
 void loop() {
   unsigned long now = millis();
-  updateTune();
+  music.update();
 
   switch (state) {
     case IDLE:
@@ -171,7 +218,8 @@ void loop() {
     }
 
     case RESULT:
-      if (now - stateStart >= RESULT_MS) enterState(WAIT_CLEAR);
+      // Hold the verdict until the minimum time has passed AND the song has finished.
+      if (now - stateStart >= RESULT_MS && !music.playing()) enterState(WAIT_CLEAR);
       break;
 
     case WAIT_CLEAR:

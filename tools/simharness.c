@@ -1,6 +1,6 @@
 /*
   simharness - run an Arduino Uno firmware (ELF) in simavr with a scripted scenario.
-  Logs: Serial output, digital output changes, servo pulse widths, buzzer frequency,
+  Logs: Serial output, digital output changes, servo pulse widths, buzzer notes (exact pitch),
   stepper step counts.  Build: gcc -O2 simharness.c -o simharness -lsimavr -lelf
   Usage: simharness firmware.elf scenario.txt seconds
 
@@ -26,7 +26,8 @@ static avr_t *avr;
 
 enum { W_NONE, W_LOG, W_SERVO, W_FREQ, W_COUNT };
 typedef struct { char port; int bit; int mode; uint64_t riseAt; int lastPulse;
-                 uint64_t winStart; int toggles; int lastFreq; long count; int level; } watch_t;
+                 uint64_t winStart; int toggles; int lastFreq; long count; int level;
+                 uint64_t lastToggle; int silent; } watch_t;
 static watch_t W[24]; static int nW = 0;
 static int injecting = 0;
 
@@ -68,18 +69,22 @@ static void pin_cb(struct avr_irq_t *irq, uint32_t v, void *param) {
              if (abs(us - w->lastPulse) > 40) { printf("%9.1f ms  SERVO   %s pulse %d us (~%d deg)\n", MS(c), ard(w->port, w->bit), us, (us - 544) * 180 / (2400 - 544)); w->lastPulse = us; } }
       break;
     case W_COUNT: w->count++; break;
-    case W_FREQ: w->toggles++; break;
+    case W_FREQ: {   /* exact pitch from the half-period between toggles */
+      if (w->lastToggle && c - w->lastToggle < 16000 * 5) {
+        int f = (int)(8000000.0 / (double)(c - w->lastToggle) + 0.5);
+        if (w->silent || abs(f - w->lastFreq) * 100 > w->lastFreq * 3) {
+          printf("%9.1f ms  NOTE    %s %d Hz\n", MS(c), ard(w->port, w->bit), f); w->lastFreq = f; w->silent = 0; }
+      }
+      w->lastToggle = c; break; }
   }
 }
 
-/* sample buzzer frequency every 20 ms */
+/* every 2 ms: report when a buzzer has gone quiet (no toggle for 5 ms) */
 static avr_cycle_count_t freq_tick(avr_t *a, avr_cycle_count_t when, void *p) {
-  for (int i = 0; i < nW; i++) if (W[i].mode == W_FREQ) {
-    int f = W[i].toggles * 25;   /* toggles per 20 ms -> Hz (2 toggles per period) */
-    if (abs(f - W[i].lastFreq) > 60 || (f == 0) != (W[i].lastFreq == 0)) {
-      printf("%9.1f ms  BUZZER  %s ~%d Hz\n", MS(a->cycle), ard(W[i].port, W[i].bit), f); W[i].lastFreq = f; }
-    W[i].toggles = 0; }
-  return when + 16000 * 20;
+  for (int i = 0; i < nW; i++) if (W[i].mode == W_FREQ && !W[i].silent && W[i].lastToggle &&
+                                    a->cycle - W[i].lastToggle > 16000 * 5) {
+    printf("%9.1f ms  NOTE    %s off\n", MS(W[i].lastToggle), ard(W[i].port, W[i].bit)); W[i].silent = 1; W[i].lastFreq = 0; }
+  return when + 16000 * 2;
 }
 static avr_cycle_count_t count_tick(avr_t *a, avr_cycle_count_t when, void *p) {
   static long last[24];
@@ -99,7 +104,7 @@ static int parsePin(const char *s, char *port, int *bit) {
   return 1;
 }
 static watch_t *addWatch(const char *pin, int mode) {
-  watch_t *w = &W[nW++]; memset(w, 0, sizeof *w); parsePin(pin, &w->port, &w->bit); w->mode = mode;
+  watch_t *w = &W[nW++]; memset(w, 0, sizeof *w); w->silent = 1; parsePin(pin, &w->port, &w->bit); w->mode = mode;
   avr_irq_register_notify(avr_io_getirq(avr, AVR_IOCTL_IOPORT_GETIRQ(w->port), w->bit), pin_cb, w);
   return w;
 }
@@ -134,7 +139,7 @@ int main(int argc, char **argv) {
       else if (!strcmp(b, "dist")) { e->kind = 2; e->val = atoi(c); }
     }
   }
-  avr_cycle_timer_register(avr, 16000 * 20, freq_tick, NULL);
+  avr_cycle_timer_register(avr, 16000 * 2, freq_tick, NULL);
   avr_cycle_timer_register(avr, 16000 * 500, count_tick, NULL);
   uint64_t end = (uint64_t)(atof(argv[3]) * 16e6); int ei = 0;
   while (avr->cycle < end) {

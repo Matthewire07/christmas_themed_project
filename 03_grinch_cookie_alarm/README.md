@@ -4,12 +4,19 @@ Santa's cookie sits on a plate with a small hole in it, and a light sensor sits 
 sensor, the alarm is **ARMED** (green LED). Invite visitors to "try to steal Santa's cookie": the moment one is
 lifted, **red and blue police lights flash, a siren wails**, and the "Grinches caught" counter goes up. The twist: the
 *real* Santa knows the secret. Hold the hidden **SANTA button** (under the tablecloth) while taking the cookie, and it
-plays a cheerful jingle instead. Put the cookie back and it re-arms automatically.
+plays **We Wish You a Merry Christmas** instead. Put the cookie back and it re-arms automatically.
 
 It's funny, works with crowds (kids love setting it off, adults love finding the secret button), and it is cheap and
 nearly impossible to wire wrongly.
 
 Sketch: [`03_grinch_cookie_alarm.ino`](03_grinch_cookie_alarm.ino) (no libraries).
+
+## Christmas music
+| Moment | Sound |
+|---|---|
+| Alarm arms | Little sleigh-bell chime (C-E-G sparkle) |
+| **Cookie stolen** | Police siren sweeps alternating with the **Carol of the Bells** "ding-a-ling" (B♭-A-B♭-G) |
+| **Santa's secret button** | **We Wish You a Merry Christmas** |
 
 ## Component inventory
 | Qty | Part | Notes |
@@ -60,11 +67,12 @@ About 60 mA, so USB is fine. Blue LEDs need about 3 V, and 220 Ω still gives th
 * Non-blocking siren (600 → 1500 → 600 Hz sweep every 0.8 s) and non-blocking jingle.
 
 ## Verification status
-* **Compiles:** yes (Uno target, 5,912 B flash / 318 B RAM).
+* **Compiles:** yes, with arduino-cli 1.6.0, board "Arduino Uno": 6,180 B flash / 267 B RAM, no sketch warnings.
 * **Simulated:** yes, in simavr with analog voltages fed to A0 ([`sim/scenario.txt`](sim/scenario.txt), [`sim/sim_log.txt`](sim/sim_log.txt)):
   calibration (room = 716), arm on cover, theft → alarm + police lights + siren sweep + counter, cookie returned at 2 s
-  but the alarm held until 4 s then re-armed, 150 ms flicker ignored, Santa button + lift → jingle with no alarm,
-  cookie returned → re-armed.
+  but the alarm held until 4 s then re-armed, 150 ms flicker ignored, Santa button + lift → We Wish You a Merry
+  Christmas with no alarm, cookie returned during the song → re-armed straight after it. Every tune (chime, Carol
+  motif, We Wish You) was checked note by note.
 
 ## Recreating it in Cirkit Designer
 Add an Uno, photoresistor (LDR), 10 kΩ, push button, 3 LEDs, 3 × 220 Ω, 100 Ω and a buzzer. Wire them per the table.
