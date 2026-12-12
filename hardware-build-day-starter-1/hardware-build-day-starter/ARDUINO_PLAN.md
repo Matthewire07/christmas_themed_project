@@ -29,14 +29,16 @@ The project combines both teammates' ideas:
 
 | Moment | Laptop sends | Arduino does |
 | - | - | - |
-| Waiting for people | (nothing) | Christmas tree on the LED grid, arm at rest (90 degrees, upright), servo switched off |
-| Someone arrives, Santa is deciding | `SCAN` | RGB LED flashes red/green, a **scan bar sweeps across the grid**, the **arm swings gently between 60 and 120 degrees** ("Santa is thinking") |
-| Verdict: NICE | `LED green`, then `SERVO 155` (Claude picks 130 to 170) | Green LED, **smiley face** on the grid, arm points at the NICE card |
-| Verdict: NAUGHTY | `LED red`, then `SERVO 25` (Claude picks 10 to 50) | Red LED, **angry face** on the grid, arm points at the NAUGHTY card |
+| Waiting for people | (nothing) | Christmas tree on the LED grid, arm at rest (90 degrees, upright), servo switched off, **two-colour LED twinkles red and green** |
+| Someone arrives, Santa is deciding | `SCAN` | RGB LED flashes red/green **with the two-colour LED always showing the opposite colour**, a **scan bar sweeps across the grid**, the **arm swings gently between 60 and 120 degrees** ("Santa is thinking") |
+| Verdict: NICE | `LED green`, then `SERVO 155` (Claude picks 130 to 170) | Green on both LEDs, **smiley face** on the grid, arm points at the NICE card |
+| Verdict: NAUGHTY | `LED red`, then `SERVO 25` (Claude picks 10 to 50) | Red on both LEDs, **angry face** on the grid, arm points at the NAUGHTY card |
 | Claude's line | `SAY NICE! Lead the tune` | Face stays at least 1.2 s, then the line scrolls (blocks about 4 s), then the face comes back |
 | After the verdict | (nothing) | About 4 s after the face appeared, back to the tree |
-| Everyone has left | `LED off` | LED off, tree stays |
+| Everyone has left | `LED off` | LED off, tree stays, two-colour LED twinkles again |
+| The room cheers or sings up | (board sends `EVENT loud level=<n>`) | **Music note** on the grid for 2 s. The bridge treats it like a normal gadget event: Claude replies with a line ("LOUDER, ELVES!"), a yellow/blue/purple/white LED (never green or red, which mean a verdict) and the arm cheering at about 90. Fires once per cheer: the room must be quiet for 3 s before it can fire again, and a choir that sings loudly for a long time slowly becomes the new "normal" |
 | Button pressed (optional) | (board sends `EVENT button`) | The bridge treats it like a normal gadget event: Claude replies with a line, LED and arm move |
+| All the time | (nothing) | The **7-colour flash LED** on 5V changes colour by itself: Christmas atmosphere, no code |
 
 Not every verdict gets a `SAY`. Someone arriving during Claude's 8-second
 cooldown gets a quick random verdict (`LED` and `SERVO` only). The face alone
@@ -58,13 +60,17 @@ protocol". The board must keep accepting the starter commands (`SAY`, `SERVO`,
 
 ## Hardware (what's in our kit)
 
-UNO R4 WiFi, USB-C cable, a 45-in-1 sensor kit, breadboard, jumper wires,
+UNO R4 WiFi, USB-C cable, a 45-in-1 sensor kit (we use its RGB LED, two-colour
+LED, 7-colour flash LED and big sound sensor), breadboard, jumper wires,
 resistors, a 9g micro servo, a multimeter, hardboard and cardboard.
 
 - Servo signal to **D9**, power from 5V and GND.
 - RGB LED R/G/B to **D3/D5/D6**, each **through a 1k resistor** (R4 pins only
   give 8 mA).
 - Optional button to **D2**.
+- Two-colour (red/green) LED module: R to **D10**, G to **D11**, each through a 1k resistor.
+- 7-colour flash LED module: S to **5V** (no board pin), - to GND.
+- Big sound sensor: A0 to **A1**, + to 5V, G to GND.
 - No buzzer on the stage: the laptop does the singing. A buzzer, if used at all,
   must be a transistor-driven module (see the detector sketch).
 - Cardboard Santa arm on the servo, NICE card at about 155 degrees (right),
@@ -107,6 +113,12 @@ On Windows, type `py` instead of `python`. On a Mac, type `python3`.
 - **Done and checked in an emulator / browser:** stage sketch (compiles for the
   R4; scan, swing, faces, tree all behave correctly in a logic test), bridge
   choir mode (all 14 tests pass), webcam page in demo mode (no errors).
+- **Added: two-colour LED, 7-colour flash LED and big sound sensor.** Their
+  logic is checked in a PC test harness: opposite colours while scanning,
+  twinkling while waiting, one `EVENT loud` per cheer, ignoring short shouts
+  and a long loud choir. Not yet compiled for the R4: `python upload.py
+  sketches/choir_stage` compiles it before uploading.
 - **Not yet tested on the real board:** the LED grid pictures, the servo
-  angles against the cardboard cards, and a real webcam in the room.
+  angles against the cardboard cards, the sound sensor's sensitivity in the
+  room, and a real webcam in the room.
 - **Work on branch `claude/busy-allen-tdl1n5`.** It has both teammates' work.

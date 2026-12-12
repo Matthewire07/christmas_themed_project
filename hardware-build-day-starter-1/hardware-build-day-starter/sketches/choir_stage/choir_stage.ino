@@ -14,10 +14,20 @@
   The scan bar, swinging arm and verdict faces come from the team's
   Naughty or Nice Detector (sketches/naughty_or_nice).
 
+  The two-colour LED joins in: while Santa decides it flashes the opposite
+  colour to the RGB LED, then shows the verdict too, and while nobody is there
+  it twinkles red and green. The 7-colour flash LED needs no code: it sits on
+  5V and changes colour by itself.
+
+  The big sound sensor listens to the room. When it gets clearly louder than
+  usual for half a second (a cheer, everyone singing up), the board shows a
+  music note and sends "EVENT loud level=<n>" once; it has to quieten down for
+  3 seconds before it can fire again.
+
   Same commands as the starter sketch (SAY, SERVO, LED, BEEP) plus SCAN, and
   the button still sends "EVENT button".
 
-  Wiring: the same as the starter sketch, see WIRING.md.
+  Wiring: see WIRING.md.
     Button module    S -> D2, + -> 5V, - -> GND
     Micro servo      orange -> D9, red -> 5V, brown -> GND
                      Keep the arm light (cardboard): a stalled servo resets the board.
@@ -25,6 +35,9 @@
     RGB LED module   R -> D3, G -> D5, B -> D6, - -> GND
                      Each colour needs a 1k resistor in series unless the
                      module already has resistors on it: R4 pins only give 8 mA.
+    Two-colour LED   R -> D10, G -> D11, each through a 1k resistor, - -> GND
+    7-colour LED     S -> 5V, - -> GND (no board pin: it runs by itself)
+    Big sound sensor A0 -> A1, + -> 5V, G -> GND (D0 not used)
 
   Upload with: python upload.py sketches/choir_stage
 */
@@ -40,6 +53,20 @@ const int RED_PIN    = 3;
 const int GREEN_PIN  = 5;
 const int BLUE_PIN   = 6;
 const int BUZZER_PIN = 8;
+const int DUO_RED_PIN   = 10;   // two-colour LED
+const int DUO_GREEN_PIN = 11;
+const int SOUND_PIN     = A1;   // big sound sensor, analogue output
+
+// Set to false if the sound sensor isn't plugged in yet: an empty pin reads noise.
+const bool SOUND_SENSOR_CONNECTED = true;
+// How much louder than the room's normal level counts as "loud". If it fires
+// too easily, turn the sensor's little screw or raise this; too hard, lower it.
+const int LOUD_MARGIN = 60;
+const unsigned long SOUND_WINDOW_MS = 50;    // measure the loudness over 50 ms at a time
+const unsigned long LOUD_HOLD_MS = 500;      // loud for this long before it counts
+const unsigned long QUIET_REARM_MS = 3000;   // then quiet for this long before it can fire again
+const unsigned long NOTE_SHOW_MS = 2000;     // how long the music note stays on the grid
+const unsigned long DUO_TWINKLE_MS = 600;    // two-colour LED twinkle speed while waiting
 
 // Turn on only for a buzzer module with a transistor driver.
 const bool BUZZER_CONNECTED = false;
@@ -97,14 +124,43 @@ uint8_t FACE_NAUGHTY[8][12] = {
   {0,0,0,1,0,0,0,0,1,0,0,0},
   {0,0,1,0,0,0,0,0,0,1,0,0}
 };
+uint8_t NOTE[8][12] = {             // two music notes, for "the room is singing up"
+  {0,0,0,0,0,1,1,1,1,1,0,0},
+  {0,0,0,0,0,1,0,0,0,1,0,0},
+  {0,0,0,0,0,1,0,0,0,1,0,0},
+  {0,0,0,0,0,1,0,0,0,1,0,0},
+  {0,0,0,1,1,1,0,1,1,1,0,0},
+  {0,0,1,1,1,1,1,1,1,1,0,0},
+  {0,0,1,1,1,0,1,1,1,0,0,0},
+  {0,0,0,0,0,0,0,0,0,0,0,0}
+};
 uint8_t scanFrame[8][12];
 int faceShown = 0;                 // 0 = none, 1 = NICE face, -1 = NAUGHTY face
 unsigned long faceShownMs = 0;
+bool noteShown = false;
+unsigned long noteShownMs = 0;
+
+bool rgbOff = true;                // nothing on the RGB LED: we're waiting for people
+unsigned long lastDuoMs = 0;
+int duoStep = 0;
+
+int soundMin = 1023, soundMax = 0;
+unsigned long soundWindowMs = 0;
+float soundBaseline = -1;          // the room's normal loudness, learnt as we go
+unsigned long loudSinceMs = 0, lastLoudMs = 0, lastNoisyMs = 0;
+bool soundArmed = true;
+
+void sendEvent(const char *name);   // defined further down
 
 void setRGB(bool r, bool g, bool b) {
   digitalWrite(RED_PIN,   r ? HIGH : LOW);
   digitalWrite(GREEN_PIN, g ? HIGH : LOW);
   digitalWrite(BLUE_PIN,  b ? HIGH : LOW);
+}
+
+void setDuo(bool r, bool g) {
+  digitalWrite(DUO_RED_PIN,   r ? HIGH : LOW);
+  digitalWrite(DUO_GREEN_PIN, g ? HIGH : LOW);
 }
 
 void setColour(const char *name) {
@@ -116,6 +172,10 @@ void setColour(const char *name) {
   else if (!strcmp(name, "purple")) { r = true; b = true; }
   else if (!strcmp(name, "white"))  { r = true; g = true; b = true; }
   setRGB(r, g, b);
+  rgbOff = !r && !g && !b;
+  // The two-colour LED can only do red, green, or both (a sort of yellow).
+  bool both = !strcmp(name, "yellow") || !strcmp(name, "white");
+  setDuo(r || both, g || both);
 }
 
 // A little Christmas tree on the 12x8 grid, shown between people.
@@ -200,7 +260,10 @@ void startScan() {
   scanStartMs = lastFlashMs = lastScanFrameMs = lastSwingMs = millis();
   flashRed = true;
   faceShown = 0;
+  noteShown = false;
+  rgbOff = false;
   setRGB(true, false, false);
+  setDuo(false, true);
   drawScanBar(0);
   moveServo(SWING_LEFT);         // gently into the swing range, then swing to and fro
   swingDir = 2;
@@ -213,6 +276,8 @@ void updateScan() {
   if (now - scanStartMs > SCAN_GIVE_UP_MS) {   // the verdict never came
     scanning = false;
     setRGB(false, false, false);
+    setDuo(false, false);
+    rgbOff = true;
     drawTree();
     return;
   }
@@ -220,6 +285,7 @@ void updateScan() {
     lastFlashMs = now;
     flashRed = !flashRed;
     setRGB(flashRed, !flashRed, false);
+    setDuo(!flashRed, flashRed);       // always the opposite colour to the RGB LED
   }
   if (now - lastScanFrameMs >= SCAN_FRAME_MS) {
     lastScanFrameMs = now;
@@ -235,6 +301,61 @@ void updateScan() {
     servoAngle = constrain(servoAngle + swingDir, SERVO_MIN, SERVO_MAX);
     servo.write(servoAngle);
     servoMovedMs = now;
+  }
+}
+
+// While nobody is there, the two-colour LED twinkles: red, off, green, off.
+void updateDuo() {
+  if (scanning || faceShown || !rgbOff) return;
+  unsigned long now = millis();
+  if (now - lastDuoMs < DUO_TWINKLE_MS) return;
+  lastDuoMs = now;
+  duoStep = (duoStep + 1) % 4;
+  setDuo(duoStep == 0, duoStep == 2);
+}
+
+// Listens to the big sound sensor without blocking. Each 50 ms it measures
+// how much the signal swings (bigger swing = louder), compares that with the
+// room's normal level, and sends one "EVENT loud" when it stays clearly louder
+// for half a second. It must quieten down for 3 seconds before it can fire again.
+void updateSound() {
+  if (!SOUND_SENSOR_CONNECTED) return;
+  int v = analogRead(SOUND_PIN);
+  if (v < soundMin) soundMin = v;
+  if (v > soundMax) soundMax = v;
+  unsigned long now = millis();
+  if (now - soundWindowMs < SOUND_WINDOW_MS) return;
+  int level = soundMax - soundMin;
+  soundMin = 1023;
+  soundMax = 0;
+  soundWindowMs = now;
+  if (soundBaseline < 0) {            // the very first measurement
+    soundBaseline = level;
+    return;
+  }
+  bool loud = level > soundBaseline + LOUD_MARGIN;
+  bool noisy = level > soundBaseline + LOUD_MARGIN / 2;
+  // Learn the normal level: quickly when it's quiet, very slowly when it's loud,
+  // so a choir that sings for ages slowly becomes "normal" and a cheer still stands out.
+  soundBaseline += (level - soundBaseline) * (loud ? 0.002 : 0.02);
+  if (noisy) lastNoisyMs = now;
+  if (loud) {
+    lastLoudMs = now;
+    if (!loudSinceMs) loudSinceMs = now;
+  } else if (now - lastLoudMs > 150) {   // a tiny gap between words doesn't count
+    loudSinceMs = 0;
+  }
+  if (!soundArmed && now - lastNoisyMs >= QUIET_REARM_MS) soundArmed = true;
+  if (soundArmed && loudSinceMs && now - loudSinceMs >= LOUD_HOLD_MS && now - lastEventMs >= EVENT_GAP_MS) {
+    soundArmed = false;
+    char event[32];
+    snprintf(event, sizeof(event), "loud level=%d", level);
+    sendEvent(event);
+    if (!scanning && !faceShown) {     // a music note on the grid, unless a verdict is showing
+      noteShown = true;
+      noteShownMs = now;
+      matrix.renderBitmap(NOTE, 8, 12);
+    }
   }
 }
 
@@ -295,6 +416,8 @@ void setup() {
   pinMode(GREEN_PIN, OUTPUT);
   pinMode(BLUE_PIN, OUTPUT);
   pinMode(BUZZER_PIN, OUTPUT);
+  pinMode(DUO_RED_PIN, OUTPUT);
+  pinMode(DUO_GREEN_PIN, OUTPUT);
   servo.attach(SERVO_PIN);
   servo.write(servoAngle);
   servoMovedMs = millis();
@@ -305,9 +428,15 @@ void setup() {
 void loop() {
   readCommands();
   updateScan();
+  updateDuo();
+  updateSound();
   restServo();
   if (faceShown && !scanning && millis() - faceShownMs > FACE_HOLD_MS) {
     faceShown = 0;               // the verdict has had its moment: back to the tree
+    drawTree();
+  }
+  if (noteShown && !scanning && !faceShown && millis() - noteShownMs > NOTE_SHOW_MS) {
+    noteShown = false;
     drawTree();
   }
   if (millis() - lastEventMs < EVENT_GAP_MS) return;

@@ -14,7 +14,23 @@ first.
 | RGB LED module | G | D5 through a 1k resistor | |
 | RGB LED module | B | D6 through a 1k resistor | |
 | Button module (optional) | S | D2 | + to 5V, - to GND |
+| Two-colour LED module (red/green) | R | D10 through a 1k resistor | - to GND |
+| Two-colour LED module (red/green) | G | D11 through a 1k resistor | |
+| 7-colour flash LED module | S | none: S to **5V** (it changes colour by itself) | - to GND |
+| Big sound sensor | A0 (analogue out) | A1 | + to 5V, G to GND; D0 not used |
 | Built-in LED grid | n/a | on the board | n/a |
+
+Notes on the new parts:
+
+- **Two-colour LED:** the labels vary. The middle pin is usually one colour and `S` the other: if
+  red and green come out the wrong way round, swap the D10 and D11 wires. Use the 1k resistors even
+  if you're not sure whether the module has its own.
+- **7-colour flash LED:** it has its own little chip, so it goes on 5V, not on a board pin (a pin
+  only gives 8 mA). If its middle pin is marked `+`, connect that to 5V too.
+- **Big sound sensor:** keep it a little away from the laptop speakers, or it will hear the choir.
+  If it fires by itself, turn the screw on its blue box until it only reacts to a cheer, or raise
+  `LOUD_MARGIN` in the sketch. If it isn't plugged in yet, set `SOUND_SENSOR_CONNECTED = false`:
+  an empty pin reads random noise.
 
 Cardboard: the arm rests at 90 (straight up). Put the **NICE** card at about 155 degrees (right) and the
 **NAUGHTY** card at about 25 degrees (left). While scanning, the arm swings between 60 and 120 degrees.
